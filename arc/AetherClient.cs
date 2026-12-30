@@ -6,6 +6,7 @@ using ArcAether.Rendering.Darts;
 using ArcAether.Rendering.Effects;
 using ArcAether.Rendering.Furniture;
 using ArcAether.Rendering.Parachutes;
+using ArcAether.Rendering.Presents;
 using ArcAether.Rendering.Projectiles;
 using ArcAether.Screens;
 
@@ -22,6 +23,7 @@ public sealed class AetherClient : IClientModInitializer
         PulledItems.Register();
         DartRendering.Register();
         ParachuteRendering.Register();
+        PresentRendering.Register();
         EffectVignettes.Register();
         AetherScreens.Register();
         AccessoryRendering.Register();

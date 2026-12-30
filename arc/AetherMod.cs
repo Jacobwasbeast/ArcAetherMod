@@ -17,6 +17,7 @@ using ArcAether.Materials;
 using ArcAether.Ores;
 using ArcAether.Parachutes;
 using ArcAether.Plants;
+using ArcAether.Presents;
 using ArcAether.Records;
 using ArcAether.Sounds;
 using ArcAether.Tools;
@@ -49,6 +50,7 @@ public sealed class AetherMod : IModInitializer
         SkyrootFurniture.Register();
         SkyrootBuckets.Register();
         SkyrootBoats.Register();
+        AetherPresents.Register();
         AetherMachines.Register();
         AetherTools.Register();
         AetherWeapons.Register();
