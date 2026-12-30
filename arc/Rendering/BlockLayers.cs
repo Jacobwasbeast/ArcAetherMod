@@ -2,6 +2,7 @@ using Arc.Api.Client.Rendering;
 using ArcAether.Building;
 using ArcAether.Clouds;
 using ArcAether.Plants;
+using ArcAether.Portals;
 using ArcAether.Trees;
 using ArcAether.Utility;
 using ConsolesForever.Blocks;
@@ -14,6 +15,7 @@ internal static class BlockLayers
     {
         BlockRenderLayerMap layers = BlockRenderLayerMap.Instance;
         layers.PutBlocks(RenderLayer.GetTranslucent(), AetherClouds.Cold, AetherClouds.Blue, AetherClouds.Golden,
+            AetherPortals.Portal,
             AetherMasonry.QuicksoilGlass, AetherMasonry.QuicksoilPane, AetherMasonry.Aerogel,
             AetherMasonry.AerogelFamily.Stairs, AetherMasonry.AerogelFamily.Slab,
             AetherMasonry.AerogelFamily.Slab.Double, AetherMasonry.AerogelFamily.Wall);

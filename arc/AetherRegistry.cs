@@ -2,10 +2,12 @@ using System.Collections.Generic;
 using Arc.Api.BlockEntities;
 using Arc.Api.Entity;
 using Arc.Api.ObjectBuilder;
+using Arc.Api.Particles;
 using Arc.Api.Registries;
 using Arc.Api.Util;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
+using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
 using ConsolesForever.Sounds;
@@ -50,6 +52,9 @@ internal static class AetherRegistry
         string id = AetherMod.Id + ":" + name;
         return Registry.Register(Registry.SoundEvents, id, new SoundEvent(id));
     }
+
+    internal static ParticleType AddParticle(string name) =>
+        Registry.Register(Registry.ParticleTypes, AetherMod.Id + ":" + name, ArcParticleTypes.Simple());
 
     internal static T AddItem<T>(string name, T item, AetherShelf shelf) where T : Item
     {

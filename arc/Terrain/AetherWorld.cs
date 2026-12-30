@@ -1,5 +1,6 @@
 using Arc.Api.Dimension;
 using ArcAether.Terrain.Decoration;
+using ConsolesForever.Levels;
 using ConsolesForever.Levels.Dimensions;
 
 namespace ArcAether.Terrain;
@@ -7,6 +8,8 @@ namespace ArcAether.Terrain;
 internal static class AetherWorld
 {
     internal static DimensionType Aether { get; private set; }
+
+    internal static bool IsAether(Level level) => level.Dimension.GetDimensionType() == Aether;
 
     internal static void Register()
     {

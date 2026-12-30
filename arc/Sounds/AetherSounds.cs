@@ -1,5 +1,7 @@
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Levels;
+using ConsolesForever.Network.Packets.Clientbound.Levels;
+using ConsolesForever.Server.Players;
 using ConsolesForever.Sounds;
 
 namespace ArcAether.Sounds;
@@ -7,6 +9,7 @@ namespace ArcAether.Sounds;
 internal static class AetherSounds
 {
     private const float Range = 16.0f;
+    private const float Ambience = 0.25f;
 
     internal static SoundEvent KnifeThrow { get; private set; }
 
@@ -29,4 +32,7 @@ internal static class AetherSounds
 
     internal static void PlayThrow(Level level, Player player, SoundEvent sound) => level.PlaySound(player, player.X,
         player.Y, player.Z, sound, SoundSource.Players, 1.0f, 1.0f / (level.Random.NextFloat() * 0.4f + 0.8f), Range);
+
+    internal static void PlayTo(ServerPlayer player, SoundEvent sound) => player.Connection.Send(
+        new ClientboundSoundPacket(sound, Ambience, player.Level.Random.NextFloat() * 0.4f + 0.8f));
 }
