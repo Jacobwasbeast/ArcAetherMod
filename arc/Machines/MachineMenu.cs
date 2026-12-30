@@ -1,3 +1,4 @@
+using System;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Menus;
@@ -17,6 +18,9 @@ public abstract class MachineMenu : AbstractContainerMenu
     private protected MachineMenu(IContainer container) => Container = container;
 
     internal IContainer Container { get; }
+
+    internal float FuelShare => GetShare(Burning.FuelLeftData, Burning.FuelTotalData);
+    internal float WorkShare => GetShare(Burning.ProgressData, Burning.WorkTicksData);
 
     private int HotbarStart => _packStart + PackSlots;
 
@@ -89,6 +93,12 @@ public abstract class MachineMenu : AbstractContainerMenu
         return index < HotbarStart
             ? MoveItemStackTo(stack, HotbarStart, End, false, true, true)
             : MoveItemStackTo(stack, _packStart, HotbarStart, false, true, true);
+    }
+
+    private float GetShare(int part, int whole)
+    {
+        int most = Container.GetContainerData(whole);
+        return most <= 0 ? 0.0f : Math.Clamp((float)Container.GetContainerData(part) / most, 0.0f, 1.0f);
     }
 
     private bool MoveTo(ItemInstance stack, int slot) => MoveItemStackTo(stack, slot, slot + 1, false, true, true);

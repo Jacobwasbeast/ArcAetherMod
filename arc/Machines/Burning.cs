@@ -5,6 +5,10 @@ namespace ArcAether.Machines;
 
 internal sealed class Burning
 {
+    internal const int FuelLeftData = 0;
+    internal const int FuelTotalData = 1;
+    internal const int ProgressData = 2;
+    internal const int WorkTicksData = 3;
     internal const int DataCount = 4;
 
     private const int CoolingSpeed = 2;
@@ -13,13 +17,13 @@ internal sealed class Burning
 
     internal bool IsLit => FuelLeft > 0;
 
-    private ref int FuelLeft => ref _data[0];
+    private ref int FuelLeft => ref _data[FuelLeftData];
 
-    private ref int FuelTotal => ref _data[1];
+    private ref int FuelTotal => ref _data[FuelTotalData];
 
-    private ref int Progress => ref _data[2];
+    private ref int Progress => ref _data[ProgressData];
 
-    private ref int WorkTicks => ref _data[3];
+    private ref int WorkTicks => ref _data[WorkTicksData];
 
     internal int this[int id]
     {

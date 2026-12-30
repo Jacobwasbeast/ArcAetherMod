@@ -1,10 +1,14 @@
+using Arc.Api.Client.Item;
 using Arc.Api.Client.Rendering;
 using ArcAether.Mobs;
 using ArcAether.Mobs.Animals;
+using ArcAether.Mobs.Moas;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Models.Animals;
 using ConsolesForever.Client.Renderer.Entities;
+using ConsolesForever.Client.Renderer.Items;
 using ConsolesForever.Core;
+using ConsolesForever.Items;
 
 namespace ArcAether.Rendering.Mobs;
 
@@ -23,6 +27,20 @@ internal static class MobRendering
         Add(AetherAnimals.Sheepuff, MakeSheepuff);
         Add(AetherAnimals.Aerbunny, dispatcher => new AerbunnyRenderer(dispatcher));
         Add(AetherAnimals.Aerwhale, dispatcher => new AerwhaleRenderer(dispatcher));
+        Add(AetherAnimals.Moa, dispatcher => new MoaRenderer(dispatcher));
+        RegisterMoaDetails();
+    }
+
+    private static void RegisterMoaDetails()
+    {
+        foreach (MoaBreed breed in MoaBreeds.All)
+        {
+            ItemIcons.Register(breed.Egg, new MoaEggIcons());
+            ColorProviderRegistry.Item.Register((stack, tint) => breed.Shell, breed.Egg);
+        }
+        PickItemRegistry.RegisterForEntities((player, hit) => new ItemInstance(((Moa)hit.Entity).Breed.Egg),
+            AetherRegistry.Id("moa"));
+        HudLayerRegistry.AttachAfter(VanillaHudLayers.Hotbar, AetherRegistry.Id("moa_jumps"), MoaJumps.Draw);
     }
 
     private static EntityRenderer MakePhyg(EntityRenderDispatcher dispatcher)

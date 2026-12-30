@@ -6,7 +6,7 @@ using ConsolesForever.Entities.Mobs;
 
 namespace ArcAether.Rendering.Mobs;
 
-internal sealed class SaddleLayer : RenderLayer
+internal class SaddleLayer : RenderLayer
 {
     private readonly CreatureRenderer _renderer;
     private readonly Model _saddle;
@@ -24,11 +24,13 @@ internal sealed class SaddleLayer : RenderLayer
     {
         if (entity is not ISaddleable saddleable || !saddleable.IsSaddled())
             return;
-        _renderer.BindTexture(_texture);
+        _renderer.BindTexture(GetTexture(entity));
         _saddle.CopyPropertiesFrom(_renderer.GetModel());
         _saddle.PrepareMobModel(entity, limbSwing, limbSwingAmount, partialTicks);
         _saddle.Render(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, useDisplayList);
     }
 
     public override bool ColorsOnDamage() => false;
+
+    protected virtual ResourceLocation GetTexture(LivingEntity entity) => _texture;
 }

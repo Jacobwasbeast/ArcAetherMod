@@ -8,28 +8,22 @@ using ConsolesForever.Util.Io;
 
 namespace ArcAether.Machines;
 
-internal sealed class RefiningRecipe
+internal sealed class RefiningRecipe : MachineRecipe
 {
     private const string KeepsDataTag = "save_nbt_in_recipe";
 
     private readonly Item _result;
     private readonly int _count;
 
-    private RefiningRecipe(List<Item> inputs, Item result, int count, int ticks, float experience)
+    private RefiningRecipe(List<Item> inputs, Item result, int count, int ticks, float experience) : base(
+        inputs, ticks)
     {
-        Inputs = inputs;
         _result = result;
         _count = count;
-        Ticks = ticks;
         Experience = experience;
     }
 
-    internal IReadOnlyList<Item> Inputs { get; }
-
-    internal int Ticks { get; }
-
     internal float Experience { get; }
-
     internal bool IsRepair => _result == null;
 
     internal static RefiningRecipe Read(JsonValue json)

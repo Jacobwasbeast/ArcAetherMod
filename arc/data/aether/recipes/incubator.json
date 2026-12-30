@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HHH",
+    "HTH",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "aether:holystone"
+    },
+    "T": {
+      "item": "aether:ambrosium_torch"
+    }
+  },
+  "result": {
+    "item": "aether:incubator"
+  }
+}

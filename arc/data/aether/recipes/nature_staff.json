@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "Z",
+    "/"
+  ],
+  "key": {
+    "/": {
+      "tag": "aether:skyroot_stick"
+    },
+    "Z": {
+      "tag": "aether:gems/zanite"
+    }
+  },
+  "result": {
+    "item": "aether:nature_staff"
+  }
+}

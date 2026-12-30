@@ -1,0 +1,8 @@
+{
+  "ingredient": {
+    "item": "aether:white_moa_egg"
+  },
+  "entity": "aether:moa",
+  "tag": "{Hungry:1b,IsBaby:1b,MoaType:\"aether:white\",PlayerGrown:1b}",
+  "ticks": 1000
+}

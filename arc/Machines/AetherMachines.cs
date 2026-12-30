@@ -8,5 +8,6 @@ internal static class AetherMachines
         FuelTable.Register();
         RefiningKind.Altar.Register();
         RefiningKind.Freezer.Register();
+        Incubator.Register();
     }
 }

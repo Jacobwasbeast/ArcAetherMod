@@ -10,6 +10,8 @@ internal static class AetherScreens
     {
         Register(RefiningKind.Altar);
         Register(RefiningKind.Freezer);
+        ScreenRegistry.Register(Incubator.MenuType,
+            (menu, inventory, title) => new IncubatorScreen(menu, inventory, title));
         SunAltarScene.Register();
     }
 

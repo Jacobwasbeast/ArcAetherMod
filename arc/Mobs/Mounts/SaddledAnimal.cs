@@ -29,7 +29,7 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
     private const float RiddenPace = 0.625f;
     private const double SwimLift = 0.04;
     private const double JumpBoost = 0.1;
-    private const double SeatDepth = 0.25;
+    private const double Seat = 0.25;
     private const float SaddleVolume = 0.5f;
     private const float SaddleRange = 16.0f;
 
@@ -42,12 +42,16 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
     {
     }
 
-    public bool HoldsRider => !OnGround && !IsInWater() && !IsInLava() && !IsPassenger();
+    public bool HoldsRider => !OnGround && !IsAfloat && !IsPassenger();
 
-    internal bool IsGrounded => EntityData.Get(s_isGrounded);
+    public bool IsGrounded => EntityData.Get(s_isGrounded);
 
     protected LivingEntity Rider => GetControllingPassenger() as LivingEntity;
     protected bool IsSinking => Rider is { } rider && rider.IsSneaking();
+    protected bool IsAfloat => IsInWater() || IsInLava();
+
+    protected virtual double SeatDepth => Seat;
+
     protected virtual double LeapSpeed => 1.8;
     protected virtual bool CanLeap => OnGround;
     protected virtual float RiddenSpeed => Pace * RiddenPace;
@@ -155,7 +159,7 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
 
     public override bool RemoveWhenFarAway() => base.RemoveWhenFarAway() && !IsSaddled();
 
-    public bool IsSaddleable() => IsAlive() && !IsBaby();
+    public virtual bool IsSaddleable() => IsAlive() && !IsBaby();
 
     public bool IsSaddled() => EntityData.Get(s_isSaddled);
 
@@ -193,6 +197,8 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
     {
     }
 
+    protected void EndLeap() => _isLeaping = false;
+
     private void Face(LivingEntity rider)
     {
         SetRot(rider.YRot % FullTurn, rider.XRot * PitchShare % FullTurn);
@@ -205,7 +211,7 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
     {
         if (_isLeaping)
         {
-            if (IsInWater() || IsInLava())
+            if (IsAfloat)
                 Yd += SwimLift;
             return;
         }
