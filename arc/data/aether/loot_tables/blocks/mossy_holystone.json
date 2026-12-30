@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aether:mossy_holystone"
+        }
+      ],
+      "rolls": 1.0,
+      "functions": [
+        {
+          "function": "aether:double_drops"
+        }
+      ]
+    }
+  ]
+}

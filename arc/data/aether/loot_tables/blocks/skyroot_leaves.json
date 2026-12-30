@@ -58,7 +58,12 @@
           ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1.0,
+      "functions": [
+        {
+          "function": "aether:double_drops"
+        }
+      ]
     },
     {
       "conditions": [
@@ -122,7 +127,12 @@
           "name": "aether:skyroot_stick"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1.0,
+      "functions": [
+        {
+          "function": "aether:double_drops"
+        }
+      ]
     }
   ]
 }

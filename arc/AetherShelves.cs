@@ -1,7 +1,7 @@
-using ArcAether.Buckets;
 using ArcAether.Building;
 using ArcAether.Ground;
 using ArcAether.Materials;
+using ArcAether.Tools;
 using ArcAether.Utility;
 using ArcAether.Woods;
 using ConsolesForever.Items;
@@ -24,7 +24,7 @@ internal static class AetherShelves
         DungeonBlocks.Register(() => new ItemInstance(AetherMasonry.SentryStone));
         NaturalBlocks.Register(() => new ItemInstance(AetherGround.Grass));
         FunctionalBlocks.Register(() => new ItemInstance(AetherTorches.Ambrosium));
-        EquipmentAndUtilities.Register(() => new ItemInstance(SkyrootBuckets.Empty));
+        EquipmentAndUtilities.Register(() => new ItemInstance(AetherTools.GravititePickaxe));
         FoodAndDrinks.Register(() => new ItemInstance(AetherMaterials.BlueBerry));
         Ingredients.Register(() => new ItemInstance(AetherMaterials.AmbrosiumShard));
     }

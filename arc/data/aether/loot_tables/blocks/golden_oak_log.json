@@ -26,6 +26,9 @@
       "functions": [
         {
           "function": "minecraft:explosion_decay"
+        },
+        {
+          "function": "aether:double_drops"
         }
       ],
       "rolls": 1.0
@@ -58,6 +61,9 @@
       "functions": [
         {
           "function": "minecraft:explosion_decay"
+        },
+        {
+          "function": "aether:double_drops"
         }
       ],
       "rolls": 1.0
@@ -111,6 +117,9 @@
       "functions": [
         {
           "function": "minecraft:explosion_decay"
+        },
+        {
+          "function": "aether:double_drops"
         }
       ],
       "rolls": 1.0
