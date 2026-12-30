@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:cold_aercloud"
+  },
+  "result": {
+    "item": "aether:blue_aercloud"
+  },
+  "ticks": 400,
+  "experience": 0.1
+}

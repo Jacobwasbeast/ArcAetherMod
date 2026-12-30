@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:blue_berry"
+  },
+  "result": {
+    "item": "aether:enchanted_berry"
+  },
+  "ticks": 250,
+  "experience": 0.35
+}

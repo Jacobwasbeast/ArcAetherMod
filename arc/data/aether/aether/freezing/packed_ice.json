@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:ice"
+  },
+  "result": {
+    "item": "minecraft:packed_ice"
+  },
+  "ticks": 300,
+  "experience": 0.1
+}

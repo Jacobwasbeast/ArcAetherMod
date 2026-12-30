@@ -1,0 +1,35 @@
+{
+  "ingredient": [
+    {
+      "item": "aether:holystone_axe"
+    },
+    {
+      "item": "aether:holystone_hoe"
+    },
+    {
+      "item": "aether:holystone_pickaxe"
+    },
+    {
+      "item": "aether:holystone_shovel"
+    },
+    {
+      "item": "aether:holystone_sword"
+    },
+    {
+      "item": "minecraft:stone_axe"
+    },
+    {
+      "item": "minecraft:stone_hoe"
+    },
+    {
+      "item": "minecraft:stone_pickaxe"
+    },
+    {
+      "item": "minecraft:stone_shovel"
+    },
+    {
+      "item": "minecraft:stone_sword"
+    }
+  ],
+  "ticks": 500
+}

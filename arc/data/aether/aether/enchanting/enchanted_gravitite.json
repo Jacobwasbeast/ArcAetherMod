@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:gravitite_ore"
+  },
+  "result": {
+    "item": "aether:enchanted_gravitite"
+  },
+  "ticks": 750,
+  "experience": 1.0
+}

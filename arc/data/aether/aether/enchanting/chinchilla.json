@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:music_disc_strad"
+  },
+  "result": {
+    "item": "aether:music_disc_chinchilla"
+  },
+  "ticks": 500,
+  "experience": 1.0
+}

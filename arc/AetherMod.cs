@@ -11,6 +11,7 @@ using ArcAether.Food;
 using ArcAether.Furniture;
 using ArcAether.Ground;
 using ArcAether.LifeShards;
+using ArcAether.Machines;
 using ArcAether.Materials;
 using ArcAether.Ores;
 using ArcAether.Parachutes;
@@ -47,6 +48,7 @@ public sealed class AetherMod : IModInitializer
         SkyrootFurniture.Register();
         SkyrootBuckets.Register();
         SkyrootBoats.Register();
+        AetherMachines.Register();
         AetherTools.Register();
         AetherWeapons.Register();
         AetherArmour.Register();

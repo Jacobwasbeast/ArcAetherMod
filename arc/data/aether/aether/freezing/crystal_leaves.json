@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:skyroot_leaves"
+  },
+  "result": {
+    "item": "aether:crystal_leaves"
+  },
+  "ticks": 500,
+  "experience": 0.1
+}

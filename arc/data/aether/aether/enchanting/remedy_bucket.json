@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:skyroot_poison_bucket"
+  },
+  "result": {
+    "item": "aether:skyroot_remedy_bucket"
+  },
+  "ticks": 500,
+  "experience": 0.35
+}

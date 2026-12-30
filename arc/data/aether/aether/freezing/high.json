@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:music_disc_chinchilla"
+  },
+  "result": {
+    "item": "aether:music_disc_high"
+  },
+  "ticks": 500,
+  "experience": 1.0
+}

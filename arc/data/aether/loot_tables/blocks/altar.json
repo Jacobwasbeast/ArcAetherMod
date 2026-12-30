@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "aether:copy_name"
+            }
+          ],
+          "name": "aether:altar"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

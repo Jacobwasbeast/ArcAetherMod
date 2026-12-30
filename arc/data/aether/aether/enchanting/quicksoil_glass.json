@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:quicksoil"
+  },
+  "result": {
+    "item": "aether:quicksoil_glass"
+  },
+  "ticks": 250,
+  "experience": 0.1
+}

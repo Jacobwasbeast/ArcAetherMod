@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HHH",
+    "HIH",
+    "PPP"
+  ],
+  "key": {
+    "H": {
+      "item": "aether:holystone"
+    },
+    "I": {
+      "item": "aether:icestone"
+    },
+    "P": {
+      "item": "aether:skyroot_planks"
+    }
+  },
+  "result": {
+    "item": "aether:freezer"
+  }
+}

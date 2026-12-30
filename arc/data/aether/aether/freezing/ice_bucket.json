@@ -1,0 +1,15 @@
+{
+  "ingredient": [
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "aether:skyroot_water_bucket"
+    }
+  ],
+  "result": {
+    "item": "minecraft:ice"
+  },
+  "ticks": 200,
+  "experience": 0.1
+}

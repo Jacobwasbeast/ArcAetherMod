@@ -1,0 +1,59 @@
+{
+  "ingredient": [
+    {
+      "item": "aether:zanite_axe"
+    },
+    {
+      "item": "aether:zanite_boots"
+    },
+    {
+      "item": "aether:zanite_chestplate"
+    },
+    {
+      "item": "aether:zanite_helmet"
+    },
+    {
+      "item": "aether:zanite_hoe"
+    },
+    {
+      "item": "aether:zanite_leggings"
+    },
+    {
+      "item": "aether:zanite_pickaxe"
+    },
+    {
+      "item": "aether:zanite_shovel"
+    },
+    {
+      "item": "aether:zanite_sword"
+    },
+    {
+      "item": "minecraft:iron_axe"
+    },
+    {
+      "item": "minecraft:iron_boots"
+    },
+    {
+      "item": "minecraft:iron_chestplate"
+    },
+    {
+      "item": "minecraft:iron_helmet"
+    },
+    {
+      "item": "minecraft:iron_hoe"
+    },
+    {
+      "item": "minecraft:iron_leggings"
+    },
+    {
+      "item": "minecraft:iron_pickaxe"
+    },
+    {
+      "item": "minecraft:iron_shovel"
+    },
+    {
+      "item": "minecraft:iron_sword"
+    }
+  ],
+  "ticks": 750
+}

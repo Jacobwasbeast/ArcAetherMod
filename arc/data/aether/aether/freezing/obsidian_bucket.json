@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:lava_bucket"
+  },
+  "result": {
+    "item": "minecraft:obsidian"
+  },
+  "ticks": 200,
+  "experience": 0.1
+}

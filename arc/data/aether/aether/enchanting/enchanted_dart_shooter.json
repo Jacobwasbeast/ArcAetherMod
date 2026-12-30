@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:golden_dart_shooter"
+  },
+  "result": {
+    "item": "aether:enchanted_dart_shooter"
+  },
+  "ticks": 750,
+  "experience": 1.0
+}

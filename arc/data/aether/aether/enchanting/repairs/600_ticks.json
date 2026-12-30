@@ -1,0 +1,14 @@
+{
+  "ingredient": [
+    {
+      "item": "minecraft:bow"
+    },
+    {
+      "item": "minecraft:crossbow"
+    },
+    {
+      "item": "minecraft:shield"
+    }
+  ],
+  "ticks": 600
+}

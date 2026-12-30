@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "aether:holystone"
+  },
+  "result": {
+    "item": "aether:healing_stone"
+  },
+  "ticks": 500,
+  "experience": 0.35
+}
