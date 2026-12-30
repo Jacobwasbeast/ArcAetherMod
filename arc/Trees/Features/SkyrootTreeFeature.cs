@@ -36,7 +36,7 @@ internal sealed class SkyrootTreeFeature : AetherTreeFeature
         {
             bool isCorner = Math.Abs(x) == radius && Math.Abs(z) == radius;
             if (!isCorner || random.NextInt(2) != 0 && row != 0)
-                PlaceLeaf(level, center.Offset(x, 0, z));
+                PlaceLeaf(level, random, center.Offset(x, 0, z));
         }
     }
 }

@@ -25,7 +25,7 @@ internal abstract class AetherTreeFeature : Feature
     public override bool Place(Level level, Random random, BlockPos origin)
     {
         int height = PickHeight(random);
-        if (!IsSoil(level.GetBlock(origin.Below())) || !HasRoom(level, origin, height))
+        if (NeedsSoil && !IsSoil(level.GetBlock(origin.Below())) || !HasRoom(level, origin, height))
             return false;
         if (level.GetBlock(origin.Below()) is FarmBlock)
             Set(level, origin.Below(), AetherGround.Dirt.DefaultBlockState);
@@ -33,11 +33,15 @@ internal abstract class AetherTreeFeature : Feature
         return true;
     }
 
+    protected virtual bool NeedsSoil => true;
+
     protected abstract int PickHeight(Random random);
 
     protected abstract int GetClearance(int y);
 
     protected abstract void Grow(Level level, Random random, BlockPos origin, int height);
+
+    protected virtual Block PickLeaves(Random random) => _leaves;
 
     protected void PlaceLog(Level level, BlockPos pos)
     {
@@ -45,14 +49,14 @@ internal abstract class AetherTreeFeature : Feature
             Set(level, pos, _log.DefaultBlockState.SetValue(DoubleDrops.Property, true));
     }
 
-    protected void PlaceLeaf(Level level, BlockPos pos)
+    protected void PlaceLeaf(Level level, Random random, BlockPos pos)
     {
         BlockState state = level.GetBlockState(pos);
         if (IsFree(state) && state.GetMaterial() != Material.Leaves)
-            Set(level, pos, _leaves.DefaultBlockState.SetValue(DoubleDrops.Property, true));
+            Set(level, pos, PickLeaves(random).DefaultBlockState.SetValue(DoubleDrops.Property, true));
     }
 
-    private static bool IsSoil(Block block) =>
+    protected static bool IsSoil(Block block) =>
         AetherGround.IsSoil(block) || block == GameBlocks.GrassBlock || block is FarmBlock || DirtBlock.IsDirt(block);
 
     private static bool IsFree(BlockState state)
@@ -80,6 +84,6 @@ internal abstract class AetherTreeFeature : Feature
         return true;
     }
 
-    private void Set(Level level, BlockPos pos, BlockState state) =>
+    protected void Set(Level level, BlockPos pos, BlockState state) =>
         SetBlock(level, pos, state, DoBlockNotify ? Block.UpdateAll : Block.UpdateClients);
 }

@@ -58,7 +58,7 @@ internal sealed class GoldenOakTreeFeature : AetherTreeFeature
         {
             int rise = y + CrownCenter;
             if (x * x + rise * rise + z * z <= CrownSize + random.NextInt(CrownRoughness))
-                PlaceLeaf(level, center.Offset(x, y, z));
+                PlaceLeaf(level, random, center.Offset(x, y, z));
         }
     }
 }

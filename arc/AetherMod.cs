@@ -20,6 +20,7 @@ using ArcAether.Plants;
 using ArcAether.Presents;
 using ArcAether.Records;
 using ArcAether.Sounds;
+using ArcAether.Terrain;
 using ArcAether.Tools;
 using ArcAether.Trees;
 using ArcAether.Utility;
@@ -64,5 +65,6 @@ public sealed class AetherMod : IModInitializer
         AetherMaterials.Register();
         AetherCompost.Register();
         AetherShelves.Register();
+        AetherWorld.Register();
     }
 }
