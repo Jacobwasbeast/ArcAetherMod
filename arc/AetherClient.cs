@@ -1,5 +1,7 @@
 using Arc;
 using ArcAether.Rendering;
+using ArcAether.Rendering.Darts;
+using ArcAether.Rendering.Effects;
 using ArcAether.Rendering.Furniture;
 using ArcAether.Rendering.Projectiles;
 
@@ -14,5 +16,7 @@ public sealed class AetherClient : IClientModInitializer
         FurnitureRendering.Register();
         ProjectileRendering.Register();
         PulledItems.Register();
+        DartRendering.Register();
+        EffectVignettes.Register();
     }
 }

@@ -3,10 +3,11 @@ using ArcAether.Gear;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Attributes;
 using ConsolesForever.Entities.Mobs;
+using ConsolesForever.Items.Enchantments;
 
 namespace ArcAether.Weapons;
 
-public sealed class LanceItem : AetherSwordItem
+public sealed class LanceItem : AetherSwordItem, IChoosesEnchantments
 {
     private const double Swing = -2.7;
 
@@ -15,6 +16,9 @@ public sealed class LanceItem : AetherSwordItem
     }
 
     internal override bool Sweeps => false;
+
+    bool IChoosesEnchantments.Accepts(Enchantment enchantment, bool isUsual) =>
+        isUsual && enchantment != Enchantments.SweepingEdge;
 
     public override Dictionary<AttributeId, AttributeModifier> GetDefaultAttributeModifiers(EquipmentSlot slot)
     {

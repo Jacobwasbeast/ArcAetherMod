@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F",
+    "/",
+    "G"
+  ],
+  "key": {
+    "/": {
+      "tag": "aether:skyroot_stick"
+    },
+    "F": {
+      "tag": "c:feathers"
+    },
+    "G": {
+      "item": "aether:golden_amber"
+    }
+  },
+  "result": {
+    "item": "aether:golden_dart",
+    "count": 4
+  }
+}

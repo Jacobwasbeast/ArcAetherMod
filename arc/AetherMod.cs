@@ -3,6 +3,8 @@ using ArcAether.Boats;
 using ArcAether.Buckets;
 using ArcAether.Building;
 using ArcAether.Clouds;
+using ArcAether.Darts;
+using ArcAether.Effects;
 using ArcAether.Floating;
 using ArcAether.Furniture;
 using ArcAether.Ground;
@@ -40,6 +42,8 @@ public sealed class AetherMod : IModInitializer
         SkyrootBoats.Register();
         AetherTools.Register();
         AetherWeapons.Register();
+        AetherEffects.Register();
+        AetherDarts.Register();
         AetherMaterials.Register();
         AetherCompost.Register();
         AetherShelves.Register();

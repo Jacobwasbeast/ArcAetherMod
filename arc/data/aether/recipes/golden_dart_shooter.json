@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "P",
+    "G"
+  ],
+  "key": {
+    "G": {
+      "item": "aether:golden_amber"
+    },
+    "P": {
+      "item": "aether:skyroot_planks"
+    }
+  },
+  "result": {
+    "item": "aether:golden_dart_shooter"
+  }
+}

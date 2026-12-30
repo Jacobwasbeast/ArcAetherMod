@@ -1,21 +1,24 @@
 using Arc;
-using ArcAether.Weapons;
+using ArcAether.Gear;
 using ConsolesForever.Items;
 using ConsolesForever.Items.Enchantments;
 
 namespace ArcAether.Hooks;
 
 [Mixin(typeof(Enchantment))]
-public static class LanceEnchantingHooks
+public static class EnchantingHooks
 {
     [Inject("CanBeOffered", At.Return)]
     public static void Offering(Enchantment self, ItemInstance itemInstance, ref CallbackInfo ci, ref bool result) =>
-        result = result && Suits(self, itemInstance);
+        Choose(self, itemInstance, ref result);
 
     [Inject("CanEnchant", At.Return)]
     public static void Enchanting(Enchantment self, ItemInstance itemInstance, ref CallbackInfo ci,
-        ref bool result) => result = result && Suits(self, itemInstance);
+        ref bool result) => Choose(self, itemInstance, ref result);
 
-    private static bool Suits(Enchantment enchantment, ItemInstance stack) =>
-        enchantment != Enchantments.SweepingEdge || stack.GetItem() is not AetherSwordItem { Sweeps: false };
+    private static void Choose(Enchantment enchantment, ItemInstance stack, ref bool result)
+    {
+        if (stack.GetItem() is IChoosesEnchantments chooser)
+            result = chooser.Accepts(enchantment, result);
+    }
 }
