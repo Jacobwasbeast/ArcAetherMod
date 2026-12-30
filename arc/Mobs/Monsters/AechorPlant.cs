@@ -124,12 +124,9 @@ public sealed class AechorPlant : DaylightMonster, IRangedAttackMob
         return base.FinalizeMobSpawn(difficulty, group, name);
     }
 
-    public override bool CheckSpawnRules()
-    {
-        var pos = new BlockPos(this);
-        return Random.NextInt(SpawnOdds) == 0 && IsRooted(pos) && base.CheckSpawnRules() &&
-               AetherMonsters.Surface.HasRoom(Level) && !FlowerWards.IsWarded(Level, pos);
-    }
+    public override bool CheckSpawnRules() =>
+        Random.NextInt(SpawnOdds) == 0 && IsOnGrass && base.CheckSpawnRules() &&
+        AetherMonsters.Surface.HasRoom(Level) && !FlowerWards.IsWarded(Level, new BlockPos(this));
 
     public override int GetMaxSpawnClusterSize() => 1;
 
@@ -143,7 +140,7 @@ public sealed class AechorPlant : DaylightMonster, IRangedAttackMob
             return;
         }
 
-        if (!IsPassenger() && !IsRooted(new BlockPos(this)))
+        if (!IsPassenger() && !IsOnGrass)
             Kill();
         if (IsAlert != (GetTarget() != null))
             IsAlert = !IsAlert;
@@ -222,8 +219,6 @@ public sealed class AechorPlant : DaylightMonster, IRangedAttackMob
         if (tag.Contains(SavedPoison))
             DosesLeft = tag.GetInt(SavedPoison);
     }
-
-    private bool IsRooted(BlockPos pos) => Level.GetBlock(pos.Below()) == AetherGround.Grass;
 
     private void FitSize() => SetSize(SeedlingWidth + Size * WidthPerSize, SeedlingHeight + Size * HeightPerSize);
 

@@ -3,11 +3,14 @@ using Arc.Api.Tags;
 using ArcAether.Effects;
 using ArcAether.Mobs.Animals;
 using ArcAether.Mobs.Goals;
+using ArcAether.Mobs.Monsters;
+using ArcAether.Mobs.Monsters.Swets;
 using ArcAether.Mobs.Mounts;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Ai.Goals;
 using ConsolesForever.Entities.Ai.Goals.Movement;
+using ConsolesForever.Entities.Ai.Goals.Targeting;
 using ConsolesForever.Entities.Ai.Pathfinding;
 using ConsolesForever.Entities.Effects;
 using ConsolesForever.Entities.Mobs;
@@ -51,6 +54,7 @@ public sealed class Moa : GlidingAnimal, IWingedBird
     private const int HungerOdds = 2000;
     private const int AngerOdds = 10;
     private const int Meals = 3;
+    private const int HuntOdds = 10;
     private const int GrowthStep = 8000;
     private const float Half = 0.5f;
 
@@ -113,6 +117,8 @@ public sealed class Moa : GlidingAnimal, IWingedBird
         }
     }
 
+    private bool IsGuarding => Followed == null && IsPlayerGrown && !IsBaby();
+
     protected override double SeatDepth => IsSitting ? SittingSeat : StandingSeat;
 
     protected override double LeapSpeed => OnGround ? GroundLeap : IsAfloat ? WaterLeap : AirLeap;
@@ -153,9 +159,12 @@ public sealed class Moa : GlidingAnimal, IWingedBird
         GoalSelector.AddGoal(0, new FloatGoal(this), true);
         GoalSelector.AddGoal(1, new PanicGoal(this, 0.65), true);
         GoalSelector.AddGoal(2, new MoaFollowGoal(this, 1.0), true);
+        GoalSelector.AddGoal(3, new MoaFightGoal(this, 1.0), true);
         GoalSelector.AddGoal(4, new FallStrollGoal(this, 0.35), true);
         GoalSelector.AddGoal(5, new LookAtPlayerGoal(this, typeof(Player), Watch), true);
         GoalSelector.AddGoal(6, new RandomLookAroundGoal(this), true);
+        TargetSelector.AddGoal(1, HuntFor(typeof(Swet), prey => IsGuarding && prey is Swet { IsFriendly: false }), true);
+        TargetSelector.AddGoal(2, HuntFor(typeof(AechorPlant), prey => IsGuarding), true);
     }
 
     public override void RegisterAttributes()
@@ -292,6 +301,9 @@ public sealed class Moa : GlidingAnimal, IWingedBird
         if (Level.IsClientSide)
             Puffs.Surround(this, LeapPuffs);
     }
+
+    private NearestAttackableTargetGoal HuntFor(System.Type prey, Func<Entity, bool> isPrey) =>
+        new(this, prey, HuntOdds, false, false, new PreyFilter(isPrey), false, false);
 
     private bool WantsFood(ItemInstance stack) =>
         s_food.Contains(stack.GetItem()) && (IsBaby() ? IsHungry : GetHealth() < GetMaxHealth());

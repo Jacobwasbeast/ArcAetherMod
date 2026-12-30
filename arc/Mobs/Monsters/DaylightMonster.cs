@@ -1,3 +1,4 @@
+using ArcAether.Ground;
 using ConsolesForever.Core;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Levels;
@@ -13,6 +14,8 @@ public abstract class DaylightMonster : AetherMonster
     }
 
     protected virtual int DarkestLight => DimLight;
+
+    protected bool IsOnGrass => Level.GetBlock(new BlockPos(this).Below()) == AetherGround.Grass;
 
     public override bool IsDarkEnoughToSpawn() => Level.GetRawBrightness(new BlockPos(this)) > DarkestLight;
 

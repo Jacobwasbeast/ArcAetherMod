@@ -20,15 +20,9 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
     private const string SavedSaddle = "Saddled";
     private const float RiddenStep = 1.0f;
     private const float WalkingStep = 0.5f;
-    private const float SidewaysShare = 0.5f;
-    private const float BackwardsShare = 0.25f;
-    private const float PitchShare = 0.5f;
-    private const float FullTurn = 360.0f;
     private const float WalkingDrift = 0.02f;
     private const float DriftShare = 0.25f;
     private const float RiddenPace = 0.625f;
-    private const double SwimLift = 0.04;
-    private const double JumpBoost = 0.1;
     private const double Seat = 0.25;
     private const float SaddleVolume = 0.5f;
     private const float SaddleRange = 16.0f;
@@ -36,7 +30,7 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
     private static EntityDataAccessor<bool> s_isSaddled;
     private static EntityDataAccessor<bool> s_isGrounded;
 
-    private bool _isLeaping;
+    private readonly Reins _reins = new();
 
     protected SaddledAnimal(Level level) : base(level)
     {
@@ -76,7 +70,7 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
         if (Rider is { } rider)
         {
             if (OnGround)
-                _isLeaping = false;
+                _reins.EndLeap();
             if (!Level.IsClientSide)
                 Pilots.KeepAloft(rider);
         }
@@ -101,22 +95,11 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
             return;
         }
 
-        Face(rider);
-        if (rider.Jumping && CanLeap)
-            Rise();
-        if (IsControlledByLocalInstance())
-        {
-            SetSpeed(RiddenSpeed);
-            base.Travel(rider.Xxa * SidewaysShare, lift,
-                rider.Zza > 0.0f ? rider.Zza : rider.Zza * BackwardsShare);
-        }
-        else if (rider is Player)
-        {
-            Xd = 0.0;
-            Yd = 0.0;
-            Zd = 0.0;
-        }
-
+        _reins.Face(this, rider);
+        if (rider.Jumping && CanLeap && _reins.Leap(this, LeapSpeed))
+            OnLeap();
+        if (_reins.Steer(this, rider, RiddenSpeed, out float sideways, out float ahead))
+            base.Travel(sideways, lift, ahead);
         UpdateModelAnimation();
     }
 
@@ -197,30 +180,5 @@ public abstract class SaddledAnimal : AetherAnimal, ISaddleable, ISteadyMount
     {
     }
 
-    protected void EndLeap() => _isLeaping = false;
-
-    private void Face(LivingEntity rider)
-    {
-        SetRot(rider.YRot % FullTurn, rider.XRot * PitchShare % FullTurn);
-        YRotO = YRot;
-        YBodyRot = YRot;
-        YHeadRot = YRot;
-    }
-
-    private void Rise()
-    {
-        if (_isLeaping)
-        {
-            if (IsAfloat)
-                Yd += SwimLift;
-            return;
-        }
-
-        _isLeaping = true;
-        Yd = LeapSpeed * GetBlockJumpFactor();
-        if (HasEffect(MobEffects.Jump))
-            Yd += JumpBoost * (GetEffect(MobEffects.Jump).Amplifier + 1);
-        HasImpulse = true;
-        OnLeap();
-    }
+    protected void EndLeap() => _reins.EndLeap();
 }

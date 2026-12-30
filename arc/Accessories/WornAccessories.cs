@@ -1,3 +1,4 @@
+using Arc.Api.Tags;
 using ArcCurios;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Blocks.States;
@@ -21,6 +22,18 @@ internal static class WornAccessories
             if (worn.GetItem((uint)slot).GetItem() == item)
                 return worn.GetItem((uint)slot);
         return ItemInstance.Empty;
+    }
+
+    internal static bool HasAny(Player player, Tag<Item> items)
+    {
+        CurioInventory worn = Curios.Of(player);
+        for (int slot = 0; slot < worn.Size; ++slot)
+        {
+            if (items.Contains(worn.GetItem((uint)slot).GetItem()))
+                return true;
+        }
+
+        return false;
     }
 
     internal static void Tick(Player player)

@@ -31,6 +31,8 @@ internal static class MobRendering
         Add(AetherAnimals.Moa, dispatcher => new MoaRenderer(dispatcher));
         Add(AetherMonsters.AechorPlant, dispatcher => new AechorPlantRenderer(dispatcher));
         Add(AetherMonsters.Cockatrice, dispatcher => new CockatriceRenderer(dispatcher));
+        Add(AetherMonsters.BlueSwet, dispatcher => new SwetRenderer(dispatcher, "swet/swet_blue"));
+        Add(AetherMonsters.GoldenSwet, dispatcher => new SwetRenderer(dispatcher, "swet/swet_golden"));
         RegisterMoaDetails();
     }
 

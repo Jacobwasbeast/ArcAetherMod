@@ -17,6 +17,8 @@ internal static class AetherSpawns
         biome.AmbientCreatures.Add(new MobSpawnerData(10, AetherAnimals.Aerwhale.GameType, 1, 1));
         biome.SpawnCosts[AetherAnimals.Aerwhale.GameType] = new MobSpawnCost(0.5, 0.11);
         AddMonster(biome, AetherMonsters.AechorPlant, 7, new MobSpawnCost(0.4, 0.11));
+        AddMonster(biome, AetherMonsters.BlueSwet, 6, new MobSpawnCost(0.5, 0.1));
+        AddMonster(biome, AetherMonsters.GoldenSwet, 6, new MobSpawnCost(0.5, 0.1));
         AddMonster(biome, AetherMonsters.Cockatrice, 8, new MobSpawnCost(0.5, 0.15));
     }
 
