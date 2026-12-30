@@ -5,6 +5,7 @@ using ArcAether.Boats;
 using ArcAether.Buckets;
 using ArcAether.Building;
 using ArcAether.Clouds;
+using ArcAether.Cold;
 using ArcAether.Darts;
 using ArcAether.Effects;
 using ArcAether.Floating;
@@ -71,5 +72,6 @@ public sealed class AetherMod : IModInitializer
         AetherShelves.Register();
         AetherWorld.Register();
         AetherClocks.Register();
+        ColdAir.Register();
     }
 }
