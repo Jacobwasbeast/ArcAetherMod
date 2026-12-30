@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "minecraft:lead",
+  "pattern": [
+    "SS ",
+    "SB ",
+    "  S"
+  ],
+  "key": {
+    "B": {
+      "tag": "aether:swet_balls"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "result": {
+    "item": "minecraft:lead",
+    "count": 2
+  }
+}

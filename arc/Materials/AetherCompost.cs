@@ -1,4 +1,5 @@
 using Arc.Api.Content;
+using ArcAether.Food;
 using ArcAether.Plants;
 using ArcAether.Trees;
 using ConsolesForever.Blocks;
@@ -18,7 +19,7 @@ internal static class AetherCompost
             AetherPlants.SkyrootSapling, AetherPlants.GoldenOakSapling);
         Add(BushChance, AetherPlants.BerryBush, AetherPlants.BerryBushStem);
         Add(FlowerChance, AetherPlants.PurpleFlower, AetherPlants.WhiteFlower);
-        CompostingChanceRegistry.Instance.Add(AetherMaterials.BlueBerry, LightChance);
+        CompostingChanceRegistry.Instance.Add(AetherFoods.BlueBerry, LightChance);
     }
 
     private static void Add(float chance, params Block[] blocks)

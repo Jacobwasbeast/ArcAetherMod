@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minecraft:music_disc_stal"
+  },
+  "result": "aether:music_disc_klepto",
+  "experience": 1.0,
+  "cookingtime": 200
+}

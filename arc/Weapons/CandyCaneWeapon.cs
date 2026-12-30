@@ -1,4 +1,4 @@
-using ArcAether.Materials;
+using ArcAether.Food;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
@@ -12,6 +12,6 @@ internal sealed class CandyCaneWeapon : WeaponAbility
     internal override void Strike(ItemInstance weapon, LivingEntity target, LivingEntity attacker)
     {
         if (target is not Player && target.Random.NextInt(CandyChance) == 0)
-            target.SpawnAtLocation(new ItemInstance(AetherMaterials.CandyCane), 0.0f);
+            target.SpawnAtLocation(new ItemInstance(AetherFoods.CandyCane), 0.0f);
     }
 }

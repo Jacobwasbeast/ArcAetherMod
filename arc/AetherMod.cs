@@ -7,11 +7,14 @@ using ArcAether.Clouds;
 using ArcAether.Darts;
 using ArcAether.Effects;
 using ArcAether.Floating;
+using ArcAether.Food;
 using ArcAether.Furniture;
 using ArcAether.Ground;
+using ArcAether.LifeShards;
 using ArcAether.Materials;
 using ArcAether.Ores;
 using ArcAether.Plants;
+using ArcAether.Records;
 using ArcAether.Sounds;
 using ArcAether.Tools;
 using ArcAether.Trees;
@@ -28,6 +31,8 @@ public sealed class AetherMod : IModInitializer
     public void OnInitialize()
     {
         AetherSounds.Register();
+        AetherEffects.Register();
+        AetherFoods.Register();
         AetherGround.Register();
         AetherClouds.Register();
         AetherTrees.Register();
@@ -44,8 +49,10 @@ public sealed class AetherMod : IModInitializer
         AetherTools.Register();
         AetherWeapons.Register();
         AetherArmour.Register();
-        AetherEffects.Register();
         AetherDarts.Register();
+        AetherTreasures.Register();
+        LifeShardItem.Register();
+        AetherRecords.Register();
         AetherMaterials.Register();
         AetherCompost.Register();
         AetherShelves.Register();

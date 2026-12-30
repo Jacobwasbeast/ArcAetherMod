@@ -16,11 +16,14 @@ internal static class AetherSounds
 
     internal static SoundEvent DartHit { get; private set; }
 
+    internal static SoundEvent SwetBallUse { get; private set; }
+
     internal static void Register()
     {
         KnifeThrow = AetherRegistry.AddSound("item.lightning_knife.shoot");
         HammerThrow = AetherRegistry.AddSound("item.hammer_of_kingbdogz.shoot");
         DartShoot = AetherRegistry.AddSound("item.dart_shooter.shoot");
+        SwetBallUse = AetherRegistry.AddSound("item.swet_ball.use");
         DartHit = AetherRegistry.AddSound("entity.dart.hit");
     }
 

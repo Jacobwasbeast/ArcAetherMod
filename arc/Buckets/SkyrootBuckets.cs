@@ -1,10 +1,11 @@
-using System.Collections.Generic;
 using Arc.Api.Content;
 using Arc.Api.Event.Player;
+using ArcAether.Effects;
 using ConsolesForever.Blocks.Containers;
 using ConsolesForever.Blocks.Dispensing;
 using ConsolesForever.Items;
 using ConsolesForever.Items.Tools;
+using System.Collections.Generic;
 
 namespace ArcAether.Buckets;
 
@@ -12,6 +13,8 @@ internal static class SkyrootBuckets
 {
     private const int EmptyStack = 16;
     private const int Fuel = 200;
+    private const int RemedyTicks = 200;
+    private const int PoisonTicks = 500;
 
     private static readonly Dictionary<Item, Item> s_twins = new();
 
@@ -28,6 +31,9 @@ internal static class SkyrootBuckets
         AddFilled("skyroot_cod_bucket", BucketFillType.Fish, Items.FishBucket);
         AddFilled("skyroot_tropical_fish_bucket", BucketFillType.Tropical, Items.TropicalBucket);
         Add("skyroot_milk_bucket", BucketFillType.Milk, Items.MilkBucket).SetCraftingRemainingItem(Empty);
+        AddDosed("skyroot_remedy_bucket", new DosedBucketItem(AetherEffects.Remedy, RemedyTicks, Rarity.Rare));
+        AddDosed("skyroot_poison_bucket",
+            new DosedBucketItem(AetherEffects.Inebriation, PoisonTicks, Rarity.Common));
         UseEntityCallback.Event.Register(AnimalBuckets.Fill);
     }
 
@@ -41,6 +47,9 @@ internal static class SkyrootBuckets
 
     private static void AddFilled(string name, BucketFillType fill, Item twin) =>
         Add(name, fill, twin, new FilledSkyrootBucketDispensing()).SetCraftingRemainingItem(Empty);
+
+    private static void AddDosed(string name, DosedBucketItem bucket) =>
+        AetherRegistry.AddItem(name, bucket, AetherShelves.FoodAndDrinks).SetCraftingRemainingItem(Empty);
 
     private static Item Add(string name, BucketFillType fill, Item twin, DefaultDispenseItemBehavior dispensing)
     {

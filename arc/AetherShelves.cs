@@ -1,4 +1,5 @@
 using ArcAether.Building;
+using ArcAether.Food;
 using ArcAether.Ground;
 using ArcAether.Materials;
 using ArcAether.Tools;
@@ -25,7 +26,7 @@ internal static class AetherShelves
         NaturalBlocks.Register(() => new ItemInstance(AetherGround.Grass));
         FunctionalBlocks.Register(() => new ItemInstance(AetherTorches.Ambrosium));
         EquipmentAndUtilities.Register(() => new ItemInstance(AetherTools.GravititePickaxe));
-        FoodAndDrinks.Register(() => new ItemInstance(AetherMaterials.BlueBerry));
+        FoodAndDrinks.Register(() => new ItemInstance(AetherFoods.BlueBerry));
         Ingredients.Register(() => new ItemInstance(AetherMaterials.AmbrosiumShard));
     }
 }

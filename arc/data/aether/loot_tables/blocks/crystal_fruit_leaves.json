@@ -35,6 +35,15 @@
                 }
               ],
               "name": "aether:crystal_fruit_leaves"
+            },
+            {
+              "type": "minecraft:item",
+              "functions": [
+                {
+                  "function": "minecraft:explosion_decay"
+                }
+              ],
+              "name": "aether:white_apple"
             }
           ]
         }
