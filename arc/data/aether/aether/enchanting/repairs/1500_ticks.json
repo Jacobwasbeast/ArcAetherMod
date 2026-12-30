@@ -1,6 +1,9 @@
 {
   "ingredient": [
     {
+      "item": "aether:diamond_gloves"
+    },
+    {
       "item": "aether:gravitite_axe"
     },
     {
@@ -8,6 +11,9 @@
     },
     {
       "item": "aether:gravitite_chestplate"
+    },
+    {
+      "item": "aether:gravitite_gloves"
     },
     {
       "item": "aether:gravitite_helmet"

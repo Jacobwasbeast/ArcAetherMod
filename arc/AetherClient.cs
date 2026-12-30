@@ -1,5 +1,7 @@
 using Arc;
+using ArcAether.Controls;
 using ArcAether.Rendering;
+using ArcAether.Rendering.Accessories;
 using ArcAether.Rendering.Darts;
 using ArcAether.Rendering.Effects;
 using ArcAether.Rendering.Furniture;
@@ -22,5 +24,7 @@ public sealed class AetherClient : IClientModInitializer
         ParachuteRendering.Register();
         EffectVignettes.Register();
         AetherScreens.Register();
+        AccessoryRendering.Register();
+        CloakToggle.Register();
     }
 }

@@ -1,0 +1,15 @@
+{
+  "ingredient": [
+    {
+      "item": "aether:iron_ring"
+    },
+    {
+      "item": "aether:golden_ring"
+    }
+  ],
+  "result": {
+    "item": "aether:ice_ring"
+  },
+  "ticks": 800,
+  "experience": 1.0
+}

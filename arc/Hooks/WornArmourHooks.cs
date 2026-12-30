@@ -1,6 +1,8 @@
 using Arc;
+using ArcAether.Accessories;
 using ArcAether.Armour;
 using ConsolesForever.Entities;
+using ConsolesForever.Entities.Players;
 
 namespace ArcAether.Hooks;
 
@@ -8,7 +10,12 @@ namespace ArcAether.Hooks;
 public static class WornArmourHooks
 {
     [Inject("Tick", At.Return)]
-    public static void Ticking(LivingEntity self, ref CallbackInfo ci) => WornArmour.Tick(self);
+    public static void Ticking(LivingEntity self, ref CallbackInfo ci)
+    {
+        WornArmour.Tick(self);
+        if (self is Player player)
+            WornAccessories.Tick(player);
+    }
 
     [Inject("JumpFromGround", At.Return)]
     public static void Jumping(LivingEntity self, ref CallbackInfo ci) => WornArmour.FindAbility(self).Jump(self);

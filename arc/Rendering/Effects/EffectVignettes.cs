@@ -1,4 +1,5 @@
 using Arc.Api.Client.Rendering;
+using ArcAether.Accessories;
 using ArcAether.Effects;
 using ConsolesForever.Client;
 using ConsolesForever.Client.Players;
@@ -18,6 +19,7 @@ internal static class EffectVignettes
     private const uint White = 0x00FFFFFF;
 
     private static readonly ResourceLocation s_inebriation = new(AetherMod.Id, "blur/inebriation_vignette");
+    private static readonly ResourceLocation s_repulsion = new(AetherMod.Id, "blur/shield_of_repulsion_vignette");
     private static readonly ResourceLocation s_remedy = new(AetherMod.Id, "blur/remedy_vignette");
     private static readonly int[] s_remedyStarts = new int[Minecraft.GetInstance().LocalPlayers.Length];
 
@@ -37,6 +39,8 @@ internal static class EffectVignettes
         }
 
         DrawRemedy(context, player.GetEffect(AetherEffects.Remedy));
+        if (Repulsion.GetFlash(player) is > 0.0f and var flash)
+            Cover(context, s_repulsion, flash);
     }
 
     private static void DrawRemedy(HudDrawContext context, MobEffectInstance remedy)

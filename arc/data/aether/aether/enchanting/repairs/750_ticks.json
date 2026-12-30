@@ -1,6 +1,9 @@
 {
   "ingredient": [
     {
+      "item": "aether:iron_gloves"
+    },
+    {
       "item": "aether:zanite_axe"
     },
     {
@@ -8,6 +11,9 @@
     },
     {
       "item": "aether:zanite_chestplate"
+    },
+    {
+      "item": "aether:zanite_gloves"
     },
     {
       "item": "aether:zanite_helmet"

@@ -1,3 +1,4 @@
+using ArcAether.Armour;
 using ArcAether.Building;
 using ArcAether.Food;
 using ArcAether.Ground;
@@ -5,6 +6,7 @@ using ArcAether.Materials;
 using ArcAether.Tools;
 using ArcAether.Utility;
 using ArcAether.Woods;
+using ConsolesForever.Entities;
 using ConsolesForever.Items;
 
 namespace ArcAether;
@@ -16,6 +18,8 @@ internal static class AetherShelves
     internal static AetherShelf NaturalBlocks { get; } = new("natural_blocks");
     internal static AetherShelf FunctionalBlocks { get; } = new("functional_blocks");
     internal static AetherShelf EquipmentAndUtilities { get; } = new("equipment_and_utilities");
+    internal static AetherShelf ArmourAndAccessories { get; } = new("armor_and_accessories");
+
     internal static AetherShelf FoodAndDrinks { get; } = new("food_and_drinks");
     internal static AetherShelf Ingredients { get; } = new("ingredients");
 
@@ -26,6 +30,8 @@ internal static class AetherShelves
         NaturalBlocks.Register(() => new ItemInstance(AetherGround.Grass));
         FunctionalBlocks.Register(() => new ItemInstance(AetherTorches.Ambrosium));
         EquipmentAndUtilities.Register(() => new ItemInstance(AetherTools.GravititePickaxe));
+        ArmourAndAccessories.Register(() =>
+            new ItemInstance(AetherArmour.Get(ArmourMetal.Valkyrie, EquipmentSlot.Chest)));
         FoodAndDrinks.Register(() => new ItemInstance(AetherFoods.BlueBerry));
         Ingredients.Register(() => new ItemInstance(AetherMaterials.AmbrosiumShard));
     }

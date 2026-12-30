@@ -1,4 +1,5 @@
 using Arc;
+using ArcAether.Accessories;
 using ArcAether.Tools;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Entities.Players;
@@ -15,5 +16,6 @@ public static class MiningSpeedHooks
         ItemInstance tool = self.GetMainHandItem();
         if (!tool.IsEmpty())
             result = AetherTools.AbilityOf(tool).ChangeSpeed(tool, ForeignTools.Slow(tool, state, result));
+        result = WornAccessories.ChangeSpeed(self, result);
     }
 }

@@ -1,6 +1,9 @@
 {
   "ingredient": [
     {
+      "item": "aether:leather_gloves"
+    },
+    {
       "item": "aether:skyroot_axe"
     },
     {

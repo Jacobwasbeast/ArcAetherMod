@@ -1,6 +1,9 @@
 {
   "ingredient": [
     {
+      "item": "aether:chainmail_gloves"
+    },
+    {
       "item": "minecraft:chainmail_boots"
     },
     {

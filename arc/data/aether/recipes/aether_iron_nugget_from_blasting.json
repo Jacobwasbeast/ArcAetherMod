@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": [
+    {
+      "item": "aether:iron_gloves"
+    },
+    {
+      "item": "aether:iron_pendant"
+    },
+    {
+      "item": "aether:iron_ring"
+    },
+    {
+      "item": "aether:chainmail_gloves"
+    }
+  ],
+  "result": "minecraft:iron_nugget",
+  "experience": 0.1,
+  "cookingtime": 100
+}

@@ -1,6 +1,9 @@
 {
   "ingredient": [
     {
+      "item": "aether:golden_gloves"
+    },
+    {
       "item": "minecraft:fishing_rod"
     },
     {

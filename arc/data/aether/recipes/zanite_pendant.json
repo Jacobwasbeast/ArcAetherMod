@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "S S",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "aether:gems/zanite"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "result": {
+    "item": "aether:zanite_pendant"
+  }
+}

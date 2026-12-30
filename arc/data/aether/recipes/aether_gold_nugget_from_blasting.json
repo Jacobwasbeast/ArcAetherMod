@@ -2,6 +2,15 @@
   "type": "minecraft:blasting",
   "ingredient": [
     {
+      "item": "aether:golden_gloves"
+    },
+    {
+      "item": "aether:golden_pendant"
+    },
+    {
+      "item": "aether:golden_ring"
+    },
+    {
       "item": "aether:victory_medal"
     }
   ],

@@ -12,7 +12,6 @@ internal sealed class ArmourMetal
     private static readonly int[] s_heavy = { 3, 6, 8, 3 };
 
     private readonly Tag<Item> _repairs;
-    private readonly bool _isLoot;
 
     private ArmourMetal(string name, int durability, int[] protection, int enchantability, float toughness,
         ArmourAbility ability, bool isLoot = true)
@@ -22,7 +21,7 @@ internal sealed class ArmourMetal
             AetherRegistry.AddSound("item.armor.equip_" + name), toughness, 0.0f);
         Ability = ability;
         _repairs = TagRegistry.Item(AetherRegistry.Id(name + "_repairing"));
-        _isLoot = isLoot;
+        IsLoot = isLoot;
     }
 
     internal static ArmourMetal Zanite { get; } =
@@ -47,13 +46,17 @@ internal sealed class ArmourMetal
 
     internal ArmourAbility Ability { get; }
 
+    internal bool IsLoot { get; }
+
     internal EquipmentSlot[] Slots { get; set; }
+
+    internal Item Gloves { get; set; }
 
     internal bool Repairs(ItemInstance stack) => _repairs.Contains(stack.GetItem());
 
     internal Rarity GetRarity(ItemInstance stack)
     {
-        if (_isLoot)
+        if (IsLoot)
             return AetherRarity.Loot;
         return stack.IsEnchanted() ? Rarity.Rare : Rarity.Common;
     }

@@ -1,5 +1,6 @@
 using System;
 using Arc.Api.Attachments;
+using ArcCurios;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
@@ -57,10 +58,25 @@ internal static class PhoenixCooling
             ItemInstance worn = player.GetItemSlot(slot);
             if (!WornArmour.Is(worn, ArmourMetal.Phoenix))
                 continue;
-            var hardened = new ItemInstance(AetherArmour.Get(ArmourMetal.Obsidian, slot), 1, worn.AuxValue);
-            if (worn.HasTag())
-                hardened.SetTag((CompoundTag)worn.Tag.Copy());
-            player.SetItemSlot(slot, hardened);
+            player.SetItemSlot(slot, Copy(worn, AetherArmour.Get(ArmourMetal.Obsidian, slot)));
         }
+
+        HardenGloves(player);
+    }
+
+    private static void HardenGloves(Player player)
+    {
+        CurioInventory worn = Curios.Of(player);
+        for (int slot = 0; slot < worn.Size; ++slot)
+            if (worn.GetItem((uint)slot).GetItem() == ArmourMetal.Phoenix.Gloves)
+                worn.SetItem((uint)slot, Copy(worn.GetItem((uint)slot), ArmourMetal.Obsidian.Gloves));
+    }
+
+    private static ItemInstance Copy(ItemInstance worn, Item hardened)
+    {
+        var copy = new ItemInstance(hardened, 1, worn.AuxValue);
+        if (worn.HasTag())
+            copy.SetTag((CompoundTag)worn.Tag.Copy());
+        return copy;
     }
 }

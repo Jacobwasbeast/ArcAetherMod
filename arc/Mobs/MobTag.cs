@@ -16,5 +16,9 @@ internal sealed class MobTag
 
     internal static MobTag Unlaunchable { get; } = new("unlaunchable");
 
+    internal static MobTag Deflectable { get; } = new("deflectable_projectiles");
+
+    internal static MobTag IgnoresInvisibility { get; } = new("ignore_invisibility");
+
     internal bool Contains(Entity entity) => _tag.Contains(new Identifier(entity.GetEncodeId()));
 }

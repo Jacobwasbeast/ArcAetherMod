@@ -1,0 +1,15 @@
+{
+  "ingredient": [
+    {
+      "item": "aether:iron_pendant"
+    },
+    {
+      "item": "aether:golden_pendant"
+    }
+  ],
+  "result": {
+    "item": "aether:ice_pendant"
+  },
+  "ticks": 800,
+  "experience": 1.0
+}

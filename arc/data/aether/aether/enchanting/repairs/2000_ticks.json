@@ -1,6 +1,9 @@
 {
   "ingredient": [
     {
+      "item": "aether:netherite_gloves"
+    },
+    {
       "item": "minecraft:netherite_axe"
     },
     {

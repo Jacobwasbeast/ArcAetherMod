@@ -35,7 +35,7 @@ internal static class AetherArmour
         metal.Slots = slots;
         foreach (EquipmentSlot slot in slots)
             s_pieces[(metal, slot)] = AetherRegistry.AddItem(metal.Name + "_" + NameOf(slot),
-                new AetherArmourItem(metal, slot), AetherShelves.EquipmentAndUtilities);
+                new AetherArmourItem(metal, slot), AetherShelves.ArmourAndAccessories);
     }
 
     private static string NameOf(EquipmentSlot slot)

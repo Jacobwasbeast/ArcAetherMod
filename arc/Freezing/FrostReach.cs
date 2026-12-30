@@ -6,6 +6,7 @@ namespace ArcAether.Freezing;
 internal sealed class FrostReach
 {
     private const float IcestoneReachSquared = 8.0f;
+    private const float WearerReachSquared = 1.9f * 1.9f;
 
     internal FrostReach(float squaredRadius)
     {
@@ -20,6 +21,8 @@ internal sealed class FrostReach
     }
 
     internal static FrostReach Icestone { get; } = new(IcestoneReachSquared);
+
+    internal static FrostReach Wearer { get; } = new(WearerReachSquared);
 
     internal BlockPos[] Offsets { get; }
 }
