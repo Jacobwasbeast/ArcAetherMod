@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <None Include="$(UpstreamAssets)**/*" Link="assets/aether/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(GeneratedAssets)**/*" Link="assets/aether/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(GeneratedAssets)**/*" Exclude="$(GeneratedAssets)models/block/skyroot_bed_*.json" Link="assets/aether/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../LICENSE.txt;../LICENSE-ASSETS.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

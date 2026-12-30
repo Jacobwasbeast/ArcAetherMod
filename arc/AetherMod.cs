@@ -1,6 +1,7 @@
 using Arc;
 using ArcAether.Building;
 using ArcAether.Clouds;
+using ArcAether.Furniture;
 using ArcAether.Ground;
 using ArcAether.Materials;
 using ArcAether.Ores;
@@ -25,6 +26,7 @@ public sealed class AetherMod : IModInitializer
         AetherMasonry.Register();
         AetherOres.Register();
         AetherTorches.Register();
+        SkyrootFurniture.Register();
         AetherMaterials.Register();
         AetherCompost.Register();
         AetherShelves.Register();
