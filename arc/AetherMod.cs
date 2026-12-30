@@ -22,6 +22,7 @@ using ArcAether.Presents;
 using ArcAether.Records;
 using ArcAether.Sounds;
 using ArcAether.Terrain;
+using ArcAether.Time;
 using ArcAether.Tools;
 using ArcAether.Trees;
 using ArcAether.Utility;
@@ -55,6 +56,7 @@ public sealed class AetherMod : IModInitializer
         AetherPresents.Register();
         AetherPortals.Register();
         AetherMachines.Register();
+        SunAltars.Register();
         AetherTools.Register();
         AetherWeapons.Register();
         AetherArmour.Register();
@@ -68,5 +70,6 @@ public sealed class AetherMod : IModInitializer
         AetherCompost.Register();
         AetherShelves.Register();
         AetherWorld.Register();
+        AetherClocks.Register();
     }
 }

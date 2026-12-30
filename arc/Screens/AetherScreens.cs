@@ -10,6 +10,7 @@ internal static class AetherScreens
     {
         Register(RefiningKind.Altar);
         Register(RefiningKind.Freezer);
+        SunAltarScene.Register();
     }
 
     private static void Register(RefiningKind kind) => ScreenRegistry.Register(kind.MenuType,
