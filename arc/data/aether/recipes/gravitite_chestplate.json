@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "aether:processed/gravitite"
+    }
+  },
+  "result": {
+    "item": "aether:gravitite_chestplate"
+  }
+}

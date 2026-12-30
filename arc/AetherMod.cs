@@ -1,4 +1,5 @@
 using Arc;
+using ArcAether.Armour;
 using ArcAether.Boats;
 using ArcAether.Buckets;
 using ArcAether.Building;
@@ -42,6 +43,7 @@ public sealed class AetherMod : IModInitializer
         SkyrootBoats.Register();
         AetherTools.Register();
         AetherWeapons.Register();
+        AetherArmour.Register();
         AetherEffects.Register();
         AetherDarts.Register();
         AetherMaterials.Register();
