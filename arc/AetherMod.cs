@@ -13,6 +13,7 @@ using ArcAether.Ground;
 using ArcAether.LifeShards;
 using ArcAether.Materials;
 using ArcAether.Ores;
+using ArcAether.Parachutes;
 using ArcAether.Plants;
 using ArcAether.Records;
 using ArcAether.Sounds;
@@ -50,6 +51,7 @@ public sealed class AetherMod : IModInitializer
         AetherWeapons.Register();
         AetherArmour.Register();
         AetherDarts.Register();
+        AetherParachutes.Register();
         AetherTreasures.Register();
         LifeShardItem.Register();
         AetherRecords.Register();
