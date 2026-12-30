@@ -11,6 +11,9 @@ internal static class AetherSpawns
         AddHerd(biome, AetherAnimals.Phyg, 10, 3, 4);
         AddHerd(biome, AetherAnimals.Sheepuff, 12, 3, 4);
         AddHerd(biome, AetherAnimals.FlyingCow, 12, 2, 5);
+        AddHerd(biome, AetherAnimals.Aerbunny, 11, 3, 3);
+        biome.AmbientCreatures.Add(new MobSpawnerData(10, AetherAnimals.Aerwhale.GameType, 1, 1));
+        biome.SpawnCosts[AetherAnimals.Aerwhale.GameType] = new MobSpawnCost(0.5, 0.11);
     }
 
     private static void AddHerd(Biome biome, MobKind kind, int weight, int fewest, int most) =>

@@ -21,6 +21,8 @@ internal static class MobRendering
         Add(AetherAnimals.FlyingCow, dispatcher => MakeWinged(dispatcher, "flying_cow", new CowModel(),
             new CowModel(), MobTextures.Find("flying_cow/flying_cow_saddle")));
         Add(AetherAnimals.Sheepuff, MakeSheepuff);
+        Add(AetherAnimals.Aerbunny, dispatcher => new AerbunnyRenderer(dispatcher));
+        Add(AetherAnimals.Aerwhale, dispatcher => new AerwhaleRenderer(dispatcher));
     }
 
     private static EntityRenderer MakePhyg(EntityRenderDispatcher dispatcher)

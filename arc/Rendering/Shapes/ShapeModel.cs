@@ -14,8 +14,6 @@ internal abstract class ShapeModel : Model
     private const float YoungHead = 0.75f;
     private const float BodyDrop = 24.0f;
 
-    private static readonly SkinAdjustments s_noAdjustments = new();
-
     private readonly Dictionary<string, ModelPart> _parts;
     private readonly ModelPart[] _roots;
     private readonly ModelPart _head;
@@ -30,10 +28,12 @@ internal abstract class ShapeModel : Model
         _youngPose = youngPose;
     }
 
+    protected static SkinAdjustments NoAdjustments { get; } = new();
+
     public override void Render(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks,
         float netHeadYaw, float headPitch, float scale, bool useDisplayList)
     {
-        SetupAnim(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, entity, s_noAdjustments);
+        SetupAnim(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, entity, NoAdjustments);
         if (!Young)
         {
             foreach (ModelPart part in _roots)

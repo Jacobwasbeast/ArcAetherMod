@@ -32,6 +32,7 @@ public sealed class AetherClient : IClientModInitializer
         AetherScreens.Register();
         AccessoryRendering.Register();
         CloakToggle.Register();
+        AerbunnyHop.Register();
         AetherClockHands.Register();
     }
 }

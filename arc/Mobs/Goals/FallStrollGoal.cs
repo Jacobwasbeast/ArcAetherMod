@@ -17,6 +17,10 @@ internal sealed class FallStrollGoal : RandomStrollGoal
     {
     }
 
+    internal FallStrollGoal(PathfinderMob mob, double speed, int interval) : base(mob, speed, interval)
+    {
+    }
+
     public override Vec3 GetPosition()
     {
         if (Mob.IsInWaterOrBubble())

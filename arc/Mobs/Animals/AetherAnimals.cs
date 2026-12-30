@@ -10,11 +10,18 @@ internal static class AetherAnimals
     internal static MobKind FlyingCow { get; private set; }
     internal static MobKind Phyg { get; private set; }
     internal static MobKind Sheepuff { get; private set; }
+    internal static MobKind Aerbunny { get; private set; }
+
+    internal static MobKind Aerwhale { get; private set; }
+
+    internal static SoundEvent Lift { get; private set; }
+
     internal static SoundEvent Milk { get; private set; }
     internal static SoundEvent Shear { get; private set; }
 
     internal static void Register()
     {
+        Lift = MobVoice.Sound("aerbunny", "lift");
         Milk = MobVoice.Sound("flying_cow", "milk");
         Shear = MobVoice.Sound("sheepuff", "shear");
         FlyingCow = Add<FlyingCow>("flying_cow", (type, level) => new FlyingCow(level), 0.9f, 1.4f,
@@ -23,10 +30,18 @@ internal static class AetherAnimals
             0xFFD939).MakeFallProof();
         Sheepuff = Add<Sheepuff>("sheepuff", (type, level) => new Sheepuff(level), 0.9f, 1.3f,
             MobVoice.OfWalker("sheepuff"), 0xE2FCFF, 0xCB9090);
+        Aerbunny = Add<Aerbunny>("aerbunny", (type, level) => new Aerbunny(level), 0.6f, 0.5f,
+            MobVoice.OfQuiet("aerbunny"), 0xE2FCFF, 0xFFDFF9).MakeFallProof();
+        Aerwhale = MobRegistry.Add("aerwhale", MobRegistry.Build<Aerwhale>(SpawnGroup.Ambient,
+            (type, level) => new Aerwhale(level), 3.0f, 3.0f).FireImmune(), MobVoice.Of("aerwhale"), 0xC0E7FD,
+            0x879EAA);
         Fleece.Register();
+        AerbunnyKeeper.Register();
         SaddledAnimal.DefineData(FlyingCow.GameType);
         SaddledAnimal.DefineData(Phyg.GameType);
         Animals.Sheepuff.DefineData(Sheepuff.GameType);
+        Animals.Aerbunny.DefineData(Aerbunny.GameType);
+        Animals.Aerwhale.DefineData(Aerwhale);
     }
 
     private static MobKind Add<T>(string name, EntityType<T>.EntityFactory create, float width, float height,

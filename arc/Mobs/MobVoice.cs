@@ -17,6 +17,8 @@ internal sealed class MobVoice
         Ambient = Sound(mob, "ambient"), Hurt = Sound(mob, "hurt"), Death = Sound(mob, "death")
     };
 
+    internal static MobVoice OfQuiet(string mob) => new() { Hurt = Sound(mob, "hurt"), Death = Sound(mob, "death") };
+
     internal static MobVoice OfWalker(string mob) => new()
     {
         Ambient = Sound(mob, "ambient"), Hurt = Sound(mob, "hurt"), Death = Sound(mob, "death"),

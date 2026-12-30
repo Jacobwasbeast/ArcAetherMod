@@ -36,6 +36,6 @@ internal static class AetherShelves
             new ItemInstance(AetherArmour.Get(ArmourMetal.Valkyrie, EquipmentSlot.Chest)));
         FoodAndDrinks.Register(() => new ItemInstance(AetherFoods.BlueBerry));
         Ingredients.Register(() => new ItemInstance(AetherMaterials.AmbrosiumShard));
-        SpawnEggs.Register(() => new ItemInstance(AetherAnimals.Phyg.Egg));
+        SpawnEggs.Register(() => new ItemInstance(AetherAnimals.Aerbunny.Egg));
     }
 }
