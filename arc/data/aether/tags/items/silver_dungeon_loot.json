@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "aether:lightning_sword",
+    "aether:holy_sword",
     "aether:valkyrie_pickaxe",
     "aether:valkyrie_axe",
     "aether:valkyrie_shovel",

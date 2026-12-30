@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArcAether.Gear;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Attributes;
@@ -11,24 +12,26 @@ namespace ArcAether.Tools;
 
 public sealed class AetherPickaxeItem : PickaxeItem, IAetherTool
 {
-    private readonly ToolMetal _metal;
+    private readonly GearMetal _metal;
+    private readonly ToolAbility _ability;
 
-    internal AetherPickaxeItem(ToolMetal metal, float swing) : base(metal.Tier)
+    internal AetherPickaxeItem(GearMetal metal, ToolAbility ability, float swing) : base(metal.Tier)
     {
         _metal = metal;
+        _ability = ability;
         AttackSpeed = swing;
     }
 
-    ToolAbility IAetherTool.Ability => _metal.Ability;
+    ToolAbility IAetherTool.Ability => _ability;
 
-    public override Rarity GetRarity(ItemInstance itemInstance) => _metal.Ability.GetRarity(itemInstance);
+    public override Rarity GetRarity(ItemInstance itemInstance) => _metal.GetRarity(itemInstance);
 
     public override bool IsValidRepairItem(ItemInstance itemInstance, ItemInstance repairItem) =>
         _metal.Repairs(repairItem);
 
     public override InteractionResult UseOn(Player player, Level level, BlockPos pos, InteractionHand hand,
         Direction direction, float hitX, float hitY, float hitZ, bool simulate) =>
-        _metal.Ability.UseOn(player, level, pos, hand, simulate)
+        _ability.UseOn(player, level, pos, hand, simulate)
             ? InteractionResult.Success
             : base.UseOn(player, level, pos, hand, direction, hitX, hitY, hitZ, simulate);
 
@@ -36,7 +39,7 @@ public sealed class AetherPickaxeItem : PickaxeItem, IAetherTool
     {
         Dictionary<AttributeId, AttributeModifier> modifiers = base.GetDefaultAttributeModifiers(slot);
         if (slot == EquipmentSlot.Mainhand)
-            _metal.Ability.AddModifiers(modifiers);
+            _metal.AddReach(modifiers);
         return modifiers;
     }
 }

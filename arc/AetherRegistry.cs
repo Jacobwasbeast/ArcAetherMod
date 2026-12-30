@@ -1,11 +1,14 @@
 using System.Collections.Generic;
 using Arc.Api.BlockEntities;
+using Arc.Api.Entity;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Registries;
 using Arc.Api.Util;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
+using ConsolesForever.Entities;
 using ConsolesForever.Items;
+using ConsolesForever.Sounds;
 
 namespace ArcAether;
 
@@ -31,6 +34,21 @@ internal static class AetherRegistry
     {
         return Registry.Register(Registry.BlockEntityTypes, AetherMod.Id + ":" + name,
             ArcBlockEntityTypeBuilder.Create(create, blocks).Build());
+    }
+
+    internal static EntityType<T> AddEntity<T>(string name, EntityType<T>.EntityFactory create, float width,
+        int range, int ticksPerUpdate) where T : Entity
+    {
+        return Registry.Register(Registry.EntityTypes, AetherMod.Id + ":" + name,
+            ArcEntityTypeBuilder.Create(SpawnGroup.Misc, create).Dimensions(EntityDimensions.Fixed(width, width))
+                .TrackRangeBlocks(range).TrackedUpdateRate(ticksPerUpdate).ForceTrackedVelocityUpdates(true)
+                .Build());
+    }
+
+    internal static SoundEvent AddSound(string name)
+    {
+        string id = AetherMod.Id + ":" + name;
+        return Registry.Register(Registry.SoundEvents, id, new SoundEvent(id));
     }
 
     internal static T AddItem<T>(string name, T item, AetherShelf shelf) where T : Item

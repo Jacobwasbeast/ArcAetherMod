@@ -9,9 +9,11 @@ using ArcAether.Ground;
 using ArcAether.Materials;
 using ArcAether.Ores;
 using ArcAether.Plants;
+using ArcAether.Sounds;
 using ArcAether.Tools;
 using ArcAether.Trees;
 using ArcAether.Utility;
+using ArcAether.Weapons;
 using ArcAether.Woods;
 
 namespace ArcAether;
@@ -22,6 +24,7 @@ public sealed class AetherMod : IModInitializer
 
     public void OnInitialize()
     {
+        AetherSounds.Register();
         AetherGround.Register();
         AetherClouds.Register();
         AetherTrees.Register();
@@ -36,6 +39,7 @@ public sealed class AetherMod : IModInitializer
         SkyrootBuckets.Register();
         SkyrootBoats.Register();
         AetherTools.Register();
+        AetherWeapons.Register();
         AetherMaterials.Register();
         AetherCompost.Register();
         AetherShelves.Register();

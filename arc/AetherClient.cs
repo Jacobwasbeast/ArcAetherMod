@@ -1,9 +1,7 @@
 using Arc;
-using Arc.Api.Client.Rendering;
-using ArcAether.Floating;
 using ArcAether.Rendering;
 using ArcAether.Rendering.Furniture;
-using ConsolesForever.Client.Renderer.Entities;
+using ArcAether.Rendering.Projectiles;
 
 namespace ArcAether;
 
@@ -14,7 +12,7 @@ public sealed class AetherClient : IClientModInitializer
         BlockLayers.Register();
         WallIcons.Register();
         FurnitureRendering.Register();
-        EntityRendererRegistry.Instance.Register(FloatingBlocks.Type,
-            (dispatcher, context) => new FallingBlockRenderer(dispatcher));
+        ProjectileRendering.Register();
+        PulledItems.Register();
     }
 }

@@ -1,0 +1,18 @@
+using Arc.Api.Client.Rendering;
+using ArcAether.Floating;
+using ArcAether.Weapons;
+using ConsolesForever.Client.Renderer.Entities;
+
+namespace ArcAether.Rendering.Projectiles;
+
+internal static class ProjectileRendering
+{
+    internal static void Register()
+    {
+        EntityRendererRegistry renderers = EntityRendererRegistry.Instance;
+        renderers.Register(FloatingBlocks.Type, (dispatcher, context) => new FallingBlockRenderer(dispatcher));
+        renderers.Register(AetherWeapons.KnifeType,
+            (dispatcher, context) => new KnifeRenderer(dispatcher, context.GetItemRenderer()));
+        renderers.Register(AetherWeapons.HammerType, (dispatcher, context) => new WaveRenderer(dispatcher));
+    }
+}
