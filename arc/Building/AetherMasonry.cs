@@ -1,5 +1,6 @@
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Tool;
+using ArcAether.Freezing;
 using ArcAether.Ground;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.Building;
@@ -80,7 +81,8 @@ internal static class AetherMasonry
     {
         ArcBlockSettings ice = Mined(MaterialColor.Ice, StoneLevel).Strength(SoftHardness).Sounds(SoundType.Glass)
             .TicksRandomly();
-        Icestone = BuildingBlocks.AddCube("icestone", ice, AetherShelves.BuildingBlocks);
+        Icestone = BuildingBlocks.Add("icestone", new IcestoneBlock(ice.GetMaterial()), ice,
+            AetherShelves.BuildingBlocks);
         StoneFamily.Register("icestone", Icestone, MaterialColor.Ice, ice, Mined(MaterialColor.Ice, StoneLevel)
             .Strength(SoftHardness, StoneResistance).Sounds(SoundType.Glass).TicksRandomly());
     }
