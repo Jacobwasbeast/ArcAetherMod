@@ -3,6 +3,7 @@ using ArcAether.Building;
 using ArcAether.Food;
 using ArcAether.Ground;
 using ArcAether.Materials;
+using ArcAether.Mobs.Animals;
 using ArcAether.Tools;
 using ArcAether.Utility;
 using ArcAether.Woods;
@@ -22,6 +23,7 @@ internal static class AetherShelves
 
     internal static AetherShelf FoodAndDrinks { get; } = new("food_and_drinks");
     internal static AetherShelf Ingredients { get; } = new("ingredients");
+    internal static AetherShelf SpawnEggs { get; } = new("spawn_eggs");
 
     internal static void Register()
     {
@@ -34,5 +36,6 @@ internal static class AetherShelves
             new ItemInstance(AetherArmour.Get(ArmourMetal.Valkyrie, EquipmentSlot.Chest)));
         FoodAndDrinks.Register(() => new ItemInstance(AetherFoods.BlueBerry));
         Ingredients.Register(() => new ItemInstance(AetherMaterials.AmbrosiumShard));
+        SpawnEggs.Register(() => new ItemInstance(AetherAnimals.Phyg.Egg));
     }
 }

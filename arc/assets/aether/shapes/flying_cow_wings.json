@@ -1,0 +1,33 @@
+{
+  "texture": [64, 32],
+  "parts": {
+    "left_wing_inner": {
+      "at": [-4, 2, -4],
+      "boxes": [
+        {"uv": [0, 0], "from": [-1, -16, 0], "size": [2, 16, 8], "mirror": true}
+      ],
+      "parts": {
+        "left_wing_outer": {
+          "at": [0, -16, 0],
+          "boxes": [
+            {"uv": [20, 0], "from": [-1, -16, 0], "size": [2, 16, 8], "grow": [0, 0, -0.0005], "mirror": true}
+          ]
+        }
+      }
+    },
+    "right_wing_inner": {
+      "at": [4, 2, -4],
+      "boxes": [
+        {"uv": [0, 0], "from": [-1, -16, 0], "size": [2, 16, 8]}
+      ],
+      "parts": {
+        "right_wing_outer": {
+          "at": [0, -16, 0],
+          "boxes": [
+            {"uv": [20, 0], "from": [-1, -16, 0], "size": [2, 16, 8], "grow": [0, 0, -0.0005]}
+          ]
+        }
+      }
+    }
+  }
+}

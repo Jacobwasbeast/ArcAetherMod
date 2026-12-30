@@ -21,6 +21,7 @@ public sealed class AetherBiome : ArcBiome
         MushroomCows.Clear();
         Slimes.Clear();
         AmbientCreatures.Clear();
+        AetherSpawns.Fill(this);
     }
 
     public override float GetTemperature(BlockPos pos) => Temperature;

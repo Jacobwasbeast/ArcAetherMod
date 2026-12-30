@@ -1,5 +1,7 @@
+using ArcAether.Mobs.Animals;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
+using ConsolesForever.Entities.Mobs;
 using ConsolesForever.Entities.Mobs.Animals;
 using ConsolesForever.Entities.Mobs.Animals.Water;
 using ConsolesForever.Entities.Players;
@@ -29,7 +31,8 @@ internal static class AnimalBuckets
     }
 
     internal static bool CanMilk(Entity entity, ItemInstance held) =>
-        entity is Cow cow && !cow.IsBaby() && SkyrootBuckets.IsHolding(held, BucketFillType.Empty);
+        entity is Cow or FlyingCow && !((AgableMob)entity).IsBaby() &&
+        SkyrootBuckets.IsHolding(held, BucketFillType.Empty);
 
     internal static bool CanCatch(Entity entity, ItemInstance held) =>
         entity is Fish && entity.IsInWater() && !entity.Removed &&
@@ -38,7 +41,7 @@ internal static class AnimalBuckets
     private static void Milk(Player player, InteractionHand hand, Entity cow, ItemInstance held)
     {
         player.AwardStat(GenericStats.CowsMilked(), GenericStats.ParamCowsMilked());
-        cow.PlaySound(SoundEvents.CowMilk, 1.0f, 1.0f);
+        cow.PlaySound(cow is FlyingCow ? AetherAnimals.Milk : SoundEvents.CowMilk, 1.0f, 1.0f);
         player.SetItemInHand(hand,
             ((SkyrootBucketItem)held.GetItem()).CreateResultItem(held, player, Items.MilkBucket, null));
     }

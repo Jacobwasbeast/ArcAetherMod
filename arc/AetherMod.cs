@@ -15,6 +15,7 @@ using ArcAether.Ground;
 using ArcAether.LifeShards;
 using ArcAether.Machines;
 using ArcAether.Materials;
+using ArcAether.Mobs.Animals;
 using ArcAether.Ores;
 using ArcAether.Parachutes;
 using ArcAether.Plants;
@@ -70,6 +71,7 @@ public sealed class AetherMod : IModInitializer
         AetherMaterials.Register();
         AetherCompost.Register();
         AetherShelves.Register();
+        AetherAnimals.Register();
         AetherWorld.Register();
         AetherClocks.Register();
         ColdAir.Register();

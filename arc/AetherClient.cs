@@ -5,6 +5,7 @@ using ArcAether.Rendering.Accessories;
 using ArcAether.Rendering.Darts;
 using ArcAether.Rendering.Effects;
 using ArcAether.Rendering.Furniture;
+using ArcAether.Rendering.Mobs;
 using ArcAether.Rendering.Parachutes;
 using ArcAether.Rendering.Portals;
 using ArcAether.Rendering.Presents;
@@ -20,6 +21,7 @@ public sealed class AetherClient : IClientModInitializer
         BlockLayers.Register();
         WallIcons.Register();
         FurnitureRendering.Register();
+        MobRendering.Register();
         ProjectileRendering.Register();
         PulledItems.Register();
         DartRendering.Register();

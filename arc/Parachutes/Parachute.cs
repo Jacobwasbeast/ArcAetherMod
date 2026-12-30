@@ -1,8 +1,8 @@
+using ArcAether.Mobs.Mounts;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Levels;
 using ConsolesForever.Nbt;
-using ConsolesForever.Server.Players;
 using ConsolesForever.Util.Math;
 using System;
 using System.Collections.Generic;
@@ -69,7 +69,7 @@ public sealed class Parachute : Entity
         if (Level.IsClientSide)
             Puff();
         else
-            KeepAloft(rider);
+            Pilots.KeepAloft(rider);
         if (IsControlledByLocalInstance())
             Glide(rider);
         if (!Level.IsClientSide && (OnGround || IsInWater() || IsInLava()))
@@ -98,14 +98,6 @@ public sealed class Parachute : Entity
 
     public override void ReadAdditionalSaveData(CompoundTag tag)
     {
-    }
-
-    private static void KeepAloft(LivingEntity rider)
-    {
-        if (rider is not ServerPlayer { Connection: not null } pilot)
-            return;
-        pilot.Connection.AboveGroundTickCount = 0;
-        pilot.Connection.AboveGroundVehicleTickCount = 0;
     }
 
     private void Glide(LivingEntity rider)
