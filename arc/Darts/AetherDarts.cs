@@ -15,6 +15,7 @@ internal static class AetherDarts
             DispenserBlock.DispenserRegistry.Add(kind.Item, new DartDispensing(kind));
         }
 
+        DartKind.Needle.RegisterItemless(DartKind.Poison);
         ServerTickEvents.EndWorldTick.Register(LoosenDarts);
     }
 

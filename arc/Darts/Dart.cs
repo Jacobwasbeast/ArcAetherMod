@@ -17,7 +17,8 @@ public sealed class Dart : Arrow
     private const int MostAirTicks = 500;
     private const float Width = 0.5f;
     private const float ShieldWear = 3.0f;
-    private const int PoisonTicks = 200;
+
+    private static EntityDataAccessor<int> s_shooter;
 
     private readonly DartKind _kind;
     private int _airTicks;
@@ -32,6 +33,23 @@ public sealed class Dart : Arrow
     {
         _kind = kind;
         Prepare();
+        EntityData.Set(s_shooter, owner.Id, true);
+    }
+
+    internal static void DefineData(DartKind kind) =>
+        s_shooter = SynchedEntityData.DefineId(kind.Type.GetGameType(), EntityType.Arrow, EntityDataSerializers.Int);
+
+    public override void DefineSynchedData()
+    {
+        base.DefineSynchedData();
+        EntityData.Define(s_shooter, 0);
+    }
+
+    public override void OnSyncedDataUpdated(EntityDataAccessorBase accessor)
+    {
+        base.OnSyncedDataUpdated(accessor);
+        if (Level.IsClientSide && accessor.Id == s_shooter.Id)
+            Owner = Level.GetEntity(EntityData.Get(s_shooter));
     }
 
     public override ulong GetType() => _kind.Type.GetGameType();
@@ -65,8 +83,8 @@ public sealed class Dart : Arrow
         entity.SetArrowCount(entity.GetArrowCount() - 1);
         if (entity is Player player)
             _kind.Stuck.Add(player);
-        if (_kind.IsPoison)
-            entity.AddEffect(new MobEffectInstance(AetherEffects.Inebriation, PoisonTicks, 0), Owner);
+        if (_kind.PoisonTicks > 0)
+            entity.AddEffect(new MobEffectInstance(AetherEffects.Inebriation, _kind.PoisonTicks, 0), Owner);
     }
 
     public override void AddAdditonalSaveData(CompoundTag tag)

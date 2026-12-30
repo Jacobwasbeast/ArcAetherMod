@@ -52,11 +52,6 @@ public sealed class Moa : GlidingAnimal, IWingedBird
     private const int AngerOdds = 10;
     private const int Meals = 3;
     private const int GrowthStep = 8000;
-    private const float FlapVolume = 0.15f;
-    private const float FlapRange = 16.0f;
-    private const int FlapRest = 15;
-    private const float LowPitch = 0.7f;
-    private const float PitchSpread = 0.3f;
     private const float Half = 0.5f;
 
     private static readonly Tag<Item> s_food = TagRegistry.Item(AetherRegistry.Id("moa_food_items"));
@@ -68,9 +63,9 @@ public sealed class Moa : GlidingAnimal, IWingedBird
     private static EntityDataAccessor<bool> s_isSitting;
 
     private readonly EggLaying _eggs = new();
+    private readonly FlapSound _flaps = new();
     private int _meals;
     private int _leapRest;
-    private int _flapRest;
 
     public Moa(Level level) : base(level)
     {
@@ -290,7 +285,7 @@ public sealed class Moa : GlidingAnimal, IWingedBird
     protected override void OnLeap()
     {
         _leapRest = LeapRest;
-        _flapRest = 0;
+        _flaps.Restart();
         if (OnGround || IsAfloat)
             return;
         --Jumps;
@@ -346,20 +341,6 @@ public sealed class Moa : GlidingAnimal, IWingedBird
         }
         else if (!IsHungry && Random.NextInt(HungerOdds) == 0)
             IsHungry = true;
-        Flap();
-    }
-
-    private void Flap()
-    {
-        if (_flapRest > 0)
-        {
-            --_flapRest;
-            return;
-        }
-        if (OnGround || IsAfloat)
-            return;
-        _flapRest = FlapRest;
-        Level.PlaySound(null, X, Y, Z, AetherAnimals.Flap, SoundSource.Neutral, FlapVolume,
-            Math.Max(Random.NextFloat(), LowPitch) + Math.Min(Random.NextFloat(), PitchSpread), FlapRange);
+        _flaps.Tick(this, AetherAnimals.Flap, !OnGround && !IsAfloat);
     }
 }

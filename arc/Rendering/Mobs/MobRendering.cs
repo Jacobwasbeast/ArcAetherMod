@@ -3,6 +3,7 @@ using Arc.Api.Client.Rendering;
 using ArcAether.Mobs;
 using ArcAether.Mobs.Animals;
 using ArcAether.Mobs.Moas;
+using ArcAether.Mobs.Monsters;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Models.Animals;
 using ConsolesForever.Client.Renderer.Entities;
@@ -28,6 +29,8 @@ internal static class MobRendering
         Add(AetherAnimals.Aerbunny, dispatcher => new AerbunnyRenderer(dispatcher));
         Add(AetherAnimals.Aerwhale, dispatcher => new AerwhaleRenderer(dispatcher));
         Add(AetherAnimals.Moa, dispatcher => new MoaRenderer(dispatcher));
+        Add(AetherMonsters.AechorPlant, dispatcher => new AechorPlantRenderer(dispatcher));
+        Add(AetherMonsters.Cockatrice, dispatcher => new CockatriceRenderer(dispatcher));
         RegisterMoaDetails();
     }
 

@@ -9,8 +9,8 @@ internal static class DartRendering
     internal static void Register()
     {
         foreach (DartKind kind in DartKind.All)
-            EntityRendererRegistry.Instance.Register(kind.Type,
-                (dispatcher, context) => new DartRenderer(dispatcher, kind));
+            AddRenderer(kind);
+        AddRenderer(DartKind.Needle);
         LivingEntityFeatureRendererRegistrationCallback.Event.Register((type, renderer, helper) =>
         {
             if (!EntityType.ETYPEDerivedFrom(EntityType.Player, type))
@@ -19,4 +19,7 @@ internal static class DartRendering
                 helper.Register(new StuckDartLayer(renderer, DartKind.All[i], i + 1));
         });
     }
+
+    private static void AddRenderer(DartKind kind) => EntityRendererRegistry.Instance.Register(kind.Type,
+        (dispatcher, context) => new DartRenderer(dispatcher, kind));
 }

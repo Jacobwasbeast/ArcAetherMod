@@ -1,5 +1,6 @@
 using ArcAether.Mobs;
 using ArcAether.Mobs.Animals;
+using ArcAether.Mobs.Monsters;
 using ConsolesForever.Levels.Biomes;
 
 namespace ArcAether.Terrain;
@@ -15,6 +16,14 @@ internal static class AetherSpawns
         AddHerd(biome, AetherAnimals.Moa, 8, 1, 3);
         biome.AmbientCreatures.Add(new MobSpawnerData(10, AetherAnimals.Aerwhale.GameType, 1, 1));
         biome.SpawnCosts[AetherAnimals.Aerwhale.GameType] = new MobSpawnCost(0.5, 0.11);
+        AddMonster(biome, AetherMonsters.AechorPlant, 7, new MobSpawnCost(0.4, 0.11));
+        AddMonster(biome, AetherMonsters.Cockatrice, 8, new MobSpawnCost(0.5, 0.15));
+    }
+
+    private static void AddMonster(Biome biome, MobKind kind, int weight, MobSpawnCost cost)
+    {
+        biome.Monsters.Add(new MobSpawnerData(weight, kind.GameType, 1, 1));
+        biome.SpawnCosts[kind.GameType] = cost;
     }
 
     private static void AddHerd(Biome biome, MobKind kind, int weight, int fewest, int most) =>

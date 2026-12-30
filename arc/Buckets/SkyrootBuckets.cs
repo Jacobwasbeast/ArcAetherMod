@@ -20,6 +20,8 @@ internal static class SkyrootBuckets
 
     internal static Item Empty { get; private set; }
 
+    internal static Item Poison { get; private set; }
+
     internal static void Register()
     {
         Empty = Add("skyroot_bucket", BucketFillType.Empty, Items.Bucket, new SkyrootBucketDispensing());
@@ -32,7 +34,7 @@ internal static class SkyrootBuckets
         AddFilled("skyroot_tropical_fish_bucket", BucketFillType.Tropical, Items.TropicalBucket);
         Add("skyroot_milk_bucket", BucketFillType.Milk, Items.MilkBucket).SetCraftingRemainingItem(Empty);
         AddDosed("skyroot_remedy_bucket", new DosedBucketItem(AetherEffects.Remedy, RemedyTicks, Rarity.Rare));
-        AddDosed("skyroot_poison_bucket",
+        Poison = AddDosed("skyroot_poison_bucket",
             new DosedBucketItem(AetherEffects.Inebriation, PoisonTicks, Rarity.Common));
         UseEntityCallback.Event.Register(AnimalBuckets.Fill);
     }
@@ -48,7 +50,7 @@ internal static class SkyrootBuckets
     private static void AddFilled(string name, BucketFillType fill, Item twin) =>
         Add(name, fill, twin, new FilledSkyrootBucketDispensing()).SetCraftingRemainingItem(Empty);
 
-    private static void AddDosed(string name, DosedBucketItem bucket) =>
+    private static Item AddDosed(string name, DosedBucketItem bucket) =>
         AetherRegistry.AddItem(name, bucket, AetherShelves.FoodAndDrinks).SetCraftingRemainingItem(Empty);
 
     private static Item Add(string name, BucketFillType fill, Item twin, DefaultDispenseItemBehavior dispensing)
