@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "zanite_gemstone",
+  "ingredients": [
+    {
+      "item": "aether:zanite_block"
+    }
+  ],
+  "result": {
+    "item": "aether:zanite_gemstone",
+    "count": 9
+  }
+}

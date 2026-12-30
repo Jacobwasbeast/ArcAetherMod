@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "#aether:aether_dirt",
-    "aether:quicksoil"
+    "aether:quicksoil",
+    "aether:purple_flower",
+    "aether:white_flower"
   ]
 }

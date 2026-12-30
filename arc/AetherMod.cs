@@ -2,8 +2,11 @@ using Arc;
 using ArcAether.Building;
 using ArcAether.Clouds;
 using ArcAether.Ground;
+using ArcAether.Materials;
 using ArcAether.Ores;
+using ArcAether.Plants;
 using ArcAether.Trees;
+using ArcAether.Utility;
 using ArcAether.Woods;
 
 namespace ArcAether;
@@ -18,8 +21,12 @@ public sealed class AetherMod : IModInitializer
         AetherClouds.Register();
         AetherTrees.Register();
         SkyrootWood.Register();
+        AetherPlants.Register();
         AetherMasonry.Register();
         AetherOres.Register();
+        AetherTorches.Register();
+        AetherMaterials.Register();
+        AetherCompost.Register();
         AetherShelves.Register();
     }
 }

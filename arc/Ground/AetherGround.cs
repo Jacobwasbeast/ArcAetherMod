@@ -1,3 +1,4 @@
+using Arc.Api.Content;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Tool;
 using ArcAether.Building;
@@ -13,6 +14,8 @@ internal static class AetherGround
     internal static Block Dirt { get; private set; }
     internal static AetherGrassBlock Grass { get; private set; }
     internal static AetherGrassBlock EnchantedGrass { get; private set; }
+    internal static Block Farmland { get; private set; }
+    internal static Block Path { get; private set; }
     internal static Block Quicksoil { get; private set; }
 
     internal static void Register()
@@ -25,6 +28,24 @@ internal static class AetherGround
             Dug(Material.Dirt, SoilHardness).Sounds(SoundType.Gravel));
         Quicksoil = Add("quicksoil", new QuicksoilBlock(),
             Dug(Material.Sand, QuicksoilHardness).Sounds(SoundType.Sand).Slipperiness(SlickGround.Friction));
+        Farmland = Add("aether_farmland", new AetherFarmBlock(),
+            Dug(Material.Dirt, SoilHardness).Sounds(SoundType.Gravel).TicksRandomly().NonOpaque());
+        Path = Add("aether_dirt_path", new AetherPathBlock(),
+            Dug(Material.Dirt, SoilHardness).Sounds(SoundType.Grass).NonOpaque());
+        RegisterTools();
+    }
+
+    internal static bool IsSoil(Block block) => block is AetherGrassBlock or AetherFarmBlock || block == Dirt;
+
+    private static void RegisterTools()
+    {
+        foreach (Block soil in new Block[] { Grass, EnchantedGrass, Dirt })
+        {
+            TillableBlockRegistry.Register(soil, Farmland.DefaultBlockState);
+            FlattenableBlockRegistry.Register(soil, Path.DefaultBlockState);
+        }
+
+        TillableBlockRegistry.Register(Path, Farmland.DefaultBlockState);
     }
 
     private static T Add<T>(string name, T block, ArcBlockSettings settings) where T : Block =>

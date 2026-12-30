@@ -1,7 +1,10 @@
 using Arc.Api.Client.Rendering;
 using ArcAether.Building;
 using ArcAether.Clouds;
+using ArcAether.Plants;
 using ArcAether.Trees;
+using ArcAether.Utility;
+using ConsolesForever.Blocks;
 
 namespace ArcAether.Rendering;
 
@@ -17,5 +20,10 @@ internal static class BlockLayers
         layers.PutBlocks(RenderLayer.GetCutoutMipped(), AetherTrees.SkyrootLeaves, AetherTrees.GoldenOakLeaves,
             AetherTrees.CrystalLeaves, AetherTrees.CrystalFruitLeaves, AetherTrees.HolidayLeaves,
             AetherTrees.DecoratedHolidayLeaves);
+        layers.PutBlocks(RenderLayer.GetCutout(), AetherPlants.BerryBush, AetherPlants.BerryBushStem,
+            AetherPlants.PurpleFlower, AetherPlants.WhiteFlower, AetherPlants.SkyrootSapling,
+            AetherPlants.GoldenOakSapling, AetherTorches.Ambrosium, AetherTorches.AmbrosiumWall);
+        foreach (Block pot in AetherPlants.Pots)
+            layers.PutBlock(pot, RenderLayer.GetCutout());
     }
 }

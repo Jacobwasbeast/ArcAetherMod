@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#c:dusts/glowstone",
-    "minecraft:flint"
+    "minecraft:flint",
+    "aether:ambrosium_shard"
   ]
 }

@@ -1,4 +1,7 @@
+using ArcAether.Building;
 using ArcAether.Ground;
+using ArcAether.Materials;
+using ArcAether.Utility;
 using ArcAether.Woods;
 using ConsolesForever.Items;
 
@@ -9,11 +12,17 @@ internal static class AetherShelves
     internal static AetherShelf BuildingBlocks { get; } = new("building_blocks");
     internal static AetherShelf DungeonBlocks { get; } = new("dungeon_blocks");
     internal static AetherShelf NaturalBlocks { get; } = new("natural_blocks");
+    internal static AetherShelf FunctionalBlocks { get; } = new("functional_blocks");
+    internal static AetherShelf FoodAndDrinks { get; } = new("food_and_drinks");
+    internal static AetherShelf Ingredients { get; } = new("ingredients");
 
     internal static void Register()
     {
         BuildingBlocks.Register(() => new ItemInstance(SkyrootWood.Planks));
-        DungeonBlocks.Register(() => new ItemInstance(Building.AetherMasonry.SentryStone));
+        DungeonBlocks.Register(() => new ItemInstance(AetherMasonry.SentryStone));
         NaturalBlocks.Register(() => new ItemInstance(AetherGround.Grass));
+        FunctionalBlocks.Register(() => new ItemInstance(AetherTorches.Ambrosium));
+        FoodAndDrinks.Register(() => new ItemInstance(AetherMaterials.BlueBerry));
+        Ingredients.Register(() => new ItemInstance(AetherMaterials.AmbrosiumShard));
     }
 }

@@ -1,6 +1,5 @@
 using Arc;
 using ArcAether.Ground;
-using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.Plants;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -15,7 +14,6 @@ public static class BushSoilHooks
     public static void Checking(Bush self, Level level, BlockPos pos, BlockState state, ref CallbackInfo ci,
         ref bool result)
     {
-        Block block = state.GetBlock();
-        result |= block is AetherGrassBlock || block == AetherGround.Dirt;
+        result |= AetherGround.IsSoil(state.GetBlock());
     }
 }

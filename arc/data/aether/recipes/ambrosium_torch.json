@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "/"
+  ],
+  "key": {
+    "/": {
+      "tag": "aether:skyroot_stick"
+    },
+    "A": {
+      "tag": "aether:gems/ambrosium"
+    }
+  },
+  "result": {
+    "item": "aether:ambrosium_torch",
+    "count": 4
+  }
+}
