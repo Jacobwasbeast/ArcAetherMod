@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:air",
+    "minecraft:water",
+    "minecraft:chest",
+    "#aether:locked_dungeon_blocks"
+  ]
+}

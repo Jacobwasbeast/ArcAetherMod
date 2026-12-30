@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "aether:golden_oak_log"
+    }
+  },
+  "result": {
+    "item": "aether:golden_oak_wood",
+    "count": 3
+  }
+}

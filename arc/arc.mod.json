@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "aether",
+  "name": "The Aether (Arc port)",
+  "version": "0.1.0",
+  "description": "An unofficial port of The Aether. Built from the fork, never downloaded.",
+  "license": "LGPL-3.0 code, all rights reserved assets",
+  "assembly": "ArcAether.dll",
+  "entrypoints": {
+    "main": [
+      "ArcAether.AetherMod"
+    ],
+    "client": [
+      "ArcAether.AetherClient"
+    ]
+  },
+  "depends": {
+    "arcloader": ">=0.17.0",
+    "arc-api": ">=0.76.0"
+  }
+}

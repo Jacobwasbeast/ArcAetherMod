@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "minecraft:beehive",
+  "pattern": [
+    "PPP",
+    "CCC",
+    "PPP"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:honeycomb"
+    },
+    "P": {
+      "tag": "aether:planks_crafting"
+    }
+  },
+  "result": {
+    "item": "minecraft:beehive"
+  }
+}

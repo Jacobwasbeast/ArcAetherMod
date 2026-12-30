@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:buttons",
+    "#minecraft:pressure_plates",
+    "#minecraft:trapdoors",
+    "#minecraft:fence_gates"
+  ]
+}

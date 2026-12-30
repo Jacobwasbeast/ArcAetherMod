@@ -1,0 +1,25 @@
+using Arc;
+using ArcAether.Building;
+using ArcAether.Clouds;
+using ArcAether.Ground;
+using ArcAether.Ores;
+using ArcAether.Trees;
+using ArcAether.Woods;
+
+namespace ArcAether;
+
+public sealed class AetherMod : IModInitializer
+{
+    internal const string Id = "aether";
+
+    public void OnInitialize()
+    {
+        AetherGround.Register();
+        AetherClouds.Register();
+        AetherTrees.Register();
+        SkyrootWood.Register();
+        AetherMasonry.Register();
+        AetherOres.Register();
+        AetherShelves.Register();
+    }
+}

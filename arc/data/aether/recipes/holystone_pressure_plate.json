@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "aether:holystone"
+    }
+  },
+  "result": {
+    "item": "aether:holystone_pressure_plate"
+  }
+}

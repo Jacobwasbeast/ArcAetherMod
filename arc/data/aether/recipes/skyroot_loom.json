@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "minecraft:loom",
+  "pattern": [
+    "TT",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "tag": "aether:planks_crafting"
+    },
+    "T": {
+      "tag": "c:strings"
+    }
+  },
+  "result": {
+    "item": "minecraft:loom"
+  }
+}
