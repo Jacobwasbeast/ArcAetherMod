@@ -37,14 +37,14 @@ internal static class WornArmour
     internal static bool Is(ItemInstance stack, ArmourMetal metal) =>
         stack.GetItem() is AetherArmourItem armour && armour.Metal == metal;
 
-    private static bool HasGloves(Player player, ArmourMetal metal) =>
-        !WornAccessories.Find(player, metal.Gloves).IsEmpty();
-
-    private static bool HasSet(LivingEntity wearer, ArmourMetal metal)
+    internal static bool HasSet(LivingEntity wearer, ArmourMetal metal)
     {
         foreach (EquipmentSlot slot in metal.Slots)
             if (!Is(wearer.GetItemSlot(slot), metal))
                 return false;
         return metal.Gloves == null || wearer is not Player player || HasGloves(player, metal);
     }
+
+    private static bool HasGloves(Player player, ArmourMetal metal) =>
+        !WornAccessories.Find(player, metal.Gloves).IsEmpty();
 }
