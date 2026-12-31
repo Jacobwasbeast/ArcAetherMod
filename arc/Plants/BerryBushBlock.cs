@@ -1,3 +1,5 @@
+using ArcAether.Food;
+using ArcAether.Ground;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -11,6 +13,8 @@ namespace ArcAether.Plants;
 
 public sealed class BerryBushBlock : BerryPlantBlock
 {
+    private const int ExtraBerryOdds = 2;
+
     private static readonly AABB s_bush = AABB.NewPermanent(0.0, 0.0, 0.0, 1.0, 1.0, 1.0);
 
     internal BerryBushBlock() : base(s_bush)
@@ -23,8 +27,11 @@ public sealed class BerryBushBlock : BerryPlantBlock
         BlockEntity blockEntity, ItemInstance tool)
     {
         base.PlayerDestroy(level, player, pos, state, blockEntity, tool);
-        if (EnchantmentHelper.GetItemEnchantmentLevel(Enchantments.SilkTouch, tool) == 0)
-            LeaveStem(level, pos, state);
+        if (EnchantmentHelper.GetItemEnchantmentLevel(Enchantments.SilkTouch, tool) != 0)
+            return;
+        if (level.GetBlock(pos.Below()) == AetherGround.EnchantedGrass && level.Random.NextInt(ExtraBerryOdds) == 0)
+            PopResource(level, pos, new ItemInstance(AetherFoods.BlueBerry));
+        LeaveStem(level, pos, state);
     }
 
     public override void CheckAlive(Level level, BlockPos pos, BlockState state)

@@ -50,6 +50,7 @@ public sealed class AetherMod : IModInitializer
         AetherTrees.Register();
         SkyrootWood.Register();
         AetherPlants.Register();
+        BerryForagers.Register();
         AetherMasonry.Register();
         FloatingBlocks.Register();
         DoubleDropsFunction.Register();
