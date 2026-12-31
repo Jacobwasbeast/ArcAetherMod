@@ -9,6 +9,8 @@ namespace ArcAether.Mobs.Monsters;
 
 public abstract class AetherMonster : Monster
 {
+    private const string TalkKey = "tooltip.aether.talk";
+
     protected AetherMonster(Level level) : base(level)
     {
         FjDerivedCtorCalls();
@@ -18,6 +20,8 @@ public abstract class AetherMonster : Monster
     internal abstract MobKind Kind { get; }
 
     protected float Pace => (float)GetAttribute(SharedMonsterAttributes.MovementSpeed).GetValue();
+
+    private protected string TalkPrompt => IsAggressive() ? null : TalkKey;
 
     public override ulong GetType() => Kind.GameType;
 

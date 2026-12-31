@@ -2,5 +2,6 @@
   "achievement_page.aether.aether": "The Aether",
   "curio.aether.cape": "Cape",
   "curio.aether.shield": "Shield",
-  "gui.aether.boss.too_far": "I can't reach it from out here."
+  "gui.aether.boss.too_far": "I can't reach it from out here.",
+  "tooltip.aether.talk": "Talk"
 }

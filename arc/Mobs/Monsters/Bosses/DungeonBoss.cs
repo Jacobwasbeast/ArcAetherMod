@@ -111,6 +111,8 @@ public abstract class DungeonBoss : AetherMonster
 
     public override int GetExperienceReward(Player player) => Experience;
 
+    public override void SetAggressive(bool aggressive) => base.SetAggressive(aggressive || IsFighting);
+
     public override void CheckDespawn()
     {
     }
@@ -133,7 +135,7 @@ public abstract class DungeonBoss : AetherMonster
     public override void ReadAdditionalSaveData(CompoundTag tag)
     {
         base.ReadAdditionalSaveData(tag);
-        _bar.SetVisible(tag.GetBoolean("BossFight"));
+        SetFighting(tag.GetBoolean("BossFight"));
         if (tag.Contains("BossName"))
             _bar.SetName(tag.GetString("BossName"));
         if (tag.Contains("Dungeon"))
@@ -147,18 +149,24 @@ public abstract class DungeonBoss : AetherMonster
     private protected virtual void Rouse()
     {
         SetHealth(GetMaxHealth());
-        _bar.SetVisible(true);
+        SetFighting(true);
         Room?.SetOpen(Level, false);
     }
 
     private protected virtual void Rest()
     {
-        _bar.SetVisible(false);
+        SetFighting(false);
         SetTarget(null);
         if (Room == null)
             return;
         SetPos(Room.Origin.X, Room.Origin.Y, Room.Origin.Z);
         Room.SetOpen(Level, true);
+    }
+
+    private void SetFighting(bool isFighting)
+    {
+        _bar.SetVisible(isFighting);
+        SetAggressive(isFighting);
     }
 
     private protected void Blame(DamageSource source, float damage)

@@ -128,6 +128,9 @@ public sealed class ValkyrieQueen : DungeonBoss, IValkyrie
         return true;
     }
 
+    public override string GetInteractTooltip(EntityTooltipDataHolder holder) =>
+        base.GetInteractTooltip(holder) ?? TalkPrompt;
+
     internal void Answer(Player visitor, QueenRequest request)
     {
         Visitor = null;

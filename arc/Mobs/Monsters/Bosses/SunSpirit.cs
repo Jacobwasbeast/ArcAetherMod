@@ -145,6 +145,9 @@ public sealed class SunSpirit : DungeonBoss
         return false;
     }
 
+    public override string GetInteractTooltip(EntityTooltipDataHolder holder) =>
+        base.GetInteractTooltip(holder) ?? TalkPrompt;
+
     public override bool IsInvulnerableTo(DamageSource source)
     {
         if (Removed)

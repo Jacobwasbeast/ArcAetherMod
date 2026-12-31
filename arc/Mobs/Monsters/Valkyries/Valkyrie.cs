@@ -123,6 +123,9 @@ public sealed class Valkyrie : AetherMonster, IValkyrie
         return false;
     }
 
+    public override string GetInteractTooltip(EntityTooltipDataHolder holder) =>
+        base.GetInteractTooltip(holder) ?? TalkPrompt;
+
     public override bool Hurt(DamageSource source, float amount)
     {
         bool isHurt = base.Hurt(source, amount);
@@ -135,6 +138,14 @@ public sealed class Valkyrie : AetherMonster, IValkyrie
             Chat(player, PickLine("attack."));
         return isHurt;
     }
+
+    public override void SetTarget(LivingEntity target)
+    {
+        base.SetTarget(target);
+        SetAggressive(target != null);
+    }
+
+    public override void SetAggressive(bool aggressive) => base.SetAggressive(aggressive || GetTarget() != null);
 
     public override bool DoHurtTarget(Entity target)
     {
