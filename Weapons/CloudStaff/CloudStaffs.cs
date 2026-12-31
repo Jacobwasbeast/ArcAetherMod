@@ -55,7 +55,7 @@ internal static class CloudStaffs
     private static void Shoot(Player player)
     {
         Item staff = player.GetMainHandItem().GetItem();
-        if (staff is not CloudStaffItem || player.Field0x738.IsOnCooldown(staff) || !HasMinions(player))
+        if (staff is not CloudStaffItem || player.Cooldowns.IsOnCooldown(staff) || !HasMinions(player))
             return;
         foreach (Entity entity in player.Level.Entities)
         {
@@ -64,6 +64,6 @@ internal static class CloudStaffs
         }
 
         if (!player.Abilities.Instabuild)
-            player.Field0x738.AddCooldown(staff, ShotCooldown);
+            player.Cooldowns.AddCooldown(staff, ShotCooldown);
     }
 }

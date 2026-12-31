@@ -32,7 +32,7 @@ public sealed class CloudStaffItem : Item
     public override InteractionResultHolder Use(Level level, Player player, InteractionHand hand)
     {
         ItemInstance held = player.GetItemInHand(hand);
-        if (player.Field0x738.IsOnCooldown(this) || !CanUse(player))
+        if (player.Cooldowns.IsOnCooldown(this) || !CanUse(player))
             return new InteractionResultHolder(InteractionResult.Pass, held);
         if (CloudStaffs.HasMinions(player))
         {
@@ -42,7 +42,7 @@ public sealed class CloudStaffItem : Item
         else
             Summon(level, player, held);
 
-        player.Field0x738.AddCooldown(this, UseCooldown);
+        player.Cooldowns.AddCooldown(this, UseCooldown);
         return new InteractionResultHolder(InteractionResult.Success, held);
     }
 

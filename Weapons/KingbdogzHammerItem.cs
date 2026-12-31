@@ -26,7 +26,7 @@ public sealed class KingbdogzHammerItem : AetherSwordItem
     public override InteractionResultHolder Use(Level level, Player player, InteractionHand hand)
     {
         ItemInstance held = player.GetItemInHand(hand);
-        if (player.Field0x738.IsOnCooldown(this))
+        if (player.Cooldowns.IsOnCooldown(this))
             return new InteractionResultHolder(InteractionResult.Pass, held);
         AetherSounds.PlayThrow(level, player, AetherSounds.HammerThrow);
         if (!level.IsClientSide)
@@ -38,7 +38,7 @@ public sealed class KingbdogzHammerItem : AetherSwordItem
             level.AddEntity(wave);
             if (!player.Abilities.Instabuild)
             {
-                player.Field0x738.AddCooldown(this, Cooldown);
+                player.Cooldowns.AddCooldown(this, Cooldown);
                 held.HurtAndBreak(1, player);
             }
         }
