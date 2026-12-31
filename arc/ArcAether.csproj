@@ -6,8 +6,6 @@
     <ArcApiDir Condition="'$(ArcApiDir)' == ''">$(MSBuildThisFileDirectory)../../../ArcLoaderAPI</ArcApiDir>
     <ArcCuriosDir Condition="'$(ArcCuriosDir)' == ''">$(MSBuildThisFileDirectory)../../ArcCurios</ArcCuriosDir>
     <ArcGameDir Condition="'$(ArcGameDir)' == ''">$(MSBuildThisFileDirectory)../../../ConsolesForever/src/ConsolesForever.Client/bin/Release/net10.0</ArcGameDir>
-    <UpstreamAssets>../src/main/resources/assets/aether/</UpstreamAssets>
-    <GeneratedAssets>../src/generated/resources/assets/aether/</GeneratedAssets>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,13 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="$(UpstreamAssets)**/*" Link="assets/aether/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(GeneratedAssets)**/*" Exclude="$(GeneratedAssets)models/block/skyroot_bed_*.json;$(GeneratedAssets)models/block/chest_mimic.json;$(GeneratedAssets)models/block/treasure_chest.json" Link="assets/aether/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(UpstreamAssets)textures/slot/cape.png" Link="assets/aether/textures/slot/empty_cape_slot.png" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(UpstreamAssets)textures/slot/shield.png" Link="assets/aether/textures/slot/empty_shield_slot.png" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="../src/main/resources/data/aether/structure/bronze_dungeon/*" Link="data/aether/structure/bronze_dungeon/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="../src/main/resources/data/aether/structure/gold_dungeon/*" Link="data/aether/structure/gold_dungeon/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="../src/main/resources/data/aether/structure/silver_dungeon/*" Link="data/aether/structure/silver_dungeon/%(Filename)%(Extension)" Exclude="../src/main/resources/data/aether/structure/silver_dungeon/test_door.nbt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="assets/aether/textures/slot/cape.png" Link="assets/aether/textures/slot/empty_cape_slot.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="assets/aether/textures/slot/shield.png" Link="assets/aether/textures/slot/empty_shield_slot.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../LICENSE.txt;../LICENSE-ASSETS.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
