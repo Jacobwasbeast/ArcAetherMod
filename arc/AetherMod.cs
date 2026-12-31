@@ -15,6 +15,7 @@ using ArcAether.Food;
 using ArcAether.Furniture;
 using ArcAether.Ground;
 using ArcAether.LifeShards;
+using ArcAether.Lore;
 using ArcAether.Machines;
 using ArcAether.Materials;
 using ArcAether.Mobs.Animals;
@@ -76,6 +77,7 @@ public sealed class AetherMod : IModInitializer
         AetherDarts.Register();
         AetherParachutes.Register();
         AetherTreasures.Register();
+        BookOfLore.Register();
         LifeShardItem.Register();
         AetherRecords.Register();
         AetherMaterials.Register();

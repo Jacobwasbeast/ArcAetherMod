@@ -1,4 +1,5 @@
 using Arc.Api.Client.Screen;
+using ArcAether.Lore;
 using ArcAether.Machines;
 using ConsolesForever.Client.Players;
 
@@ -12,6 +13,8 @@ internal static class AetherScreens
         Register(RefiningKind.Freezer);
         ScreenRegistry.Register(Incubator.MenuType,
             (menu, inventory, title) => new IncubatorScreen(menu, inventory, title));
+        ScreenRegistry.Register(BookOfLore.MenuType,
+            (menu, inventory, title) => new LoreScreen(menu, inventory, title));
         SunAltarScene.Register();
         QueenTalkScene.Register();
     }
