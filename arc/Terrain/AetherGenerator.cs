@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using ArcAether.Building;
 using ArcAether.Clouds;
+using ArcAether.Dungeons;
 using ArcAether.Dungeons.Layout;
 using ArcAether.Ground;
 using ArcAether.Terrain.Decoration;
@@ -35,7 +37,7 @@ public sealed class AetherGenerator : ChunkGenerator
     private readonly NormalNoise _surface;
     private readonly CloudField _clouds;
     private readonly DungeonAtlas _dungeons;
-    private readonly DungeonFinder _finder;
+    private readonly DungeonFinder[] _finders;
     private readonly List<DungeonPlan> _plans = new();
     private readonly IslandDecorator _decorator;
     private readonly bool[] _isSolid = new bool[Width * Width * IslandNoise.Height];
@@ -49,7 +51,7 @@ public sealed class AetherGenerator : ChunkGenerator
         _surface = new NormalNoise(new WorldgenRandom(seed), SurfaceOctave, new List<double> { 1.0, 1.0, 1.0 });
         _clouds = new CloudField(seed);
         _dungeons = new DungeonAtlas(seed, _islands);
-        _finder = new DungeonFinder(_dungeons);
+        _finders = Array.ConvertAll(DungeonKind.All, kind => new DungeonFinder(_dungeons, kind));
         _decorator = new IslandDecorator(level, _biomes, _dungeons);
         LevelSize = level.GetLevelData().GetXZSize();
         ConfigureStructures(level, level.GetLevelData().IsGenerateMapFeatures(), false);
@@ -78,29 +80,36 @@ public sealed class AetherGenerator : ChunkGenerator
     {
         if (AdditionalStructures != null)
             StructureStages.Place(AdditionalStructures, new ChunkPos(chunkX, chunkZ), null);
-        _decorator.Decorate(chunkX, chunkZ);
         var clip = new BoundingBox(chunkX * Width + HalfWidth, 0, chunkZ * Width + HalfWidth,
             chunkX * Width + HalfWidth + Width - 1, Height - 1, chunkZ * Width + HalfWidth + Width - 1);
+        _dungeons.CollectAirborne(chunkX, chunkZ, _plans);
+        BuildDungeons(clip);
+        _decorator.Decorate(chunkX, chunkZ);
         _dungeons.CollectBronze(chunkX, chunkZ, _plans);
-        foreach (DungeonPlan plan in _plans)
-            plan.Build(_level, clip);
+        BuildDungeons(clip);
     }
 
     public override bool PostProcessLoadedChunk(LevelChunk chunk, int chunkX, int chunkZ) => false;
 
     public override List<MobSpawnerData> GetMobsAt(MobCategory category, BlockPos pos) =>
-        _dungeons.HasRoomAt(pos) ? s_noMobs : _level.GetBiome(pos).GetMobs(category);
+        _dungeons.IsQuietAt(pos) ? s_noMobs : _level.GetBiome(pos).GetMobs(category);
 
     public override void GetStructureFeatures(List<StructureFeature> features)
     {
         base.GetStructureFeatures(features);
-        features.Add(_finder);
+        features.AddRange(_finders);
     }
 
     public override void RecreateLogicStructuresForChunk(LevelChunk chunk, int chunkX, int chunkZ)
     {
         if (AdditionalStructures != null)
             StructureStages.Restore(AdditionalStructures);
+    }
+
+    private void BuildDungeons(BoundingBox clip)
+    {
+        foreach (DungeonPlan plan in _plans)
+            plan.Build(_level, clip);
     }
 
     private void BuildIslands(ChunkPrimer primer, int cornerX, int cornerZ)

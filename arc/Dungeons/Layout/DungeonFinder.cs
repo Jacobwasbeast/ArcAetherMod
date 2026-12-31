@@ -8,18 +8,23 @@ namespace ArcAether.Dungeons.Layout;
 internal sealed class DungeonFinder : StructureFeature
 {
     private readonly DungeonAtlas _dungeons;
+    private readonly DungeonKind _kind;
 
-    internal DungeonFinder(DungeonAtlas dungeons) => _dungeons = dungeons;
+    internal DungeonFinder(DungeonAtlas dungeons, DungeonKind kind)
+    {
+        _dungeons = dungeons;
+        _kind = kind;
+    }
 
-    public override string GetFeatureName() => DungeonKind.Bronze.StructureName;
+    public override string GetFeatureName() => _kind.StructureName;
 
-    public override void GetLocateNames(List<string> names) => names.Add(DungeonKind.Bronze.StructureName);
+    public override void GetLocateNames(List<string> names) => names.Add(_kind.StructureName);
 
     public override BlockPos? Locate(Level level, string name, BlockPos pos, bool skipExistingChunks) =>
-        _dungeons.FindNearest(pos);
+        _dungeons.FindNearest(_kind, pos);
 
     public override BlockPos? GetNearestGeneratedFeature(Level level, BlockPos pos, bool skipExistingChunks) =>
-        _dungeons.FindNearest(pos);
+        _dungeons.FindNearest(_kind, pos);
 
     public override bool IsFeatureChunk(int chunkX, int chunkZ, bool flatWorld) => false;
 

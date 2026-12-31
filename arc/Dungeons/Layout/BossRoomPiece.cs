@@ -45,7 +45,7 @@ internal sealed class BossRoomPiece : TemplatePiece
     private void PlaceBoss(Level level)
     {
         var boss = (DungeonBoss)EntityIO.NewEntity(_boss.Id, level);
-        boss.MoveTo(_bossSpot.X, _bossSpot.Y, _bossSpot.Z, 0.0f, 0.0f);
+        boss.MoveTo(_bossSpot.X, _bossSpot.Y, _bossSpot.Z, Facing.ToYRot(), 0.0f);
         boss.FinalizeMobSpawn(level.GetCurrentDifficultyAt(new BlockPos(boss)), null, string.Empty);
         AABB room = Surround(Box);
         boss.Settle(new BossRoom(new Vec3(boss.X, boss.Y, boss.Z), room, Dungeon == null ? room : Surround(Dungeon)));

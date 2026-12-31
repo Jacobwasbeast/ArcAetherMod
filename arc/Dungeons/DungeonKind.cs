@@ -21,7 +21,7 @@ internal sealed class DungeonKind
     internal static DungeonKind Silver { get; } = new("silver");
     internal static DungeonKind Gold { get; } = new("gold");
 
-    private static DungeonKind[] All { get; } = { Bronze, Silver, Gold };
+    internal static DungeonKind[] All { get; } = { Bronze, Silver, Gold };
 
     internal string Id { get; }
     internal string StructureName { get; }

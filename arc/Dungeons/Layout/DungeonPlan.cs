@@ -13,14 +13,17 @@ internal sealed class DungeonPlan
 
     private readonly DungeonPiece[] _pieces;
 
-    internal DungeonPlan(BlockPos start, List<DungeonPiece> pieces)
+    internal DungeonPlan(DungeonKind kind, BlockPos start, List<DungeonPiece> pieces)
     {
+        Kind = kind;
         Start = start;
         _pieces = pieces.ToArray();
         Bounds = new BoundingBox(_pieces[0].Box);
         foreach (DungeonPiece piece in _pieces)
             Bounds.Expand(piece.Box);
     }
+
+    internal DungeonKind Kind { get; }
 
     internal BlockPos Start { get; }
 

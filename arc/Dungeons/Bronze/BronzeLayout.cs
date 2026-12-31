@@ -56,7 +56,7 @@ internal sealed class BronzeLayout
         foreach (BronzeLink link in _links)
             _rooms.Add(link.Hallway);
         _rooms.Add(bossRoom);
-        return new DungeonPlan(start, _rooms);
+        return new DungeonPlan(DungeonKind.Bronze, start, _rooms);
     }
 
     private Rotation FindBossRotation(BlockPos start)

@@ -1,101 +1,89 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using ArcAether.Dungeons.Bronze;
+using ArcAether.Dungeons.Silver;
 using ArcAether.Terrain;
 using ConsolesForever.Core;
 using ConsolesForever.Levels.Chunks;
 using ConsolesForever.Levels.Generation.Noise;
-using ConsolesForever.Util;
 
 namespace ArcAether.Dungeons.Layout;
 
 internal sealed class DungeonAtlas
 {
     private const int BronzeReach = 8;
-    private const int SearchReach = 64;
+    private const int BronzeSearch = 64;
+    private const int BronzeMemory = 256;
+    private const int AirborneReach = 8;
+    private const int AirborneSearch = 256;
+    private const int AirborneMemory = 16;
     private const int AirborneClearance = 4;
-    private const int Remembered = 256;
+    private const int SilverWeight = 3;
+    private const int AirborneWeight = 4;
 
     private readonly long _seed;
     private readonly IslandNoise _islands;
-    private readonly DungeonGrid _bronze = new(6, 5, 32146754);
-    private readonly DungeonGrid _airborne = new(36, 24, 4325806);
+    private readonly DungeonMap _bronze;
+    private readonly DungeonMap _airborne;
     private readonly WorldgenRandom _random = new();
-    private readonly Dictionary<long, DungeonPlan> _plans = new();
-    private readonly Queue<long> _order = new();
     private readonly Lock _lock = new();
 
     internal DungeonAtlas(long seed, IslandNoise islands)
     {
         _seed = seed;
         _islands = islands;
+        _bronze = new DungeonMap(seed, new DungeonGrid(6, 5, 32146754), BronzeReach, BronzeMemory, PlanBronze);
+        _airborne = new DungeonMap(seed, new DungeonGrid(36, 24, 4325806), AirborneReach, AirborneMemory,
+            PlanAirborne);
     }
 
     internal void CollectBronze(int chunkX, int chunkZ, List<DungeonPlan> plans)
     {
-        plans.Clear();
         lock (_lock)
-        {
-            foreach (ChunkPos chunk in _bronze.FindNear(_seed, chunkX, chunkZ, BronzeReach))
-                if (FindBronze(chunk) is { } plan)
-                    plans.Add(plan);
-        }
+            _bronze.Collect(chunkX, chunkZ, plans);
     }
 
-    internal BlockPos? FindNearest(BlockPos pos)
+    internal void CollectAirborne(int chunkX, int chunkZ, List<DungeonPlan> plans)
     {
         lock (_lock)
-        {
-            for (int reach = BronzeReach; reach <= SearchReach; reach *= 2)
-            {
-                BlockPos? nearest = null;
-                foreach (ChunkPos chunk in _bronze.FindNear(_seed, pos.X >> 4, pos.Z >> 4, reach))
-                    if (FindBronze(chunk) is { } plan && (nearest is not { } best ||
-                                                          pos.DistSqr(plan.Start) < pos.DistSqr(best)))
-                        nearest = plan.Start;
-                if (nearest != null)
-                    return nearest;
-            }
-        }
-
-        return null;
+            _airborne.Collect(chunkX, chunkZ, plans);
     }
 
-    internal bool HasDungeonAt(BlockPos pos) => Find(pos, static (plan, spot) => plan.Bounds.IsInside(spot)) != null;
-
-    internal bool HasRoomAt(BlockPos pos) => Find(pos, static (plan, spot) => plan.HasRoomAt(spot)) != null;
-
-    private DungeonPlan Find(BlockPos pos, Func<DungeonPlan, BlockPos, bool> isWanted)
+    internal BlockPos? FindNearest(DungeonKind kind, BlockPos pos)
     {
         lock (_lock)
-        {
-            foreach (ChunkPos chunk in _bronze.FindNear(_seed, pos.X >> 4, pos.Z >> 4, BronzeReach))
-                if (FindBronze(chunk) is { } plan && isWanted(plan, pos))
-                    return plan;
-        }
-
-        return null;
+            return kind == DungeonKind.Bronze
+                ? _bronze.FindNearest(kind, pos, BronzeSearch)
+                : _airborne.FindNearest(kind, pos, AirborneSearch);
     }
 
-    private DungeonPlan FindBronze(ChunkPos chunk)
+    internal bool HasDungeonAt(BlockPos pos)
     {
-        long key = ChunkPos.AsLong(chunk.X, chunk.Z);
-        if (_plans.TryGetValue(key, out DungeonPlan plan))
-            return plan;
+        lock (_lock)
+            return _airborne.Has(pos, static (plan, spot) => plan.Bounds.IsInside(spot)) ||
+                   _bronze.Has(pos, static (plan, spot) => plan.Bounds.IsInside(spot));
+    }
+
+    internal bool IsQuietAt(BlockPos pos)
+    {
+        lock (_lock)
+            return _airborne.Has(pos, static (plan, spot) => plan.Bounds.IsInside(spot)) ||
+                   _bronze.Has(pos, static (plan, spot) => plan.HasRoomAt(spot));
+    }
+
+    private DungeonPlan PlanBronze(ChunkPos chunk)
+    {
+        if (_airborne.HasSiteNear(chunk, AirborneClearance))
+            return null;
         _random.SetLargeFeatureSeed(_seed, chunk.X, chunk.Z);
-        plan = IsNearAirborne(chunk) ? null : new BronzeSite(new IslandColumns(_islands), _random).Plan(chunk);
-        if (_plans.Count == Remembered)
-            _plans.Remove(_order.Dequeue());
-        _plans.Add(key, plan);
-        _order.Enqueue(key);
-        return plan;
+        return new BronzeSite(new IslandColumns(_islands), _random).Plan(chunk);
     }
 
-    private bool IsNearAirborne(ChunkPos chunk)
+    private DungeonPlan PlanAirborne(ChunkPos chunk)
     {
-        foreach (ChunkPos _ in _airborne.FindNear(_seed, chunk.X, chunk.Z, AirborneClearance))
-            return true;
-        return false;
+        _random.SetLargeFeatureSeed(_seed, chunk.X, chunk.Z);
+        bool isSilver = _random.NextInt(AirborneWeight) < SilverWeight;
+        _random.SetLargeFeatureSeed(_seed, chunk.X, chunk.Z);
+        return isSilver ? new SilverSite(new IslandColumns(_islands), _random).Plan(chunk) : null;
     }
 }

@@ -8,25 +8,38 @@ namespace ArcAether.Dungeons.Templates;
 
 internal sealed class RandomSwaps : BlockChange
 {
-    private readonly bool _isOnlyFloor;
+    private readonly SwapArea _area;
     private readonly BlockSwap[] _swaps;
 
-    internal RandomSwaps(bool isOnlyFloor, params BlockSwap[] swaps)
+    internal RandomSwaps(SwapArea area, params BlockSwap[] swaps)
     {
-        _isOnlyFloor = isOnlyFloor;
+        _area = area;
         _swaps = swaps;
     }
 
     internal override BlockState Change(Level level, TemplateSpot spot, BlockPos pos, BlockState state)
     {
-        if (_isOnlyFloor && pos.Y != spot.Corner.Y)
+        if (!Covers(spot.Box, pos))
             return state;
         Block block = state.GetBlock();
+        Random random = null;
         foreach (BlockSwap swap in _swaps)
-            if (block == swap.From)
-                return new Random(Mth.GetSeed(pos.X, pos.Y, pos.Z)).NextFloat() < swap.Chance
-                    ? swap.To.DefaultBlockState
-                    : state;
+        {
+            if (block != swap.From)
+                continue;
+            random ??= new Random(Mth.GetSeed(pos.X, pos.Y, pos.Z));
+            if (random.NextFloat() < swap.Chance)
+                return swap.To.DefaultBlockState;
+        }
+
         return state;
     }
+
+    private bool Covers(BoundingBox box, BlockPos pos) => _area switch
+    {
+        SwapArea.Floor => pos.Y == box.Y0,
+        SwapArea.Walls => pos.X == box.X0 || pos.X == box.X1 || pos.Z == box.Z0 || pos.Z == box.Z1 ||
+                          pos.Y == box.Y0 + 1 || pos.Y == box.Y1,
+        _ => true
+    };
 }

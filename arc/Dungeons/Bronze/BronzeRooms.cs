@@ -18,15 +18,15 @@ internal static class BronzeRooms
 
     private static readonly ExistingBlocksKept s_kept = new("non_tunnel_replaceable");
 
-    private static readonly RandomSwaps s_glowing = new(false,
+    private static readonly RandomSwaps s_glowing = new(SwapArea.Everywhere,
         new BlockSwap(AetherMasonry.CarvedStone, AetherMasonry.SentryStone, 0.1f),
         new BlockSwap(AetherMasonry.Holystone, AetherMasonry.MossyHolystone, 0.2f));
 
-    private static readonly RandomSwaps s_trapped = new(true,
+    private static readonly RandomSwaps s_trapped = new(SwapArea.Floor,
         new BlockSwap(AetherMasonry.CarvedStone, AetherDungeons.TrappedCarvedStone, 0.13f),
         new BlockSwap(AetherMasonry.SentryStone, AetherDungeons.TrappedSentryStone, 0.003f));
 
-    private static readonly RandomSwaps s_lockedGlowing = new(false,
+    private static readonly RandomSwaps s_lockedGlowing = new(SwapArea.Everywhere,
         new BlockSwap(DungeonStones.Carved.Locked, DungeonStones.Sentry.Locked, 0.05f));
 
     internal static int BossRoomHeight => DungeonTemplates.Get(BossRoom).Size.Y;
