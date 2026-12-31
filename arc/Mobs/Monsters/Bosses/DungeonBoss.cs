@@ -11,6 +11,8 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.GameRules;
 using ConsolesForever.Levels;
 using ConsolesForever.Nbt;
+using ConsolesForever.Server.Commands.Chat;
+using ConsolesForever.Server.Players;
 using ConsolesForever.Sounds;
 using ConsolesForever.Util.Math;
 using ConsolesForever.Util.Text;
@@ -179,7 +181,8 @@ public abstract class DungeonBoss : AetherMonster
 
     private protected void Speak(Player listener, string key)
     {
-        listener.DisplayClientMessage($"[{Title}]: {L10N.GetJavaString(key)}", true);
+        if (listener is ServerPlayer player)
+            ChatCommands.Reply(player, $"§f[§e{Title}§f]: {L10N.GetJavaString(key)}");
         PlaySound(SpeechSound, 1.0f, GetVoicePitch());
     }
 
