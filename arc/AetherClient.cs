@@ -21,7 +21,6 @@ public sealed class AetherClient : IClientModInitializer
     public void OnInitializeClient()
     {
         BlockLayers.Register();
-        WallIcons.Register();
         FurnitureRendering.Register();
         DungeonRendering.Register();
         LootOrigins.Register();
