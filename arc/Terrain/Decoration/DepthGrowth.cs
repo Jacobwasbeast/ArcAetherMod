@@ -20,13 +20,13 @@ internal sealed class DepthGrowth : IslandGrowth
 
     internal bool IsCentred { get; init; }
 
-    private protected override void Spread(Level level, Random random, BlockPos corner, AetherBiomeSource biomes)
+    private protected override void Spread(IslandPatch patch, Random random)
     {
         for (int i = 0; i < Count; ++i)
         {
             int x = random.NextInt(Width);
             int z = random.NextInt(Width);
-            Feature.Place(level, random, corner.Offset(x, PickHeight(random), z));
+            Plant(patch, random, patch.Corner.Offset(x, PickHeight(random), z));
         }
     }
 

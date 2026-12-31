@@ -29,6 +29,8 @@ public sealed class ChestMimicBlock : BaseEntityBlock
         RegisterDefaultState(StateDefinition.Any().SetValue(s_facing, Direction.North));
     }
 
+    internal BlockState Face(Direction direction) => DefaultBlockState.SetValue(s_facing, direction);
+
     public override BlockEntity NewBlockEntity(Level level, int data)
     {
         var chest = new ChestMimicBlockEntity();
@@ -58,7 +60,7 @@ public sealed class ChestMimicBlock : BaseEntityBlock
 
     public override BlockState GetStateForPlacement(Level level, BlockPos pos, Direction clicked, float hitX,
         float hitY, float hitZ, int auxValue, LivingEntity placer) =>
-        DefaultBlockState.SetValue(s_facing, placer.GetDirection().GetOpposite());
+        Face(placer.GetDirection().GetOpposite());
 
     public override bool Use(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand,
         Direction direction, float hitX, float hitY, float hitZ, bool clientSide)

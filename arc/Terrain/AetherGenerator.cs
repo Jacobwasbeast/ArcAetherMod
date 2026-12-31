@@ -1,7 +1,8 @@
 using System.Collections.Generic;
-using ArcAether.Clouds;
-using ArcAether.Ground;
 using ArcAether.Building;
+using ArcAether.Clouds;
+using ArcAether.Dungeons.Layout;
+using ArcAether.Ground;
 using ArcAether.Terrain.Decoration;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
@@ -12,23 +13,30 @@ using ConsolesForever.Levels.Biomes;
 using ConsolesForever.Levels.Chunks;
 using ConsolesForever.Levels.Generation;
 using ConsolesForever.Levels.Generation.Noise;
+using ConsolesForever.Levels.Generation.Structures;
 
 namespace ArcAether.Terrain;
 
 public sealed class AetherGenerator : ChunkGenerator
 {
     private const int Width = 16;
+    private const int HalfWidth = 8;
     private const int Height = 256;
     private const int SurfaceOctave = -6;
     private const double SoilVariation = 2.75;
     private const double SoilDepth = 3.0;
     private const double SoilRoughness = 0.25;
 
+    private static readonly List<MobSpawnerData> s_noMobs = new();
+
     private readonly Level _level;
     private readonly AetherBiomeSource _biomes;
     private readonly IslandNoise _islands;
     private readonly NormalNoise _surface;
     private readonly CloudField _clouds;
+    private readonly DungeonAtlas _dungeons;
+    private readonly DungeonFinder _finder;
+    private readonly List<DungeonPlan> _plans = new();
     private readonly IslandDecorator _decorator;
     private readonly bool[] _isSolid = new bool[Width * Width * IslandNoise.Height];
 
@@ -40,7 +48,9 @@ public sealed class AetherGenerator : ChunkGenerator
         _islands = new IslandNoise(seed);
         _surface = new NormalNoise(new WorldgenRandom(seed), SurfaceOctave, new List<double> { 1.0, 1.0, 1.0 });
         _clouds = new CloudField(seed);
-        _decorator = new IslandDecorator(level, _biomes);
+        _dungeons = new DungeonAtlas(seed, _islands);
+        _finder = new DungeonFinder(_dungeons);
+        _decorator = new IslandDecorator(level, _biomes, _dungeons);
         LevelSize = level.GetLevelData().GetXZSize();
         ConfigureStructures(level, level.GetLevelData().IsGenerateMapFeatures(), false);
     }
@@ -69,12 +79,23 @@ public sealed class AetherGenerator : ChunkGenerator
         if (AdditionalStructures != null)
             StructureStages.Place(AdditionalStructures, new ChunkPos(chunkX, chunkZ), null);
         _decorator.Decorate(chunkX, chunkZ);
+        var clip = new BoundingBox(chunkX * Width + HalfWidth, 0, chunkZ * Width + HalfWidth,
+            chunkX * Width + HalfWidth + Width - 1, Height - 1, chunkZ * Width + HalfWidth + Width - 1);
+        _dungeons.CollectBronze(chunkX, chunkZ, _plans);
+        foreach (DungeonPlan plan in _plans)
+            plan.Build(_level, clip);
     }
 
     public override bool PostProcessLoadedChunk(LevelChunk chunk, int chunkX, int chunkZ) => false;
 
     public override List<MobSpawnerData> GetMobsAt(MobCategory category, BlockPos pos) =>
-        _level.GetBiome(pos).GetMobs(category);
+        _dungeons.HasRoomAt(pos) ? s_noMobs : _level.GetBiome(pos).GetMobs(category);
+
+    public override void GetStructureFeatures(List<StructureFeature> features)
+    {
+        base.GetStructureFeatures(features);
+        features.Add(_finder);
+    }
 
     public override void RecreateLogicStructuresForChunk(LevelChunk chunk, int chunkX, int chunkZ)
     {

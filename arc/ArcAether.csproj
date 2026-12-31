@@ -25,6 +25,7 @@
     <None Include="$(GeneratedAssets)**/*" Exclude="$(GeneratedAssets)models/block/skyroot_bed_*.json;$(GeneratedAssets)models/block/chest_mimic.json;$(GeneratedAssets)models/block/treasure_chest.json" Link="assets/aether/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(UpstreamAssets)textures/slot/cape.png" Link="assets/aether/textures/slot/empty_cape_slot.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(UpstreamAssets)textures/slot/shield.png" Link="assets/aether/textures/slot/empty_shield_slot.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/main/resources/data/aether/structure/bronze_dungeon/*" Link="data/aether/structure/bronze_dungeon/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../LICENSE.txt;../LICENSE-ASSETS.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

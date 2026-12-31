@@ -7,24 +7,25 @@ namespace ArcAether.Dungeons;
 
 internal sealed class DungeonStone
 {
-    private readonly Block _locked;
     private readonly DoorwayBlock _doorway;
     private readonly TreasureDoorwayBlock _treasureDoorway;
 
     internal DungeonStone(Block open, Block locked, DoorwayBlock doorway, TreasureDoorwayBlock treasureDoorway)
     {
         Open = open;
-        _locked = locked;
+        Locked = locked;
         _doorway = doorway;
         _treasureDoorway = treasureDoorway;
     }
 
     internal Block Open { get; }
 
+    internal Block Locked { get; }
+
     internal BlockState Unlock(BlockState state)
     {
         Block block = state.GetBlock();
-        if (block == _locked)
+        if (block == Locked)
             return Open.DefaultBlockState;
         if (block == _doorway)
             return Blocks.Air.DefaultBlockState;

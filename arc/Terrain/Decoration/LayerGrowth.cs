@@ -12,23 +12,23 @@ internal sealed class LayerGrowth : IslandGrowth
 
     internal LayerGrowth(Feature feature, Func<Random, BlockPos, int> count) : base(feature) => _count = count;
 
-    private protected override void Spread(Level level, Random random, BlockPos corner, AetherBiomeSource biomes)
+    private protected override void Spread(IslandPatch patch, Random random)
     {
-        int count = _count(random, corner);
+        int count = _count(random, patch.Corner);
         for (int i = 0; i < count; ++i)
-            Climb(level, random, corner, biomes);
+            Climb(patch, random);
     }
 
-    private void Climb(Level level, Random random, BlockPos corner, AetherBiomeSource biomes)
+    private void Climb(IslandPatch patch, Random random)
     {
         for (int layer = 0; random.NextInt(2) != 0; ++layer)
         {
-            int x = corner.X + random.NextInt(Width);
-            int z = corner.Z + random.NextInt(Width);
-            if (!IslandSurface.FindLayer(level, x, z, layer, out BlockPos pos))
+            int x = patch.Corner.X + random.NextInt(Width);
+            int z = patch.Corner.Z + random.NextInt(Width);
+            if (!IslandSurface.FindLayer(patch.Level, x, z, layer, out BlockPos pos))
                 return;
-            if (IsHome(biomes, pos))
-                Feature.Place(level, random, pos);
+            if (IsHome(patch, pos))
+                Plant(patch, random, pos);
         }
     }
 }

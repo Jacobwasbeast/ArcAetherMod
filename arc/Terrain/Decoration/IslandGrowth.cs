@@ -16,16 +16,24 @@ internal abstract class IslandGrowth
 
     internal SkyBiome? Biome { get; init; }
 
-    private protected Feature Feature { get; }
+    internal bool AvoidsDungeons { get; init; }
 
-    internal void Grow(Level level, Random random, BlockPos corner, AetherBiomeSource biomes)
+    private Feature Feature { get; }
+
+    internal void Grow(IslandPatch patch, Random random)
     {
         if (Rarity <= 1 || random.NextInt(Rarity) == 0)
-            Spread(level, random, corner, biomes);
+            Spread(patch, random);
     }
 
-    private protected abstract void Spread(Level level, Random random, BlockPos corner, AetherBiomeSource biomes);
+    private protected void Plant(IslandPatch patch, Random random, BlockPos pos)
+    {
+        if (!AvoidsDungeons || !patch.Dungeons.HasDungeonAt(pos))
+            Feature.Place(patch.Level, random, pos);
+    }
 
-    private protected bool IsHome(AetherBiomeSource biomes, BlockPos pos) =>
-        Biome == null || biomes.GetKind(pos.X, pos.Z) == Biome;
+    private protected abstract void Spread(IslandPatch patch, Random random);
+
+    private protected bool IsHome(IslandPatch patch, BlockPos pos) =>
+        Biome == null || patch.Biomes.GetKind(pos.X, pos.Z) == Biome;
 }

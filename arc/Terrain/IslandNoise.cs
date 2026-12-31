@@ -6,12 +6,12 @@ namespace ArcAether.Terrain;
 internal sealed class IslandNoise
 {
     internal const int Height = 128;
+    internal const int CellWidth = 8;
+    internal const int CellHeight = 4;
+    internal const int Rows = Height / CellHeight + 1;
 
     private const int Width = 16;
-    private const int CellWidth = 8;
-    private const int CellHeight = 4;
     private const int Columns = Width / CellWidth + 1;
-    private const int Rows = Height / CellHeight + 1;
     private const int LimitOctaves = 16;
     private const int ChoiceOctaves = 8;
     private const double Scale = 684.412 * 0.25;
@@ -55,6 +55,14 @@ internal sealed class IslandNoise
         for (int z = 0; z < Width; ++z)
         for (int x = 0; x < Width; ++x)
             FillColumn(x, z, isSolid);
+    }
+
+    internal double[] SampleColumn(int cellX, int cellZ)
+    {
+        var column = new double[Rows];
+        for (int row = 0; row < Rows; ++row)
+            column[row] = Sample(cellX * CellWidth, row * CellHeight, cellZ * CellWidth);
+        return column;
     }
 
     private void FillColumn(int x, int z, bool[] isSolid)

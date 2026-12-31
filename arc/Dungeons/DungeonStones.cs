@@ -15,12 +15,18 @@ internal static class DungeonStones
 
     private static DungeonStone[] s_all;
 
+    internal static DungeonStone Carved { get; private set; }
+
+    internal static DungeonStone Sentry { get; private set; }
+
     internal static void Register()
     {
+        Carved = Add("carved_stone", AetherMasonry.CarvedStone, MaterialColor.Stone, false, DungeonBosses.Slider);
+        Sentry = Add("sentry_stone", AetherMasonry.SentryStone, MaterialColor.Stone, true, DungeonBosses.Slider);
         s_all = new[]
         {
-            Add("carved_stone", AetherMasonry.CarvedStone, MaterialColor.Stone, false, DungeonBosses.Slider),
-            Add("sentry_stone", AetherMasonry.SentryStone, MaterialColor.Stone, true, DungeonBosses.Slider),
+            Carved,
+            Sentry,
             Add("angelic_stone", AetherMasonry.AngelicStone, MaterialColor.Sand, false, null),
             Add("light_angelic_stone", AetherMasonry.LightAngelicStone, MaterialColor.Sand, true, null),
             Add("hellfire_stone", AetherMasonry.HellfireStone, MaterialColor.Nether, false, null),

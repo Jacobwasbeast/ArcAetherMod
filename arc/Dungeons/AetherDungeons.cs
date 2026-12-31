@@ -16,6 +16,10 @@ internal static class AetherDungeons
     private const float ChestHardness = 3.0f;
     private const float LockedResistance = 3600000.0f;
 
+    internal static Block TrappedCarvedStone { get; private set; }
+
+    internal static Block TrappedSentryStone { get; private set; }
+
     internal static TreasureChestBlock TreasureChest { get; private set; }
     internal static BlockEntityType<TreasureChestBlockEntity> TreasureChestType { get; private set; }
     internal static ChestMimicBlock ChestMimic { get; private set; }
@@ -28,8 +32,8 @@ internal static class AetherDungeons
         MimicOpen = AetherRegistry.AddSound("block.chest_mimic.open");
         TrapTrigger = AetherRegistry.AddSound("block.dungeon_trap.trigger");
         TreasureLockFunction.Register();
-        AddTrap("trapped_carved_stone", AetherMasonry.CarvedStone, DungeonMonsters.Sentry);
-        AddTrap("trapped_sentry_stone", AetherMasonry.SentryStone, DungeonMonsters.Sentry);
+        TrappedCarvedStone = AddTrap("trapped_carved_stone", AetherMasonry.CarvedStone, DungeonMonsters.Sentry);
+        TrappedSentryStone = AddTrap("trapped_sentry_stone", AetherMasonry.SentryStone, DungeonMonsters.Sentry);
         ChestMimic = BuildingBlocks.Add("chest_mimic", new ChestMimicBlock(),
             ArcBlockSettings.Of(Material.Wood).Strength(MimicHardness).Sounds(SoundType.Wood),
             AetherShelves.DungeonBlocks);
@@ -42,7 +46,7 @@ internal static class AetherDungeons
         ChestMimicType = AetherRegistry.AddType("chest_mimic", () => new ChestMimicBlockEntity(), ChestMimic);
     }
 
-    private static void AddTrap(string name, Block facade, MobKind mob) =>
+    private static Block AddTrap(string name, Block facade, MobKind mob) =>
         BuildingBlocks.Add(name, new TrappedBlock(facade, mob), ArcBlockSettings.CopyOf(facade),
             AetherShelves.DungeonBlocks);
 }

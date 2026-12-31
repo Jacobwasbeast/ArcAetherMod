@@ -25,7 +25,7 @@ internal sealed class BossRoom
     {
         _origin = origin;
         _bounds = bounds;
-        _interior = bounds.Grow(-WallThickness, -WallThickness, -WallThickness);
+        _interior = AABB.NewPermanent(bounds.Grow(-WallThickness));
     }
 
     internal Vec3 Origin => _origin;

@@ -13,10 +13,10 @@ internal sealed class SurfaceGrowth : IslandGrowth
 
     internal bool StartsAtCorner { get; init; }
 
-    private protected override void Spread(Level level, Random random, BlockPos corner, AetherBiomeSource biomes)
+    private protected override void Spread(IslandPatch patch, Random random)
     {
-        int x = corner.X + (StartsAtCorner ? 0 : random.NextInt(Width));
-        int z = corner.Z + (StartsAtCorner ? 0 : random.NextInt(Width));
-        Feature.Place(level, random, IslandSurface.FindTop(level, x, z));
+        int x = patch.Corner.X + (StartsAtCorner ? 0 : random.NextInt(Width));
+        int z = patch.Corner.Z + (StartsAtCorner ? 0 : random.NextInt(Width));
+        Plant(patch, random, IslandSurface.FindTop(patch.Level, x, z));
     }
 }

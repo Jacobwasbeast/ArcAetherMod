@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "weight": 8,
+          "name": "aether:chests/dungeon/silver/silver_dungeon_loot"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "weight": 2,
+          "name": "aether:chests/dungeon/silver/silver_dungeon_disc"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "aether:chests/dungeon/silver/silver_dungeon_trash"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 1.0,
+        "min": 1.0
+      }
+    }
+  ]
+}

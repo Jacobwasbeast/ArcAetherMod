@@ -28,13 +28,16 @@ internal static class IslandGrowths
 
     internal static void Register()
     {
-        s_all.Add(new SurfaceGrowth(new QuicksoilShelfFeature()) { StartsAtCorner = true, Rarity = 5 });
+        s_all.Add(new SurfaceGrowth(new QuicksoilShelfFeature())
+        {
+            StartsAtCorner = true, Rarity = 5, AvoidsDungeons = true
+        });
         s_all.Add(new SurfaceGrowth(new PondFeature()) { StartsAtCorner = true, Rarity = 15 });
         AddOres();
-        s_all.Add(new DepthGrowth(new HolystoneSpringFeature(), 8, TopStone) { Count = 30 });
+        s_all.Add(new DepthGrowth(new HolystoneSpringFeature(), 8, TopStone) { Count = 30, AvoidsDungeons = true });
         AddTrees();
         AddPlants();
-        s_all.Add(new DepthGrowth(new CrystalIslandFeature(), 32, 96) { Rarity = 50 });
+        s_all.Add(new DepthGrowth(new CrystalIslandFeature(), 32, 96) { Rarity = 50, AvoidsDungeons = true });
     }
 
     private static void AddOres()
@@ -57,14 +60,20 @@ internal static class IslandGrowths
     {
         AddTrees(SkyBiome.Forest, 6);
         AddTrees(SkyBiome.Grove, 2);
-        s_all.Add(new LayerGrowth(new IslandTreeFeature(), (random, corner) => 1) { Biome = SkyBiome.Meadow });
+        s_all.Add(new LayerGrowth(new IslandTreeFeature(), (random, corner) => 1)
+        {
+            Biome = SkyBiome.Meadow, AvoidsDungeons = true
+        });
         AddTrees(SkyBiome.Woodland, 5);
         s_all.Add(new SurfaceGrowth(new HolidayTreeFeature()) { Rarity = 75 });
     }
 
     private static void AddTrees(SkyBiome biome, int count) =>
         s_all.Add(new LayerGrowth(new IslandTreeFeature(),
-            (random, corner) => count + (random.NextInt(ExtraTreeOdds) == 0 ? 1 : 0)) { Biome = biome });
+            (random, corner) => count + (random.NextInt(ExtraTreeOdds) == 0 ? 1 : 0))
+        {
+            Biome = biome, AvoidsDungeons = true
+        });
 
     private static void AddPlants()
     {

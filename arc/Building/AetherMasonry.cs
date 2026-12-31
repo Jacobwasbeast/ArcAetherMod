@@ -22,7 +22,11 @@ internal static class AetherMasonry
     private const int AerogelShade = 3;
 
     internal static Block Holystone { get; private set; }
+    internal static StoneFamily HolystoneFamily { get; private set; }
+
     internal static Block MossyHolystone { get; private set; }
+
+    internal static StoneFamily MossyHolystoneFamily { get; private set; }
     internal static Block HolystoneBricks { get; private set; }
     internal static Block Icestone { get; private set; }
     internal static Block Aerogel { get; private set; }
@@ -60,7 +64,7 @@ internal static class AetherMasonry
         ArcBlockSettings slab = Mined(MaterialColor.Cloth, 0).Strength(SoftHardness, StoneResistance);
         Holystone = BuildingBlocks.Add("holystone", new DoubleDropBlock(Material.Stone, MaterialColor.Cloth), soft,
             AetherShelves.BuildingBlocks);
-        StoneFamily.Register("holystone", Holystone, MaterialColor.Cloth, soft, slab);
+        HolystoneFamily = StoneFamily.Register("holystone", Holystone, MaterialColor.Cloth, soft, slab);
         ArcBlockSettings switches = Mined(MaterialColor.Cloth, 0).Strength(SoftHardness).NonOpaque();
         BuildingBlocks.Add("holystone_pressure_plate",
             new PressurePlateBlock("holystone", Material.Stone, PressurePlateBlockSensitivity.Mobs), switches,
@@ -68,7 +72,7 @@ internal static class AetherMasonry
         BuildingBlocks.Add("holystone_button", new StoneButtonBlock(), switches, AetherShelves.BuildingBlocks);
         MossyHolystone = BuildingBlocks.Add("mossy_holystone",
             new DoubleDropBlock(Material.Stone, MaterialColor.Cloth), soft, AetherShelves.BuildingBlocks);
-        StoneFamily.Register("mossy_holystone", MossyHolystone, MaterialColor.Cloth, soft, slab);
+        MossyHolystoneFamily = StoneFamily.Register("mossy_holystone", MossyHolystone, MaterialColor.Cloth, soft, slab);
         ArcBlockSettings bricks = Mined(MaterialColor.Cloth, 0).Strength(BrickHardness, StoneResistance);
         HolystoneBricks = BuildingBlocks.AddCube("holystone_bricks", bricks, AetherShelves.BuildingBlocks);
         StoneFamily.Register("holystone_brick", HolystoneBricks, MaterialColor.Cloth, bricks, bricks);

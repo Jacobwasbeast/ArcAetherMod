@@ -1,4 +1,5 @@
 using ArcAether.Materials;
+using ConsolesForever.Core;
 using ConsolesForever.Items;
 using ConsolesForever.Util.Text;
 
@@ -12,6 +13,8 @@ internal sealed class DungeonKind
     {
         _name = name;
         Id = AetherRegistry.Id(name).ToString();
+        StructureName = Id + "_dungeon";
+        Reward = new ResourceLocation(AetherMod.Id, $"chests/dungeon/{name}/{name}_dungeon_reward");
     }
 
     internal static DungeonKind Bronze { get; } = new("bronze");
@@ -21,6 +24,8 @@ internal sealed class DungeonKind
     private static DungeonKind[] All { get; } = { Bronze, Silver, Gold };
 
     internal string Id { get; }
+    internal string StructureName { get; }
+    internal ResourceLocation Reward { get; }
     internal Item Key { get; private set; }
     internal string ChestTitle => L10N.GetJavaString("menu.aether." + _name + "_treasure_chest");
     internal string LockedNote => L10N.GetJavaString("aether." + _name + "_treasure_chest_locked");
