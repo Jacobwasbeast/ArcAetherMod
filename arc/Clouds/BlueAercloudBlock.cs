@@ -6,6 +6,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Entities.Projectiles;
 using ConsolesForever.Levels;
 using ConsolesForever.Util.Math;
+using ArcAether.Feats;
 
 namespace ArcAether.Clouds;
 
@@ -29,6 +30,8 @@ public sealed class BlueAercloudBlock : AercloudBlock
 
         entity.FallDistance = 0.0f;
         entity.Yd = Bounce;
+        if (entity is Player player)
+            AetherFeats.Bounced.Give(player);
         if (level.IsClientSide)
             Splash(level, pos, entity.Y == entity.YOld ? StillDroplets : Droplets);
         if (entity is not IProjectile)

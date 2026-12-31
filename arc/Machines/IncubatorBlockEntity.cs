@@ -3,6 +3,7 @@ using ConsolesForever.Core;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Menus;
+using ArcAether.Feats;
 
 namespace ArcAether.Machines;
 
@@ -12,6 +13,8 @@ public sealed class IncubatorBlockEntity : BurningBlockEntity
 
     private static readonly int[] s_eggFace = { InputSlot };
     private static readonly int[] s_fuelFace = { FuelSlot };
+
+    private string _keeper;
 
     internal IncubatorBlockEntity() : base(Slots)
     {
@@ -33,7 +36,11 @@ public sealed class IncubatorBlockEntity : BurningBlockEntity
         return copy;
     }
 
-    internal override AbstractContainerMenu CreateMenu(Inventory inventory) => new IncubatorMenu(inventory, this);
+    internal override AbstractContainerMenu CreateMenu(Inventory inventory)
+    {
+        _keeper = inventory.Player.GetUUID();
+        return new IncubatorMenu(inventory, this);
+    }
 
     private protected override bool CanWork() => FindRecipe() != null;
 
@@ -43,6 +50,8 @@ public sealed class IncubatorBlockEntity : BurningBlockEntity
     {
         FindRecipe().Hatch(Level, Pos.Above(), this[InputSlot]);
         this[InputSlot].Shrink(1);
+        if (_keeper != null && Level.GetPlayerByUUID(_keeper) is { } keeper)
+            AetherFeats.MoaHatched.Give(keeper);
     }
 
     private IncubationRecipe FindRecipe() =>

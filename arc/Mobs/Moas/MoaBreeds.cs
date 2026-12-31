@@ -14,14 +14,16 @@ internal static class MoaBreeds
 
     internal static Item NatureStaff { get; private set; }
 
+    internal static MoaBreed Black { get; private set; }
+
     internal static IReadOnlyList<MoaBreed> All => s_all;
 
     internal static void Register()
     {
-        s_all = new MoaBreed[]
+        Black = new MoaBreed("black", "black_moa_saddle", 8, 25, 0x222222);
+        s_all = new[]
         {
-            new("blue", PlainSaddle, 3, 100, 0x7777FF), new("white", PlainSaddle, 4, 50, 0xFFFFFF),
-            new("black", "black_moa_saddle", 8, 25, 0x222222)
+            new MoaBreed("blue", PlainSaddle, 3, 100, 0x7777FF), new("white", PlainSaddle, 4, 50, 0xFFFFFF), Black
         };
         foreach (MoaBreed breed in s_all)
             s_totalWeight += breed.Weight;

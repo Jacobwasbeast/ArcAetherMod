@@ -5,6 +5,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
 using ConsolesForever.Util.Text;
+using ArcAether.Feats;
 
 namespace ArcAether.Materials;
 
@@ -45,6 +46,7 @@ public class GroundChangingItem : Item
         if (level.IsClientSide)
             return InteractionResult.Success;
         change.Make(level, pos);
+        GardenFeats.Note(level, player, pos);
         if (!player.Abilities.Instabuild)
             held.Shrink(1);
         return InteractionResult.Success;

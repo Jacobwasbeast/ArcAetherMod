@@ -21,6 +21,14 @@ internal static class AetherSounds
 
     internal static SoundEvent SwetBallUse { get; private set; }
 
+    internal static SoundEvent FeatChime { get; private set; }
+
+    internal static SoundEvent BronzeChime { get; private set; }
+
+    internal static SoundEvent SilverChime { get; private set; }
+
+    internal static SoundEvent GoldChime { get; private set; }
+
     internal static void Register()
     {
         KnifeThrow = AetherRegistry.AddSound("item.lightning_knife.shoot");
@@ -28,6 +36,10 @@ internal static class AetherSounds
         DartShoot = AetherRegistry.AddSound("item.dart_shooter.shoot");
         SwetBallUse = AetherRegistry.AddSound("item.swet_ball.use");
         DartHit = AetherRegistry.AddSound("entity.dart.hit");
+        FeatChime = AetherRegistry.AddSound("ui.toast.aether_general");
+        BronzeChime = AetherRegistry.AddSound("ui.toast.aether_bronze");
+        SilverChime = AetherRegistry.AddSound("ui.toast.aether_silver");
+        GoldChime = AetherRegistry.AddSound("ui.toast.aether_gold");
     }
 
     internal static void PlayThrow(Level level, Player player, SoundEvent sound) => level.PlaySound(player, player.X,

@@ -1,4 +1,6 @@
+using Arc.Api.Client.Networking;
 using Arc.Api.Client.Screen;
+using Arc.Api.Networking;
 using ArcAether.Lore;
 using ConsolesForever.Client;
 using ConsolesForever.Client.Gui.Components;
@@ -120,8 +122,11 @@ internal sealed class LoreScreen : HandledScreen<LoreMenu>
         ItemInstance subject = handler.Subject;
         float x = StageX(RightPageX0);
         float y = StageY(PageY0);
-        _pages.Fit(painter, subject.IsEmpty() ? string.Empty : subject.GetHoverName(), LoreEntries.Find(subject),
+        string name = subject.IsEmpty() ? string.Empty : subject.GetHoverName();
+        bool isNewEntry = _pages.Fit(painter, name, LoreEntries.Find(subject),
             (int)(StageX(RightPageX1) - x), (int)(StageY(PageY1) - y));
+        if (isNewEntry)
+            ClientPlayNetworking.Send(LoreReading.Channel, PacketByteBufs.Create());
         _pages.Draw(painter, x, y);
     }
 

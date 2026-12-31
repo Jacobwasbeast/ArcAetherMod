@@ -28,12 +28,14 @@ internal sealed class ParachuteKind
 
     internal EntityType<Parachute> Type { get; private set; }
 
+    internal ParachuteItem Item { get; private set; }
+
     internal Block Cloud => _cloud();
 
     internal void Register()
     {
         Type = AetherRegistry.AddEntity<Parachute>(_name, (type, level) => new Parachute(level, this), Size, Range,
             TicksPerUpdate);
-        AetherRegistry.AddItem(_name, new ParachuteItem(this, _uses), AetherShelves.EquipmentAndUtilities);
+        Item = AetherRegistry.AddItem(_name, new ParachuteItem(this, _uses), AetherShelves.EquipmentAndUtilities);
     }
 }

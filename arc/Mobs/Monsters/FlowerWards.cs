@@ -49,6 +49,6 @@ internal static class FlowerWards
                level.GetBlock(flower.Below()) == AetherGround.EnchantedGrass;
     }
 
-    private static bool IsFlower(Block block) =>
+    internal static bool IsFlower(Block block) =>
         block == AetherPlants.WhiteFlower || block == AetherPlants.PurpleFlower;
 }

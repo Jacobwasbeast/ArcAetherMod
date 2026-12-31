@@ -11,6 +11,7 @@ using ArcAether.Crystals;
 using ArcAether.Darts;
 using ArcAether.Dungeons;
 using ArcAether.Effects;
+using ArcAether.Feats;
 using ArcAether.Floating;
 using ArcAether.Food;
 using ArcAether.Furniture;
@@ -94,6 +95,8 @@ public sealed class AetherMod : IModInitializer
         DungeonStones.Register();
         AetherDungeons.Register();
         SwetBanner.Register();
+        AetherFeats.Register();
+        LoreReading.Register();
         AetherWorld.Register();
         AetherClocks.Register();
         ColdAir.Register();

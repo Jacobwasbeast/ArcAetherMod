@@ -7,6 +7,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Items.Tools;
 using ConsolesForever.Levels;
+using ArcAether.Feats;
 
 namespace ArcAether.Tools;
 
@@ -32,10 +33,15 @@ public sealed class AetherHoeItem : HoeItem, IAetherTool
         _metal.Repairs(repairItem);
 
     public override InteractionResult UseOn(Player player, Level level, BlockPos pos, InteractionHand hand,
-        Direction direction, float hitX, float hitY, float hitZ, bool simulate) =>
-        _ability.UseOn(player, level, pos, hand, simulate)
-            ? InteractionResult.Success
-            : base.UseOn(player, level, pos, hand, direction, hitX, hitY, hitZ, simulate);
+        Direction direction, float hitX, float hitY, float hitZ, bool simulate)
+    {
+        if (_ability.UseOn(player, level, pos, hand, simulate))
+            return InteractionResult.Success;
+        InteractionResult result = base.UseOn(player, level, pos, hand, direction, hitX, hitY, hitZ, simulate);
+        if (_metal == GearMetal.Valkyrie && !simulate && result == InteractionResult.Success)
+            AetherFeats.FieldTilled.Give(player);
+        return result;
+    }
 
     public override Dictionary<AttributeId, AttributeModifier> GetDefaultAttributeModifiers(EquipmentSlot slot)
     {

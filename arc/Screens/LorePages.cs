@@ -22,12 +22,12 @@ internal sealed class LorePages
 
     internal void Turn(int pages) => _page += pages;
 
-    internal void Fit(MenuPainter painter, string title, string entry, int width, int height)
+    internal bool Fit(MenuPainter painter, string title, string entry, int width, int height)
     {
         int linesPerPage = Math.Max(height / LineHeight, 1);
         bool isSameEntry = title == _title && entry == _entry;
         if (isSameEntry && width == _width && linesPerPage == _linesPerPage)
-            return;
+            return false;
         _title = title;
         _entry = entry;
         _width = width;
@@ -42,6 +42,7 @@ internal sealed class LorePages
         if (entry.Length > 0)
             _lines.AddRange(painter.Wrap(entry, width));
         _page = isSameEntry ? Math.Min(_page, Math.Max(_lines.Count - 1, 0) / linesPerPage) : 0;
+        return !isSameEntry && entry.Length > 0;
     }
 
     internal void Draw(MenuPainter painter, float x, float y)
