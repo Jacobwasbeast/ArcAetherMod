@@ -1,5 +1,7 @@
 using Arc.Api.Entity;
 using ArcAether.Mobs.Monsters.Swets;
+using ArcAether.Mobs.Monsters.Whirlwinds;
+using ConsolesForever.Core;
 using ConsolesForever.Entities.Mobs;
 using ConsolesForever.Sounds;
 
@@ -9,6 +11,7 @@ internal static class AetherMonsters
 {
     private const int MostOnSurface = 15;
     private const int MostInDark = 5;
+    private const int WhirlwindRange = 128;
 
     internal static MobKind AechorPlant { get; private set; }
 
@@ -17,6 +20,10 @@ internal static class AetherMonsters
     internal static MobKind BlueSwet { get; private set; }
 
     internal static MobKind GoldenSwet { get; private set; }
+
+    internal static MobKind Whirlwind { get; private set; }
+
+    internal static MobKind EvilWhirlwind { get; private set; }
 
     internal static Crowd Surface { get; } = new(MostOnSurface);
 
@@ -34,8 +41,19 @@ internal static class AetherMonsters
 
     internal static SoundEvent SwetSquish { get; private set; }
 
+    internal static SoundEvent WhirlwindDrop { get; private set; }
+
+    internal static ParticleType WhirlwindSpeck { get; private set; }
+
+    internal static ParticleType EvilWhirlwindSpeck { get; private set; }
+
+    internal static ResourceLocation WhirlwindJunk { get; } = new(AetherMod.Id, "selectors/whirlwind_junk");
+
+    internal static ResourceLocation EvilWhirlwindJunk { get; } = new(AetherMod.Id, "selectors/evil_whirlwind_junk");
+
     internal static void Register()
     {
+        RegisterWhirlwinds();
         SwetAttack = MobVoice.Sound("swet", "attack");
         SwetJump = MobVoice.Sound("swet", "jump");
         SwetSquish = MobVoice.Sound("swet", "squish");
@@ -59,6 +77,28 @@ internal static class AetherMonsters
         Monsters.Cockatrice.DefineData(Cockatrice.GameType);
         Swet.DefineData(BlueSwet.GameType);
         Swet.DefineData(GoldenSwet.GameType);
+    }
+
+    private static void RegisterWhirlwinds()
+    {
+        WhirlwindDrop = MobVoice.Sound("whirlwind", "drop");
+        WhirlwindSpeck = AetherRegistry.AddParticle("passive_whirlwind");
+        EvilWhirlwindSpeck = AetherRegistry.AddParticle("evil_whirlwind");
+        WhirlwindSpawnFunction.Register();
+        Whirlwind = AddWhirlwind<PassiveWhirlwind>("whirlwind", (type, level) => new PassiveWhirlwind(level), 0xFFFFFF);
+        EvilWhirlwind = AddWhirlwind<EvilWhirlwind>("evil_whirlwind", (type, level) => new EvilWhirlwind(level),
+            0x111111);
+    }
+
+    private static MobKind AddWhirlwind<T>(string name, EntityType<T>.EntityFactory create, int spots)
+        where T : Whirlwinds.Whirlwind
+    {
+        MobKind kind = MobRegistry.Add(name,
+            MobRegistry.Build(SpawnGroup.Monster, create, 0.6f, 0.8f).FireImmune().TrackRangeBlocks(WhirlwindRange),
+            new MobVoice(), 0x9FC3F7, spots).MakeFallProof();
+        Whirlwinds.Whirlwind.DefineData(kind.GameType);
+        Surface.Add(kind);
+        return kind;
     }
 
     private static MobKind Add<T>(string name, EntityType<T>.EntityFactory create, float width, float height,

@@ -98,7 +98,8 @@ public abstract class Swet : DaylightMonster
         entity is Player player && WornAccessories.HasAny(player, s_calming);
 
     internal static bool IsPrey(Entity entity) =>
-        entity is Player { Abilities.Invulnerable: false } && !IsFriendTo(entity) && entity.GetRootVehicle() is not Swet;
+        entity is Player { Abilities.Invulnerable: false } && !IsFriendTo(entity) &&
+        entity.GetRootVehicle() is not Swet;
 
     internal void Swallow(LivingEntity prey)
     {

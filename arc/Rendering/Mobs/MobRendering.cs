@@ -1,9 +1,11 @@
 using Arc.Api.Client.Item;
+using Arc.Api.Client.Particles;
 using Arc.Api.Client.Rendering;
 using ArcAether.Mobs;
 using ArcAether.Mobs.Animals;
 using ArcAether.Mobs.Moas;
 using ArcAether.Mobs.Monsters;
+using ArcAether.Rendering.Particles;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Models.Animals;
 using ConsolesForever.Client.Renderer.Entities;
@@ -33,6 +35,10 @@ internal static class MobRendering
         Add(AetherMonsters.Cockatrice, dispatcher => new CockatriceRenderer(dispatcher));
         Add(AetherMonsters.BlueSwet, dispatcher => new SwetRenderer(dispatcher, "swet/swet_blue"));
         Add(AetherMonsters.GoldenSwet, dispatcher => new SwetRenderer(dispatcher, "swet/swet_golden"));
+        Add(AetherMonsters.Whirlwind, dispatcher => new UnseenRenderer(dispatcher));
+        Add(AetherMonsters.EvilWhirlwind, dispatcher => new UnseenRenderer(dispatcher));
+        ParticleFactoryRegistry.Instance.Register(AetherMonsters.WhirlwindSpeck, new WhirlwindSpeckProvider());
+        ParticleFactoryRegistry.Instance.Register(AetherMonsters.EvilWhirlwindSpeck, new WhirlwindSpeckProvider());
         RegisterMoaDetails();
     }
 

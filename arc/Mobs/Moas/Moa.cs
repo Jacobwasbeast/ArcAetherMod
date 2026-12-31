@@ -163,7 +163,8 @@ public sealed class Moa : GlidingAnimal, IWingedBird
         GoalSelector.AddGoal(4, new FallStrollGoal(this, 0.35), true);
         GoalSelector.AddGoal(5, new LookAtPlayerGoal(this, typeof(Player), Watch), true);
         GoalSelector.AddGoal(6, new RandomLookAroundGoal(this), true);
-        TargetSelector.AddGoal(1, HuntFor(typeof(Swet), prey => IsGuarding && prey is Swet { IsFriendly: false }), true);
+        TargetSelector.AddGoal(1, HuntFor(typeof(Swet), prey => IsGuarding && prey is Swet { IsFriendly: false }),
+            true);
         TargetSelector.AddGoal(2, HuntFor(typeof(AechorPlant), prey => IsGuarding), true);
     }
 
