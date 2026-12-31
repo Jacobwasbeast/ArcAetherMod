@@ -26,6 +26,7 @@
     <None Include="$(UpstreamAssets)textures/slot/cape.png" Link="assets/aether/textures/slot/empty_cape_slot.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(UpstreamAssets)textures/slot/shield.png" Link="assets/aether/textures/slot/empty_shield_slot.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/main/resources/data/aether/structure/bronze_dungeon/*" Link="data/aether/structure/bronze_dungeon/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/main/resources/data/aether/structure/gold_dungeon/*" Link="data/aether/structure/gold_dungeon/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/main/resources/data/aether/structure/silver_dungeon/*" Link="data/aether/structure/silver_dungeon/%(Filename)%(Extension)" Exclude="../src/main/resources/data/aether/structure/silver_dungeon/test_door.nbt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../LICENSE.txt;../LICENSE-ASSETS.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

@@ -1,6 +1,8 @@
 using Arc.Api.Entity;
+using ArcAether.Combat;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
+using ConsolesForever.Entities.Effects;
 using ConsolesForever.Entities.Projectiles;
 using ConsolesForever.Levels;
 using ConsolesForever.Nbt;
@@ -18,6 +20,7 @@ public abstract class Crystal : ThrowableProjectile
     private const float PitchSpread = 0.2f;
     private const float Pitch = 1.2f;
     private const float ExplodeRange = 32.0f;
+    private const int WeaknessTicks = 10;
 
     private int _airTicks;
 
@@ -69,6 +72,14 @@ public abstract class Crystal : ThrowableProjectile
     protected virtual void Expire() => Shatter();
 
     protected void Age(int ticks) => _airTicks += ticks;
+
+    protected void Chill(LivingEntity target, string strike, float damage)
+    {
+        if (!target.Hurt(new AetherStrike(strike, this, GetOwner()), damage))
+            return;
+        target.AddEffect(new MobEffectInstance(MobEffects.Weakness, WeaknessTicks), GetOwner());
+        Explode();
+    }
 
     protected void Explode()
     {

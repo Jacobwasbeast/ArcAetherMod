@@ -8,6 +8,7 @@ internal static class BossNames
     private const int FewestMiddles = 2;
     private const int ExtraMiddles = 2;
     private const string Pause = ", ";
+    private const string RareSunSpirit = "Karthuul";
 
     private static readonly string[] s_valkyrieFirst = { "Signy", "Har", "Her", "Gon", "Sko", "Hil" };
     private static readonly string[] s_valkyrieMiddle = { "fjo", "ska", "bri", "" };
@@ -60,6 +61,12 @@ internal static class BossNames
         if (name != s_valkyrieFirst[0])
             name += Pick(s_valkyrieMiddle, random) + Pick(s_valkyrieLast, random);
         return name + Pause + L10N.GetJavaString("gui.aether.queen.title");
+    }
+
+    internal static string MakeSunSpirit(Random random)
+    {
+        string title = L10N.GetJavaString("gui.aether.sun_spirit.title");
+        return random.NextInt(s_first.Length + 1) == 0 ? RareSunSpirit + Pause + title : MakeTitled(random, title);
     }
 
     internal static string MakeTitled(Random random, string title)

@@ -9,13 +9,16 @@ internal sealed class DungeonStone
 {
     private readonly DoorwayBlock _doorway;
     private readonly TreasureDoorwayBlock _treasureDoorway;
+    private readonly Block _treasureDoor;
 
-    internal DungeonStone(Block open, Block locked, DoorwayBlock doorway, TreasureDoorwayBlock treasureDoorway)
+    internal DungeonStone(Block open, Block locked, DoorwayBlock doorway, TreasureDoorwayBlock treasureDoorway,
+        Block treasureDoor)
     {
         Open = open;
         Locked = locked;
         _doorway = doorway;
         _treasureDoorway = treasureDoorway;
+        _treasureDoor = treasureDoor;
     }
 
     internal Block Open { get; }
@@ -29,9 +32,11 @@ internal sealed class DungeonStone
             return Open.DefaultBlockState;
         if (block == _doorway)
             return Blocks.Air.DefaultBlockState;
-        return block == _treasureDoorway
-            ? SkyrootWood.Trapdoor.DefaultBlockState.SetValue(TrapDoorBlock.Facing,
-                state.GetValue(TreasureDoorwayBlock.Facing))
-            : null;
+        if (block != _treasureDoorway)
+            return null;
+        BlockState door = _treasureDoor.DefaultBlockState;
+        return door.HasProperty(TrapDoorBlock.Facing)
+            ? door.SetValue(TrapDoorBlock.Facing, state.GetValue(TreasureDoorwayBlock.Facing))
+            : door;
     }
 }

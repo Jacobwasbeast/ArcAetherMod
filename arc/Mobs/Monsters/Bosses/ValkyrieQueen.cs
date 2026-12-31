@@ -33,9 +33,8 @@ public sealed class ValkyrieQueen : DungeonBoss, IValkyrie
 
     private static EntityDataAccessor<bool> s_isGrounded;
 
-    private static readonly Tag<Block> s_unbreakable =
-        TagRegistry.Block(AetherRegistry.Id("valkyrie_queen_unbreakable"));
 
+    private readonly RoomBreaker _breaker;
     private readonly QueenCrusher _crusher;
     private bool _isReady;
 
@@ -45,7 +44,8 @@ public sealed class ValkyrieQueen : DungeonBoss, IValkyrie
         MoveControl = new ValkyrieMoveControl(this);
         if (level.IsClientSide)
             return;
-        _crusher = new QueenCrusher(this, s_unbreakable);
+        _breaker = new RoomBreaker(this, "valkyrie_queen_unbreakable");
+        _crusher = new QueenCrusher(this, _breaker);
         GoalSelector.AddGoal(1, new QueenTalkGoal(this), true);
         GoalSelector.AddGoal(1, new QueenRescueGoal(this), true);
         GoalSelector.AddGoal(2, new ThunderCrystalGoal(this), true);
@@ -206,7 +206,7 @@ public sealed class ValkyrieQueen : DungeonBoss, IValkyrie
     private protected override string MakeName() => BossNames.MakeValkyrie(Random);
 
     private protected override bool DriesUp(BlockState state) =>
-        base.DriesUp(state) && !s_unbreakable.Contains(state.GetBlock());
+        base.DriesUp(state) && !_breaker.Spares(state);
 
     private void Consider(Player visitor)
     {

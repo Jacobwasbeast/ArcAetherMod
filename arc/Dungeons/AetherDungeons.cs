@@ -43,6 +43,8 @@ internal static class AetherDungeons
             AddTrap("trapped_angelic_stone", DungeonStones.Angelic.Locked, ValkyrieKinds.Valkyrie);
         TrappedLightAngelicStone =
             AddTrap("trapped_light_angelic_stone", DungeonStones.LightAngelic.Locked, ValkyrieKinds.Valkyrie);
+        AddTrap("trapped_hellfire_stone", DungeonStones.Hellfire.Locked, DungeonMonsters.FireMinion);
+        AddTrap("trapped_light_hellfire_stone", DungeonStones.LightHellfire.Locked, DungeonMonsters.FireMinion);
         ChestMimic = BuildingBlocks.Add("chest_mimic", new ChestMimicBlock(),
             ArcBlockSettings.Of(Material.Wood).Strength(MimicHardness).Sounds(SoundType.Wood),
             AetherShelves.DungeonBlocks);

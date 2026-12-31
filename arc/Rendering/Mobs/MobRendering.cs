@@ -27,6 +27,9 @@ internal static class MobRendering
     private const float ValkyrieShadow = 0.3f;
     private const float MimicShadow = 1.0f;
     private const float MinionShadow = 0.25f;
+    private const float SpiritSize = 2.25f;
+    private const float SpiritDrop = 0.85f;
+    private const float FireMinionDrop = 0.35f;
     private const float SaddleGrowth = 0.5f;
 
     private delegate EntityRenderer RendererMaker(EntityRenderDispatcher dispatcher);
@@ -71,6 +74,10 @@ internal static class MobRendering
         Add(DungeonBosses.Slider, dispatcher => new SliderRenderer(dispatcher));
         AddValkyrie(ValkyrieKinds.Valkyrie, "valkyrie/valkyrie");
         AddValkyrie(DungeonBosses.ValkyrieQueen, "valkyrie_queen/valkyrie_queen");
+        Add(DungeonBosses.SunSpirit, dispatcher => new SunSpiritRenderer(dispatcher, SpiritSize, SpiritDrop,
+            entity => ((SunSpirit)entity).IsFrozen));
+        Add(DungeonMonsters.FireMinion, dispatcher => new SunSpiritRenderer(dispatcher, 1.0f, FireMinionDrop,
+            entity => ((FireMinion)entity).IsFrozen));
         ParticleFactoryRegistry.Instance.Register(DungeonMonsters.SentryChips,
             new BlockChipsProvider(AetherMasonry.SentryStone));
     }

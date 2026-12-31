@@ -62,7 +62,7 @@ public abstract class DungeonBoss : AetherMonster
             _chatCooldown--;
         if (Room == null)
             return;
-        Room.Watch(Level, _bar);
+        Room.Watch(this, _bar);
         if (IsFighting && (Room.IsEmpty || !Room.Contains(this)))
             Rest();
     }
@@ -140,6 +140,10 @@ public abstract class DungeonBoss : AetherMonster
             Room = BossRoom.Load(tag.GetCompound("Dungeon"));
     }
 
+    internal virtual void Mourn(ServerPlayer player)
+    {
+    }
+
     private protected virtual void Rouse()
     {
         SetHealth(GetMaxHealth());
@@ -189,23 +193,40 @@ public abstract class DungeonBoss : AetherMonster
     private protected void SpeakToRoom(string key)
     {
         foreach (Player player in Level.Players)
-            if (Room == null ? DistanceTo(player) <= HearingRange : Room.Contains(player))
+            if (IsHeardBy(player))
                 Speak(player, key);
+    }
+
+    private protected void Announce(string text)
+    {
+        foreach (Player player in Level.Players)
+            if (IsHeardBy(player))
+                ChatCommands.Reply((ServerPlayer)player, text);
     }
 
     private protected void Evaporate()
     {
         if (Level.IsClientSide || !Level.GetGameRules().GetBoolean((int)GameRulesRule.Mobgriefing))
             return;
-        for (int x = Mth.Floor(BoundingBox.MinX - 1.0); x <= Mth.Floor(BoundingBox.MaxX); x++)
-        for (int y = Mth.Floor(BoundingBox.MinY - 1.0); y <= Mth.Floor(BoundingBox.MaxY); y++)
-        for (int z = Mth.Floor(BoundingBox.MinZ - 1.0); z <= Mth.Floor(BoundingBox.MaxZ); z++)
+        Evaporate(
+            new BlockPos(BoundingBox.MinX - 1.0, BoundingBox.MinY - 1.0, BoundingBox.MinZ - 1.0),
+            new BlockPos(BoundingBox.MaxX, BoundingBox.MaxY, BoundingBox.MaxZ));
+    }
+
+    internal void Evaporate(BlockPos low, BlockPos high)
+    {
+        for (int x = low.X; x <= high.X; x++)
+        for (int y = low.Y; y <= high.Y; y++)
+        for (int z = low.Z; z <= high.Z; z++)
         {
             var pos = new BlockPos(x, y, z);
             if (DriesUp(Level.GetBlockState(pos)))
                 Dry(pos);
         }
     }
+
+    private bool IsHeardBy(Player player) =>
+        Room == null ? DistanceTo(player) <= HearingRange : Room.Contains(player);
 
     private protected virtual bool DriesUp(BlockState state) => state.GetMaterial().IsLiquid();
 

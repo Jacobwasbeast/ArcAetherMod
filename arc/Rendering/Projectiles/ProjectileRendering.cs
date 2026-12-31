@@ -23,6 +23,10 @@ internal static class ProjectileRendering
             (dispatcher, context) => new CrystalRenderer(dispatcher, "ice_ball"));
         renderers.Register(AetherCrystals.Thunder,
             (dispatcher, context) => new CrystalRenderer(dispatcher, "electric_ball"));
+        renderers.Register(AetherCrystals.Fire,
+            (dispatcher, context) => new CrystalRenderer(dispatcher, "fire_ball"));
+        renderers.Register(AetherCrystals.Ice,
+            (dispatcher, context) => new CrystalRenderer(dispatcher, "ice_ball"));
         renderers.Register(AetherWeapons.HammerType, (dispatcher, context) => new WaveRenderer(dispatcher));
     }
 }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using ArcAether.Dungeons.Bronze;
+using ArcAether.Dungeons.Gold;
 using ArcAether.Dungeons.Silver;
 using ArcAether.Terrain;
 using ConsolesForever.Core;
@@ -84,6 +85,7 @@ internal sealed class DungeonAtlas
         _random.SetLargeFeatureSeed(_seed, chunk.X, chunk.Z);
         bool isSilver = _random.NextInt(AirborneWeight) < SilverWeight;
         _random.SetLargeFeatureSeed(_seed, chunk.X, chunk.Z);
-        return isSilver ? new SilverSite(new IslandColumns(_islands), _random).Plan(chunk) : null;
+        var ground = new IslandColumns(_islands);
+        return isSilver ? new SilverSite(ground, _random).Plan(chunk) : new GoldSite(ground, _random).Plan(chunk);
     }
 }

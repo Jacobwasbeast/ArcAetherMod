@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ArcAether.Mobs.Monsters.Bosses;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -8,6 +9,7 @@ using ConsolesForever.Entities.Mobs.Bosses;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Levels;
 using ConsolesForever.Nbt;
+using ConsolesForever.Server.Players;
 using ConsolesForever.Util.Math;
 
 namespace ArcAether.Dungeons;
@@ -44,17 +46,19 @@ internal sealed class BossRoom
 
     internal bool Counts(Player player) => _players.Contains(player.GetUUID());
 
-    internal void Watch(Level level, ServerBossEvent bar)
+    internal void Watch(DungeonBoss boss, ServerBossEvent bar)
     {
         for (int i = _players.Count - 1; i >= 0; i--)
         {
-            if (level.GetPlayerByUUID(_players[i]) is not { } player || player.IsAlive() && Contains(player))
+            if (boss.Level.GetPlayerByUUID(_players[i]) is not { } player || player.IsAlive() && Contains(player))
                 continue;
             _players.RemoveAt(i);
             bar.RemovePlayer(player);
+            if (!player.IsAlive())
+                boss.Mourn((ServerPlayer)player);
         }
 
-        foreach (Player player in level.Players)
+        foreach (Player player in boss.Level.Players)
         {
             if (!player.IsAlive() || !Contains(player) || Counts(player))
                 continue;
@@ -94,7 +98,9 @@ internal sealed class BossRoom
         return room;
     }
 
-    private static bool Contains(AABB box, Entity entity) => box.Contains(new Vec3(entity.X, entity.Y, entity.Z));
+    private static bool Contains(AABB box, Entity entity) =>
+        entity.X >= box.MinX && entity.X < box.MaxX && entity.Y >= box.MinY && entity.Y < box.MaxY &&
+        entity.Z >= box.MinZ && entity.Z < box.MaxZ;
 
     private static CompoundTag SaveBox(AABB box)
     {

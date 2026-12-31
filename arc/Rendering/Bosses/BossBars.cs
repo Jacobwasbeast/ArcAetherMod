@@ -26,6 +26,7 @@ internal static class BossBars
     {
         Add(DungeonBosses.Slider);
         Add(DungeonBosses.ValkyrieQueen);
+        Add(DungeonBosses.SunSpirit);
         HudLayerRegistry.AttachAfter(VanillaHudLayers.BossBars, AetherRegistry.Id("boss_bars"), Draw);
     }
 
