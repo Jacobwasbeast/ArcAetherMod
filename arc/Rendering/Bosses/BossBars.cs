@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Arc.Api.Client.Rendering;
 using ArcAether.Mobs;
@@ -13,6 +14,7 @@ internal static class BossBars
 {
     private const int Width = 256;
     private const int Height = 16;
+    private const int Margin = 4;
     private const int Rise = 2;
     private const int NameRise = 9;
     private const int Top = 12;
@@ -78,11 +80,16 @@ internal static class BossBars
 
     private static void DrawBar(HudDrawContext context, BossBarLook look, LerpingBossEvent bar, int y)
     {
-        int left = (context.ScaledWidth - Width) / 2;
-        int filled = (int)(bar.GetPercent() * Width);
-        context.DrawTexture(look.Back, left, y + Rise, Width, Height);
+        int width = Math.Min(Width, context.ScaledWidth - Margin * 2);
+        int left = (context.ScaledWidth - width) / 2;
+        int filled = (int)(bar.GetPercent() * width);
+        context.DrawTexture(look.Back, left, y + Rise, width, Height, 0, 0, Width, Height, Width, Height);
         if (filled > 0)
-            context.DrawTexture(look.Front, left, y + Rise, filled, Height, 0, 0, filled, Height, Width, Height);
+        {
+            context.DrawTexture(look.Front, left, y + Rise, filled, Height, 0, 0, filled * Width / width, Height,
+                Width, Height);
+        }
+
         context.DrawCenteredTextWithShadow(bar.Name.Length > 0 ? bar.Name : L10N.GetJavaString(bar.NameId),
             context.ScaledWidth / 2, y - NameRise, White);
     }
