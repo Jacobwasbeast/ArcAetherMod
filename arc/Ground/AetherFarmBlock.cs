@@ -17,12 +17,4 @@ public sealed class AetherFarmBlock : FarmBlock
 
     public override ItemInstance GetCloneItemInstance(Level level, BlockPos pos, BlockState state) =>
         new(AetherGround.Dirt);
-
-    internal static bool AnswerAsFarmland(BlockState state, ref Block result)
-    {
-        if (state.GetBlock() is not AetherFarmBlock)
-            return true;
-        result = ConsolesForever.Blocks.Blocks.Farmland;
-        return false;
-    }
 }

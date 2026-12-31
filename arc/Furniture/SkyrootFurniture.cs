@@ -45,7 +45,6 @@ internal static class SkyrootFurniture
         Block wall = AetherRegistry.AddBlock("skyroot_wall_sign",
             new WallSignBlock().SetWood(SignWood, SkyrootWood.Planks), settings);
         BuildingBlocks.Add(SignName, standing, new SignItem(standing, wall), settings, AetherShelves.FunctionalBlocks);
-        Item.MapBlockItem(wall, AetherRegistry.Id(SignName).ToString());
         FuelRegistry.Instance.Add(Item.ByBlock(standing), SignFuel);
     }
 

@@ -1,5 +1,6 @@
 using System;
 using Arc.Api.Attachments;
+using Arc.Api.Entity.Event;
 using Arc.Api.Tags;
 using ArcAether.Mobs;
 using ConsolesForever.Core;
@@ -21,8 +22,11 @@ internal static class Repulsion
 
     private static AttachmentType<Stance> s_stance;
 
-    internal static void Register() =>
+    internal static void Register()
+    {
         s_stance = AttachmentRegistry.Create<Stance>(AetherRegistry.Id("repulsion_stance")).Register();
+        ProjectileEvents.AllowHit.Register(static (projectile, shooter, hit) => !Repels(projectile, shooter, hit));
+    }
 
     internal static void Watch(Player wearer)
     {
@@ -38,7 +42,7 @@ internal static class Repulsion
         ? wearer.Attachments().Get(s_stance).GetFlash(wearer.TickCount)
         : 0.0f;
 
-    internal static bool Repels(Entity projectile, Entity shooter, HitResult hit)
+    private static bool Repels(Entity projectile, Entity shooter, HitResult hit)
     {
         if (hit.Type != HitResultType.Entity || hit.Entity is not Player wearer || !IsReady(wearer) ||
             !MobTag.Deflectable.Contains(projectile))

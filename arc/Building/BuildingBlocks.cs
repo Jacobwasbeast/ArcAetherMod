@@ -17,7 +17,6 @@ internal static class BuildingBlocks
     {
         AetherRegistry.AddBlock(name, block, settings);
         AetherRegistry.AddItem(name, item, shelf);
-        Item.MapBlockItem(block, AetherRegistry.Id(name).ToString());
         return block;
     }
 
