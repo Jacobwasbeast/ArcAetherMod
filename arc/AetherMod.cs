@@ -6,6 +6,7 @@ using ArcAether.Buckets;
 using ArcAether.Building;
 using ArcAether.Clouds;
 using ArcAether.Cold;
+using ArcAether.Crystals;
 using ArcAether.Darts;
 using ArcAether.Effects;
 using ArcAether.Floating;
@@ -62,6 +63,7 @@ public sealed class AetherMod : IModInitializer
         AetherMachines.Register();
         SunAltars.Register();
         AetherTools.Register();
+        AetherCrystals.Register();
         AetherWeapons.Register();
         AetherArmour.Register();
         AetherAccessories.Register();

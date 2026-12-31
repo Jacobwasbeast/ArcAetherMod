@@ -10,10 +10,12 @@ internal class CreatureRenderer : MobRenderer
     private readonly ResourceLocation _texture;
 
     internal CreatureRenderer(EntityRenderDispatcher dispatcher, Model model, float shadow, string texture) :
-        base(dispatcher, model, shadow)
+        this(dispatcher, model, shadow, MobTextures.Find(texture))
     {
-        _texture = MobTextures.Find(texture);
     }
+
+    internal CreatureRenderer(EntityRenderDispatcher dispatcher, Model model, float shadow,
+        ResourceLocation texture) : base(dispatcher, model, shadow) => _texture = texture;
 
     public override ResourceLocation GetTextureLocation(Entity entity) => _texture;
 }

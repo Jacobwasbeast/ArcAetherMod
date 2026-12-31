@@ -3,6 +3,7 @@ using Arc.Api.Entity;
 using Arc.Api.Entity.Event;
 using Arc.Api.Loot;
 using ArcAether.Gear;
+using ArcAether.Weapons.CloudStaff;
 using ConsolesForever.Blocks.Containers;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
@@ -33,6 +34,7 @@ internal static class AetherWeapons
         HammerWave.DefineData();
         PhoenixArrows.Register();
         AddSwords();
+        CloudStaffs.Register();
         Knife = Add("lightning_knife", new KnifeItem());
         PhoenixBow = Add("phoenix_bow", new PhoenixBowItem());
         DispenserBlock.DispenserRegistry.Add(Knife, new KnifeDispensing());

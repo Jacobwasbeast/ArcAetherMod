@@ -6,6 +6,7 @@ using ArcAether.Mobs.Animals;
 using ArcAether.Mobs.Moas;
 using ArcAether.Mobs.Monsters;
 using ArcAether.Rendering.Particles;
+using ArcAether.Weapons.CloudStaff;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Models.Animals;
 using ConsolesForever.Client.Renderer.Entities;
@@ -18,6 +19,7 @@ namespace ArcAether.Rendering.Mobs;
 internal static class MobRendering
 {
     private const float LargeShadow = 0.7f;
+    private const float MinionShadow = 0.25f;
     private const float SaddleGrowth = 0.5f;
 
     private delegate EntityRenderer RendererMaker(EntityRenderDispatcher dispatcher);
@@ -37,6 +39,8 @@ internal static class MobRendering
         Add(AetherMonsters.GoldenSwet, dispatcher => new SwetRenderer(dispatcher, "swet/swet_golden"));
         Add(AetherMonsters.Whirlwind, dispatcher => new UnseenRenderer(dispatcher));
         Add(AetherMonsters.EvilWhirlwind, dispatcher => new UnseenRenderer(dispatcher));
+        Add(CloudStaffs.MinionKind, dispatcher => new CreatureRenderer(dispatcher, new CloudMinionModel(), MinionShadow,
+            new ResourceLocation(AetherMod.Id, "entity/miscellaneous/cloud_minion/cloud_minion")));
         Add(AetherMonsters.Zephyr, dispatcher => new ZephyrRenderer(dispatcher));
         ParticleFactoryRegistry.Instance.Register(AetherMonsters.ZephyrSnowflake, new ZephyrSnowflakeProvider());
         ParticleFactoryRegistry.Instance.Register(AetherMonsters.WhirlwindSpeck, new WhirlwindSpeckProvider());

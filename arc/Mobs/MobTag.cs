@@ -18,6 +18,8 @@ internal sealed class MobTag
 
     internal static MobTag Deflectable { get; } = new("deflectable_projectiles");
 
+    internal static MobTag Fiery { get; } = new("fire_mob");
+
     internal static MobTag IgnoresWhirlwinds { get; } = new("whirlwind_unaffected");
 
     internal static MobTag IgnoresInvisibility { get; } = new("ignore_invisibility");

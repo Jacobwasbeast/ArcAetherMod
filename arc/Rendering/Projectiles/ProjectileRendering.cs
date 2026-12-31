@@ -1,4 +1,5 @@
 using Arc.Api.Client.Rendering;
+using ArcAether.Crystals;
 using ArcAether.Floating;
 using ArcAether.Mobs.Monsters;
 using ArcAether.Weapons;
@@ -18,6 +19,8 @@ internal static class ProjectileRendering
             (dispatcher, context) => new KnifeRenderer(dispatcher, context.GetItemRenderer()));
         renderers.Register(AetherMonsters.ZephyrSnowball,
             (dispatcher, context) => new ThrownItemRenderer(dispatcher, Items.Snowball));
+        renderers.Register(AetherCrystals.Cloud,
+            (dispatcher, context) => new CrystalRenderer(dispatcher, "ice_ball"));
         renderers.Register(AetherWeapons.HammerType, (dispatcher, context) => new WaveRenderer(dispatcher));
     }
 }
