@@ -6,7 +6,9 @@ using ArcAether.Mobs;
 using ArcAether.Mobs.Animals;
 using ArcAether.Mobs.Moas;
 using ArcAether.Mobs.Monsters;
+using ArcAether.Mobs.Monsters.Bosses;
 using ArcAether.Mobs.Monsters.Dungeons;
+using ArcAether.Rendering.Bosses;
 using ArcAether.Rendering.Particles;
 using ArcAether.Weapons.CloudStaff;
 using ConsolesForever.Client.Models;
@@ -57,6 +59,7 @@ internal static class MobRendering
         Add(DungeonMonsters.Mimic, dispatcher => new CreatureRenderer(dispatcher, new MimicModel(), MimicShadow,
             "mimic/normal"));
         Add(DungeonMonsters.Sentry, dispatcher => new SentryRenderer(dispatcher));
+        Add(DungeonBosses.Slider, dispatcher => new SliderRenderer(dispatcher));
         ParticleFactoryRegistry.Instance.Register(DungeonMonsters.SentryChips,
             new BlockChipsProvider(AetherMasonry.SentryStone));
     }

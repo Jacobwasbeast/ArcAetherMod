@@ -20,6 +20,7 @@ using ArcAether.Materials;
 using ArcAether.Mobs.Animals;
 using ArcAether.Mobs.Moas;
 using ArcAether.Mobs.Monsters;
+using ArcAether.Mobs.Monsters.Bosses;
 using ArcAether.Mobs.Monsters.Dungeons;
 using ArcAether.Ores;
 using ArcAether.Parachutes;
@@ -82,6 +83,8 @@ public sealed class AetherMod : IModInitializer
         AetherAnimals.Register();
         AetherMonsters.Register();
         DungeonMonsters.Register();
+        DungeonBosses.Register();
+        DungeonStones.Register();
         AetherDungeons.Register();
         AetherWorld.Register();
         AetherClocks.Register();

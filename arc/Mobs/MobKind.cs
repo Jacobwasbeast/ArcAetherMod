@@ -15,6 +15,7 @@ internal sealed class MobKind
         Height = type.GetHeight();
         Id = new ResourceLocation(AetherMod.Id, name);
         Loot = new ResourceLocation(AetherMod.Id, "entities/" + name);
+        NameKey = "entity." + AetherMod.Id + "." + name;
     }
 
     internal EntityTypeBase Type { get; }
@@ -23,6 +24,8 @@ internal sealed class MobKind
     internal float Height { get; }
     internal ResourceLocation Id { get; }
     internal ResourceLocation Loot { get; }
+    internal string NameKey { get; }
+
     internal MobVoice Voice { get; }
     internal Item Egg { get; set; }
     internal bool IsFallProof { get; private set; }

@@ -16,7 +16,7 @@ internal sealed class SentryRenderer : MobRenderer
     private static readonly ResourceLocation s_awake = MobTextures.Find("sentry/sentry_lit");
 
     internal SentryRenderer(EntityRenderDispatcher dispatcher) : base(dispatcher, new SlimeModel(0), Shadow) =>
-        AddLayer(new SentryEyeLayer(this));
+        AddLayer(new GlowLayer(this, "sentry/eye", entity => entity is Sentry { IsAwake: true }));
 
     public override ResourceLocation GetTextureLocation(Entity entity) =>
         ((Sentry)entity).IsAwake ? s_awake : s_asleep;

@@ -13,6 +13,8 @@
     "minecraft:jigsaw",
     "minecraft:moving_piston",
     "#aether:locked_dungeon_blocks",
-    "#aether:trapped_dungeon_blocks"
+    "#aether:trapped_dungeon_blocks",
+    "#aether:boss_doorway_dungeon_blocks",
+    "#aether:treasure_doorway_dungeon_blocks"
   ]
 }

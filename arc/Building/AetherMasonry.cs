@@ -18,8 +18,6 @@ internal static class AetherMasonry
     private const float BrickHardness = 2.0f;
     private const float AerogelHardness = 1.0f;
     private const float AerogelResistance = 2000.0f;
-    private const float LockedHardness = -1.0f;
-    private const float LockedResistance = 3600000.0f;
     private const float GlassHardness = 0.2f;
     private const int AerogelShade = 3;
 
@@ -46,7 +44,6 @@ internal static class AetherMasonry
         RegisterAerogel();
         RegisterDungeonStone();
         RegisterPillars();
-        RegisterLockedStone();
     }
 
     private static void RegisterGlass()
@@ -119,16 +116,6 @@ internal static class AetherMasonry
         BuildingBlocks.Add("pillar_top", new FacingPillarBlock(), pillar, AetherShelves.DungeonBlocks);
     }
 
-    private static void RegisterLockedStone()
-    {
-        AddLocked("locked_carved_stone", MaterialColor.Stone, false);
-        AddLocked("locked_sentry_stone", MaterialColor.Stone, true);
-        AddLocked("locked_angelic_stone", MaterialColor.Sand, false);
-        AddLocked("locked_light_angelic_stone", MaterialColor.Sand, true);
-        AddLocked("locked_hellfire_stone", MaterialColor.Nether, false);
-        AddLocked("locked_light_hellfire_stone", MaterialColor.Nether, true);
-    }
-
     private static Block AddDungeonStone(string name, MaterialColor color, bool glows) =>
         BuildingBlocks.AddCube(name, Lit(Mined(color, StoneLevel).Strength(SoftHardness, StoneResistance), glows),
             AetherShelves.DungeonBlocks);
@@ -138,11 +125,6 @@ internal static class AetherMasonry
         ArcBlockSettings stone = Mined(color, StoneLevel).Strength(SoftHardness, StoneResistance);
         StoneFamily.Register(name, full, color, stone, stone);
     }
-
-    private static void AddLocked(string name, MaterialColor color, bool glows) =>
-        BuildingBlocks.AddCube(name,
-            Lit(ArcBlockSettings.Of(Material.Stone, color).Strength(LockedHardness, LockedResistance), glows),
-            AetherShelves.DungeonBlocks);
 
     private static ArcBlockSettings Lit(ArcBlockSettings settings, bool glows) =>
         glows ? settings.Luminance(Glow) : settings;

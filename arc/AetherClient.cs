@@ -2,6 +2,7 @@ using Arc;
 using ArcAether.Controls;
 using ArcAether.Rendering;
 using ArcAether.Rendering.Accessories;
+using ArcAether.Rendering.Bosses;
 using ArcAether.Rendering.Darts;
 using ArcAether.Rendering.Dungeons;
 using ArcAether.Rendering.Effects;
@@ -24,6 +25,7 @@ public sealed class AetherClient : IClientModInitializer
         FurnitureRendering.Register();
         DungeonRendering.Register();
         MobRendering.Register();
+        BossBars.Register();
         ProjectileRendering.Register();
         PulledItems.Register();
         DartRendering.Register();
@@ -34,6 +36,7 @@ public sealed class AetherClient : IClientModInitializer
         AetherScreens.Register();
         AccessoryRendering.Register();
         CloakToggle.Register();
+        DoorwaySight.Register();
         AerbunnyHop.Register();
         CloudStaffSwing.Register();
         AetherClockHands.Register();

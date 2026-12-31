@@ -1,4 +1,5 @@
 {
   "curio.aether.cape": "Cape",
-  "curio.aether.shield": "Shield"
+  "curio.aether.shield": "Shield",
+  "gui.aether.boss.too_far": "I can't reach it from out here."
 }

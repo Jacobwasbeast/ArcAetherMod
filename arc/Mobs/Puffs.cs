@@ -1,5 +1,6 @@
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
+using ConsolesForever.Levels;
 using ConsolesForever.Util.Math;
 
 namespace ArcAether.Mobs;
@@ -8,6 +9,14 @@ internal static class Puffs
 {
     private const double Drift = 0.02;
     private const double Lead = 10.0;
+    private const double Scatter = 0.375;
+
+    internal static void At(Level level, BlockPos pos)
+    {
+        Random random = level.Random;
+        level.SendParticles(ParticleType.ParticleExplode, pos.X + 0.5 + Stray(random), pos.Y + 0.5 + Stray(random),
+            pos.Z + 0.5 + Stray(random), 1, 0.0, 0.0, 0.0, 0.0, System.Array.Empty<int>());
+    }
 
     internal static void Surround(Entity entity, int count)
     {
@@ -24,4 +33,6 @@ internal static class Puffs
                 System.Array.Empty<int>());
         }
     }
+
+    private static double Stray(Random random) => (random.NextFloat() - random.NextFloat()) * Scatter;
 }
