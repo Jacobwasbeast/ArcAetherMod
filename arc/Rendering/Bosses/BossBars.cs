@@ -44,6 +44,17 @@ internal static class BossBars
         }
     }
 
+    internal static string FindTheme(int player)
+    {
+        foreach (LerpingBossEvent bar in FindBars(player).Values)
+        {
+            if (bar.GetPercent() > 0.0f && s_looks.TryGetValue(bar.NameId, out BossBarLook look))
+                return look.Theme;
+        }
+
+        return null;
+    }
+
     private static void Add(MobKind boss) =>
         s_looks.Add(boss.NameKey, new BossBarLook(boss.Id.Path));
 
