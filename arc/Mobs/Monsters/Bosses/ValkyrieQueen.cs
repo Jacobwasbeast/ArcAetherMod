@@ -37,6 +37,7 @@ public sealed class ValkyrieQueen : DungeonBoss, IValkyrie
     private readonly RoomBreaker _breaker;
     private readonly QueenCrusher _crusher;
     private bool _isReady;
+    private bool _isShot;
 
     internal ValkyrieQueen(Level level) : base(level)
     {
@@ -152,7 +153,7 @@ public sealed class ValkyrieQueen : DungeonBoss, IValkyrie
         if (source.BypassInvulFlag)
             return base.Hurt(source, amount);
         if (!_isReady || Level.IsClientSide || source.GetEntity() is not LivingEntity attacker ||
-            Level.GetDifficulty() == Difficulty.Peaceful || !CanBeFoughtBy(attacker) || !base.Hurt(source, amount))
+            Level.GetDifficulty() == Difficulty.Peaceful || !CanBeFoughtBy(attacker) || !TakeHit(source, amount))
             return false;
         Blame(source, amount);
         if (IsFighting || GetHealth() <= 0.0f)
@@ -160,6 +161,12 @@ public sealed class ValkyrieQueen : DungeonBoss, IValkyrie
         SpeakToRoom(Lines + "fight");
         Rouse();
         return true;
+    }
+
+    public override void Knockback(Entity attacker, float strength, double x, double z)
+    {
+        if (!_isShot)
+            base.Knockback(attacker, strength, x, z);
     }
 
     public override bool DoHurtTarget(Entity target)
@@ -207,6 +214,14 @@ public sealed class ValkyrieQueen : DungeonBoss, IValkyrie
 
     private protected override bool DriesUp(BlockState state) =>
         base.DriesUp(state) && !_breaker.Spares(state);
+
+    private bool TakeHit(DamageSource source, float amount)
+    {
+        _isShot = source.Projectile;
+        bool isHurt = base.Hurt(source, amount);
+        _isShot = false;
+        return isHurt;
+    }
 
     private void Consider(Player visitor)
     {
