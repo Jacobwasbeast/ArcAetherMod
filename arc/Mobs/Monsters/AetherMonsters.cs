@@ -1,6 +1,7 @@
 using Arc.Api.Entity;
 using ArcAether.Mobs.Monsters.Swets;
 using ArcAether.Mobs.Monsters.Whirlwinds;
+using ArcAether.Mobs.Monsters.Zephyrs;
 using ConsolesForever.Core;
 using ConsolesForever.Entities.Mobs;
 using ConsolesForever.Sounds;
@@ -11,7 +12,10 @@ internal static class AetherMonsters
 {
     private const int MostOnSurface = 15;
     private const int MostInDark = 5;
+    private const int MostInSky = 4;
     private const int WhirlwindRange = 128;
+    private const int SnowballRange = 64;
+    private const int SnowballUpdates = 10;
 
     internal static MobKind AechorPlant { get; private set; }
 
@@ -25,9 +29,15 @@ internal static class AetherMonsters
 
     internal static MobKind EvilWhirlwind { get; private set; }
 
+    internal static MobKind Zephyr { get; private set; }
+
+    internal static EntityType<ZephyrSnowball> ZephyrSnowball { get; private set; }
+
     internal static Crowd Surface { get; } = new(MostOnSurface);
 
     internal static Crowd Dark { get; } = new(MostInDark);
+
+    internal static Crowd Sky { get; } = new(MostInSky);
 
     internal static SoundEvent AechorPlantShoot { get; private set; }
 
@@ -43,6 +53,10 @@ internal static class AetherMonsters
 
     internal static SoundEvent WhirlwindDrop { get; private set; }
 
+    internal static SoundEvent ZephyrShoot { get; private set; }
+
+    internal static ParticleType ZephyrSnowflake { get; private set; }
+
     internal static ParticleType WhirlwindSpeck { get; private set; }
 
     internal static ParticleType EvilWhirlwindSpeck { get; private set; }
@@ -54,6 +68,7 @@ internal static class AetherMonsters
     internal static void Register()
     {
         RegisterWhirlwinds();
+        RegisterZephyr();
         SwetAttack = MobVoice.Sound("swet", "attack");
         SwetJump = MobVoice.Sound("swet", "jump");
         SwetSquish = MobVoice.Sound("swet", "squish");
@@ -88,6 +103,18 @@ internal static class AetherMonsters
         Whirlwind = AddWhirlwind<PassiveWhirlwind>("whirlwind", (type, level) => new PassiveWhirlwind(level), 0xFFFFFF);
         EvilWhirlwind = AddWhirlwind<EvilWhirlwind>("evil_whirlwind", (type, level) => new EvilWhirlwind(level),
             0x111111);
+    }
+
+    private static void RegisterZephyr()
+    {
+        ZephyrShoot = MobVoice.Sound("zephyr", "shoot");
+        ZephyrSnowflake = AetherRegistry.AddParticle("zephyr_snowflake");
+        ZephyrSnowball = AetherRegistry.AddEntity<ZephyrSnowball>("zephyr_snowball",
+            (type, level) => new ZephyrSnowball(level), Zephyrs.ZephyrSnowball.Width, SnowballRange, SnowballUpdates);
+        Zephyr = Add<Zephyr>("zephyr", (type, level) => new Zephyr(level), 4.5f, 3.5f, MobVoice.Of("zephyr"),
+            0xDFDFDF, 0x99CFE8);
+        Sky.Add(Zephyr);
+        Zephyrs.Zephyr.DefineData();
     }
 
     private static MobKind AddWhirlwind<T>(string name, EntityType<T>.EntityFactory create, int spots)

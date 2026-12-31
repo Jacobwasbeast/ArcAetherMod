@@ -1,7 +1,10 @@
 using Arc.Api.Client.Rendering;
 using ArcAether.Floating;
+using ArcAether.Mobs.Monsters;
 using ArcAether.Weapons;
 using ConsolesForever.Client.Renderer.Entities;
+using ConsolesForever.Client.Renderer.Entities.Projectiles;
+using ConsolesForever.Items;
 
 namespace ArcAether.Rendering.Projectiles;
 
@@ -13,6 +16,8 @@ internal static class ProjectileRendering
         renderers.Register(FloatingBlocks.Type, (dispatcher, context) => new FallingBlockRenderer(dispatcher));
         renderers.Register(AetherWeapons.KnifeType,
             (dispatcher, context) => new KnifeRenderer(dispatcher, context.GetItemRenderer()));
+        renderers.Register(AetherMonsters.ZephyrSnowball,
+            (dispatcher, context) => new ThrownItemRenderer(dispatcher, Items.Snowball));
         renderers.Register(AetherWeapons.HammerType, (dispatcher, context) => new WaveRenderer(dispatcher));
     }
 }

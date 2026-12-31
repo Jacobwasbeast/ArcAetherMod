@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "#c:bosses",
-    "aether:aechor_plant"
+    "aether:aechor_plant",
+    "aether:whirlwind",
+    "aether:evil_whirlwind"
   ]
 }

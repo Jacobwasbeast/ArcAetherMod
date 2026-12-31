@@ -21,6 +21,7 @@ internal static class AetherSpawns
         AddMonster(biome, AetherMonsters.GoldenSwet, 6, new MobSpawnCost(0.5, 0.1));
         AddMonster(biome, AetherMonsters.Whirlwind, 3, new MobSpawnCost(0.4, 0.1));
         AddMonster(biome, AetherMonsters.EvilWhirlwind, 1, new MobSpawnCost(0.4, 0.1));
+        AddMonster(biome, AetherMonsters.Zephyr, 20, new MobSpawnCost(0.6, 0.16));
         AddMonster(biome, AetherMonsters.Cockatrice, 8, new MobSpawnCost(0.5, 0.15));
     }
 

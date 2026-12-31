@@ -37,6 +37,8 @@ internal static class MobRendering
         Add(AetherMonsters.GoldenSwet, dispatcher => new SwetRenderer(dispatcher, "swet/swet_golden"));
         Add(AetherMonsters.Whirlwind, dispatcher => new UnseenRenderer(dispatcher));
         Add(AetherMonsters.EvilWhirlwind, dispatcher => new UnseenRenderer(dispatcher));
+        Add(AetherMonsters.Zephyr, dispatcher => new ZephyrRenderer(dispatcher));
+        ParticleFactoryRegistry.Instance.Register(AetherMonsters.ZephyrSnowflake, new ZephyrSnowflakeProvider());
         ParticleFactoryRegistry.Instance.Register(AetherMonsters.WhirlwindSpeck, new WhirlwindSpeckProvider());
         ParticleFactoryRegistry.Instance.Register(AetherMonsters.EvilWhirlwindSpeck, new WhirlwindSpeckProvider());
         RegisterMoaDetails();
