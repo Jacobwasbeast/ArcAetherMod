@@ -95,6 +95,7 @@ public sealed class AetherMod : IModInitializer
         DungeonStones.Register();
         AetherDungeons.Register();
         SwetBanner.Register();
+        AetherShelves.GatherRedstone();
         AetherFeats.Register();
         LoreReading.Register();
         AetherWorld.Register();

@@ -24,6 +24,7 @@ public sealed class AetherClient : IClientModInitializer
         WallIcons.Register();
         FurnitureRendering.Register();
         DungeonRendering.Register();
+        LootOrigins.Register();
         MobRendering.Register();
         BossBars.Register();
         ProjectileRendering.Register();

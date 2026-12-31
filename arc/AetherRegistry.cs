@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Arc.Api.BlockEntities;
 using Arc.Api.Entity;
@@ -24,6 +25,12 @@ internal static class AetherRegistry
     internal static bool Owns(Block block) => s_blocks.Contains(block);
 
     internal static bool Owns(Item item) => s_items.Contains(item);
+
+    internal static Item FindItem(string name)
+    {
+        var id = new Identifier(name.Contains(':') ? name : AetherMod.Id + ":" + name);
+        return Registry.Items.Get(id) ?? throw new ArgumentException("There is no item " + name);
+    }
 
     internal static T AddBlock<T>(string name, T block, ArcBlockSettings settings) where T : Block
     {

@@ -10,7 +10,7 @@ internal static class FoundItems
 
     internal static void Add(string item, FeatMark mark)
     {
-        Item key = FeatPage.FindItem(item);
+        Item key = AetherRegistry.FindItem(item);
         if (!s_marks.TryGetValue(key, out List<FeatMark> marks))
             s_marks.Add(key, marks = new List<FeatMark>());
         marks.Add(mark);

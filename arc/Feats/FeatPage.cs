@@ -1,4 +1,3 @@
-using System;
 using Arc.Api.Achievements;
 using Arc.Api.Registries;
 using Arc.Api.Util;
@@ -17,13 +16,7 @@ internal sealed class FeatPage
     private readonly AchievementPage _page;
 
     internal FeatPage(string name, string icon) =>
-        _page = ArcAchievements.RegisterPage(AetherRegistry.Id(name), new ItemInstance(FindItem(icon)));
-
-    internal static Item FindItem(string name)
-    {
-        var id = new Identifier(name.Contains(':') ? name : AetherMod.Id + ":" + name);
-        return Registry.Items.Get(id) ?? throw new ArgumentException("There is no item " + name);
-    }
+        _page = ArcAchievements.RegisterPage(AetherRegistry.Id(name), new ItemInstance(AetherRegistry.FindItem(icon)));
 
     internal FeatMark Add(string name, string icon, bool isHidden = false) =>
         Add(name, icon, AetherSounds.FeatChime, isHidden);
@@ -44,7 +37,7 @@ internal sealed class FeatPage
         for (int i = 0; i < items.Length; ++i)
         {
             Stat stat = ArcAchievements.RegisterStat(AetherRegistry.Id(name + "_" + items[i]));
-            steps[i] = new AchievementStep(new ItemInstance(FindItem(items[i])), stat);
+            steps[i] = new AchievementStep(new ItemInstance(AetherRegistry.FindItem(items[i])), stat);
             FoundItems.Add(items[i], new FeatMark(name + "/" + items[i], stat));
         }
 
@@ -55,7 +48,7 @@ internal sealed class FeatPage
     {
         string title = TextPrefix + name;
         Achievement achievement = ArcAchievements.Register(AetherRegistry.Id(name), _page,
-            new Achievement(new ItemInstance(FindItem(icon)))
+            new Achievement(new ItemInstance(AetherRegistry.FindItem(icon)))
             {
                 Title = title,
                 Description = title + DescriptionSuffix,
