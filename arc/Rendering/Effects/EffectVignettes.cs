@@ -6,6 +6,7 @@ using ConsolesForever.Client.Players;
 using ConsolesForever.Client.Renderer.Textures;
 using ConsolesForever.Core;
 using ConsolesForever.Entities.Effects;
+using ConsolesForever.Network;
 
 namespace ArcAether.Rendering.Effects;
 
@@ -21,7 +22,7 @@ internal static class EffectVignettes
     private static readonly ResourceLocation s_inebriation = new(AetherMod.Id, "blur/inebriation_vignette");
     private static readonly ResourceLocation s_repulsion = new(AetherMod.Id, "blur/shield_of_repulsion_vignette");
     private static readonly ResourceLocation s_remedy = new(AetherMod.Id, "blur/remedy_vignette");
-    private static readonly int[] s_remedyStarts = new int[Minecraft.GetInstance().LocalPlayers.Length];
+    private static readonly int[] s_remedyStarts = new int[GameNetworkManager.MaxLocalPlayers];
 
     internal static void Register() =>
         HudLayerRegistry.AttachBefore(VanillaHudLayers.Crosshair, AetherRegistry.Id("effect_vignettes"), Draw);

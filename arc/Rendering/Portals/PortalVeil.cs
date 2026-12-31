@@ -8,6 +8,7 @@ using ConsolesForever.Client.Players;
 using ConsolesForever.Client.Renderer.Blocks;
 using ConsolesForever.Client.Renderer.Textures;
 using ConsolesForever.Core;
+using ConsolesForever.Network;
 
 namespace ArcAether.Rendering.Portals;
 
@@ -20,7 +21,7 @@ internal static class PortalVeil
     private const int AlphaShift = 24;
     private const uint White = 0x00FFFFFF;
 
-    private static readonly float[] s_now = new float[Minecraft.GetInstance().LocalPlayers.Length];
+    private static readonly float[] s_now = new float[GameNetworkManager.MaxLocalPlayers];
     private static readonly float[] s_before = new float[s_now.Length];
 
     internal static void Register()
