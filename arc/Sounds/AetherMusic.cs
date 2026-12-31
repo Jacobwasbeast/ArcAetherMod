@@ -49,9 +49,10 @@ internal static class AetherMusic
 
     private static string FindBossTheme()
     {
-        foreach (MultiplayerLocalPlayer player in Minecraft.GetInstance().LocalPlayers)
+        MultiplayerLocalPlayer[] players = Minecraft.GetInstance().LocalPlayers;
+        for (int i = 0; i < players.Length; ++i)
         {
-            if (player != null && BossBars.FindTheme(player.UserIndex) is { } theme)
+            if (players[i] != null && BossBars.FindTheme(i) is { } theme)
                 return theme;
         }
 

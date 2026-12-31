@@ -26,10 +26,10 @@ internal static class LootOrigins
 
     private static bool IsCreativeMenuOpen()
     {
-        foreach (MultiplayerLocalPlayer player in Minecraft.GetInstance().LocalPlayers)
+        MultiplayerLocalPlayer[] players = Minecraft.GetInstance().LocalPlayers;
+        for (int i = 0; i < players.Length; ++i)
         {
-            if (player != null &&
-                ConsoleUIController.Instance.IsSceneInStack(player.UserIndex, UISceneId.CreativeMenu))
+            if (players[i] != null && ConsoleUIController.Instance.IsSceneInStack(i, UISceneId.CreativeMenu))
                 return true;
         }
 
