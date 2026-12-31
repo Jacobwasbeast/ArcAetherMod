@@ -8,19 +8,21 @@ namespace ArcAether;
 internal sealed class AetherShelf
 {
     private readonly string _name;
-    private readonly List<Item> _items = new();
+    private readonly List<ItemInstance> _stacks = new();
 
     internal AetherShelf(string name) => _name = name;
 
-    internal void Add(Item item) => _items.Add(item);
+    internal void Add(Item item) => Add(new ItemInstance(item));
+
+    internal void Add(ItemInstance stack) => _stacks.Add(stack);
 
     internal void Register(Func<ItemInstance> icon)
     {
         ArcItemGroupBuilder.Create(AetherRegistry.Id(_name)).Icon(icon)
             .AppendItems(stacks =>
             {
-                foreach (Item item in _items)
-                    stacks.Add(new ItemInstance(item));
+                foreach (ItemInstance stack in _stacks)
+                    stacks.Add(stack.Copy());
             }).Build();
     }
 }

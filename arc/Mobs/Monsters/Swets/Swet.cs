@@ -14,6 +14,8 @@ using ConsolesForever.Nbt;
 using ConsolesForever.Util.Math;
 using ConsolesForever.Util.Text;
 
+using ArcAether.Banners;
+
 namespace ArcAether.Mobs.Monsters.Swets;
 
 public abstract class Swet : DaylightMonster
@@ -157,7 +159,8 @@ public abstract class Swet : DaylightMonster
     }
 
     public override bool CheckSpawnRules() =>
-        IsOnGrass && base.CheckSpawnRules() && AetherMonsters.Surface.HasRoom(Level);
+        IsOnGrass && base.CheckSpawnRules() && AetherMonsters.Surface.HasRoom(Level) &&
+        !SwetBanner.IsNear(Level, new BlockPos(this));
 
     public override int GetMaxSpawnClusterSize() => 1;
 

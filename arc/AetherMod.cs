@@ -1,6 +1,7 @@
 using Arc;
 using ArcAether.Accessories;
 using ArcAether.Armour;
+using ArcAether.Banners;
 using ArcAether.Boats;
 using ArcAether.Buckets;
 using ArcAether.Building;
@@ -92,6 +93,7 @@ public sealed class AetherMod : IModInitializer
         QueenTalks.Register();
         DungeonStones.Register();
         AetherDungeons.Register();
+        SwetBanner.Register();
         AetherWorld.Register();
         AetherClocks.Register();
         ColdAir.Register();
