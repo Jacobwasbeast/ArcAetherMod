@@ -14,12 +14,13 @@ internal static class CloakToggle
     private const string Category = "key.aether.category";
     private const string Name = "key.aether.invisibility_toggle.desc";
     private const int ScancodeV = 25;
+    private const int DPadDown = 8;
 
     private static KeyBinding s_toggle;
 
     internal static void Register()
     {
-        s_toggle = KeyBindingHelper.RegisterKeyBinding(new KeyBinding(Name, ScancodeV, Category));
+        s_toggle = KeyBindingHelper.RegisterKeyBinding(new KeyBinding(Name, ScancodeV, DPadDown, Category));
         TouchButtonRegistry.Register(
             new TouchButton(AetherRegistry.Id("textures/item/accessories/invisibility_cloak.png"), Send)
             {
