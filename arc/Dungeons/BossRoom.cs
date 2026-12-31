@@ -19,16 +19,20 @@ internal sealed class BossRoom
     private readonly Vec3 _origin;
     private readonly AABB _bounds;
     private readonly AABB _interior;
+    private readonly AABB _dungeon;
     private readonly List<string> _players = new();
 
-    internal BossRoom(Vec3 origin, AABB bounds)
+    internal BossRoom(Vec3 origin, AABB bounds, AABB dungeon)
     {
         _origin = origin;
         _bounds = bounds;
         _interior = AABB.NewPermanent(bounds.Grow(-WallThickness));
+        _dungeon = dungeon;
     }
 
     internal Vec3 Origin => _origin;
+
+    internal AABB Bounds => _bounds;
 
     internal bool IsEmpty => _players.Count == 0;
 
@@ -59,10 +63,10 @@ internal sealed class BossRoom
         }
     }
 
-    internal void SetOpen(Level level, bool isOpen) => Change(level,
+    internal void SetOpen(Level level, bool isOpen) => Change(level, _bounds,
         state => state.GetBlock() is DoorwayBlock ? DoorwayBlock.Turn(state, isOpen) : null);
 
-    internal void Unlock(Level level) => Change(level, DungeonStones.Unlock);
+    internal void Unlock(Level level) => Change(level, _dungeon, DungeonStones.Unlock);
 
     internal CompoundTag Save()
     {
@@ -70,12 +74,8 @@ internal sealed class BossRoom
         tag.PutDouble("OriginX", _origin.X);
         tag.PutDouble("OriginY", _origin.Y);
         tag.PutDouble("OriginZ", _origin.Z);
-        tag.PutDouble("MinX", _bounds.MinX);
-        tag.PutDouble("MinY", _bounds.MinY);
-        tag.PutDouble("MinZ", _bounds.MinZ);
-        tag.PutDouble("MaxX", _bounds.MaxX);
-        tag.PutDouble("MaxY", _bounds.MaxY);
-        tag.PutDouble("MaxZ", _bounds.MaxZ);
+        tag.Put("Room", SaveBox(_bounds));
+        tag.Put("Dungeon", SaveBox(_dungeon));
         var players = new ListTag();
         foreach (string player in _players)
             players.Add(new StringTag(player));
@@ -87,8 +87,7 @@ internal sealed class BossRoom
     {
         var room = new BossRoom(
             new Vec3(tag.GetDouble("OriginX"), tag.GetDouble("OriginY"), tag.GetDouble("OriginZ")),
-            new AABB(tag.GetDouble("MinX"), tag.GetDouble("MinY"), tag.GetDouble("MinZ"), tag.GetDouble("MaxX"),
-                tag.GetDouble("MaxY"), tag.GetDouble("MaxZ")));
+            LoadBox(tag.GetCompound("Room")), LoadBox(tag.GetCompound("Dungeon")));
         ListTag players = tag.GetList("Players", Tag.TagString);
         for (int i = 0; i < players.Size(); i++)
             room._players.Add(players.GetString(i));
@@ -97,11 +96,26 @@ internal sealed class BossRoom
 
     private static bool Contains(AABB box, Entity entity) => box.Contains(new Vec3(entity.X, entity.Y, entity.Z));
 
-    private void Change(Level level, Func<BlockState, BlockState> convert)
+    private static CompoundTag SaveBox(AABB box)
     {
-        for (int x = Mth.Floor(_bounds.MinX); x < _bounds.MaxX; x++)
-        for (int y = Mth.Floor(_bounds.MinY); y < _bounds.MaxY; y++)
-        for (int z = Mth.Floor(_bounds.MinZ); z < _bounds.MaxZ; z++)
+        var tag = new CompoundTag();
+        tag.PutDouble("MinX", box.MinX);
+        tag.PutDouble("MinY", box.MinY);
+        tag.PutDouble("MinZ", box.MinZ);
+        tag.PutDouble("MaxX", box.MaxX);
+        tag.PutDouble("MaxY", box.MaxY);
+        tag.PutDouble("MaxZ", box.MaxZ);
+        return tag;
+    }
+
+    private static AABB LoadBox(CompoundTag tag) => new(tag.GetDouble("MinX"), tag.GetDouble("MinY"),
+        tag.GetDouble("MinZ"), tag.GetDouble("MaxX"), tag.GetDouble("MaxY"), tag.GetDouble("MaxZ"));
+
+    private static void Change(Level level, AABB box, Func<BlockState, BlockState> convert)
+    {
+        for (int x = Mth.Floor(box.MinX); x < box.MaxX; x++)
+        for (int y = Mth.Floor(box.MinY); y < box.MaxY; y++)
+        for (int z = Mth.Floor(box.MinZ); z < box.MaxZ; z++)
         {
             var pos = new BlockPos(x, y, z);
             if (convert(level.GetBlockState(pos)) is { } state)

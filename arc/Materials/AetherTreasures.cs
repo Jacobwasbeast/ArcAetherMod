@@ -7,10 +7,12 @@ internal static class AetherTreasures
 {
     private const int MedalStack = 10;
 
+    internal static Item VictoryMedal { get; private set; }
+
     internal static void Register()
     {
         DungeonKind.RegisterKeys();
-        Add("victory_medal", MedalStack);
+        VictoryMedal = Add("victory_medal", MedalStack);
     }
 
     internal static Item AddKey(string name) => Add(name, 1).FireResistant();

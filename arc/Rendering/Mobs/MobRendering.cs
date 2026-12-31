@@ -8,6 +8,7 @@ using ArcAether.Mobs.Moas;
 using ArcAether.Mobs.Monsters;
 using ArcAether.Mobs.Monsters.Bosses;
 using ArcAether.Mobs.Monsters.Dungeons;
+using ArcAether.Mobs.Monsters.Valkyries;
 using ArcAether.Rendering.Bosses;
 using ArcAether.Rendering.Particles;
 using ArcAether.Weapons.CloudStaff;
@@ -23,6 +24,7 @@ namespace ArcAether.Rendering.Mobs;
 internal static class MobRendering
 {
     private const float LargeShadow = 0.7f;
+    private const float ValkyrieShadow = 0.3f;
     private const float MimicShadow = 1.0f;
     private const float MinionShadow = 0.25f;
     private const float SaddleGrowth = 0.5f;
@@ -54,12 +56,21 @@ internal static class MobRendering
         RegisterMoaDetails();
     }
 
+    private static void AddValkyrie(MobKind kind, string texture) => Add(kind, dispatcher =>
+    {
+        var renderer = new CreatureRenderer(dispatcher, new ValkyrieModel(), ValkyrieShadow, texture);
+        renderer.AddLayer(new WingsLayer(renderer, new ValkyrieWingsModel(), texture));
+        return renderer;
+    });
+
     private static void RegisterDungeonMobs()
     {
         Add(DungeonMonsters.Mimic, dispatcher => new CreatureRenderer(dispatcher, new MimicModel(), MimicShadow,
             "mimic/normal"));
         Add(DungeonMonsters.Sentry, dispatcher => new SentryRenderer(dispatcher));
         Add(DungeonBosses.Slider, dispatcher => new SliderRenderer(dispatcher));
+        AddValkyrie(ValkyrieKinds.Valkyrie, "valkyrie/valkyrie");
+        AddValkyrie(DungeonBosses.ValkyrieQueen, "valkyrie_queen/valkyrie_queen");
         ParticleFactoryRegistry.Instance.Register(DungeonMonsters.SentryChips,
             new BlockChipsProvider(AetherMasonry.SentryStone));
     }
@@ -89,7 +100,7 @@ internal static class MobRendering
     {
         string texture = name + "/" + name;
         var renderer = new CreatureRenderer(dispatcher, model, LargeShadow, texture);
-        renderer.AddLayer(new WingsLayer(renderer, name + "_wings", texture + "_wings"));
+        renderer.AddLayer(new WingsLayer(renderer, new WingsModel(name + "_wings"), texture + "_wings"));
         renderer.AddLayer(new SaddleLayer(renderer, saddle, saddleTexture));
         return renderer;
     }

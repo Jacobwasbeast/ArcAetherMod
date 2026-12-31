@@ -29,7 +29,6 @@ public sealed class Aerbunny : AetherAnimal
     private const float DriftShare = 0.216f;
     private const int Puffed = 11;
     private const int PuffParticles = 5;
-    private const byte PuffEvent = 70;
     private const double PuffLift = 0.25;
     private const double WearerLift = 0.05;
     private const double WearerPuffLift = 0.125;
@@ -182,7 +181,7 @@ public sealed class Aerbunny : AetherAnimal
 
     public override void HandleEntityEvent(byte @event, int data)
     {
-        if (@event != PuffEvent)
+        if (@event != Puffs.EventId)
         {
             base.HandleEntityEvent(@event, data);
             return;
@@ -210,7 +209,7 @@ public sealed class Aerbunny : AetherAnimal
 
     internal float GetPuffs(float partialTicks) => _puffs == 0 ? 0.0f : _puffs - partialTicks;
 
-    internal void Puff() => Level.BroadcastEntityEvent(this, PuffEvent, 0);
+    internal void Puff() => Level.BroadcastEntityEvent(this, Puffs.EventId, 0);
 
     internal bool TryLift(Player wearer)
     {

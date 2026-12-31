@@ -24,6 +24,8 @@ internal sealed class BossRoomPiece : TemplatePiece
         _bossSpot = spot.Find(bossSpot);
     }
 
+    internal BoundingBox Dungeon { get; set; }
+
     internal override void Build(Level level, BoundingBox clip, Random random)
     {
         base.Build(level, clip, random);
@@ -37,13 +39,16 @@ internal sealed class BossRoomPiece : TemplatePiece
             chest.Fill(_kind, _kind.Reward, random.NextLong());
     }
 
+    private static AABB Surround(BoundingBox box) =>
+        new(box.X0, box.Y0, box.Z0, box.X1 + 1.0, box.Y1 + 1.0, box.Z1 + 1.0);
+
     private void PlaceBoss(Level level)
     {
         var boss = (DungeonBoss)EntityIO.NewEntity(_boss.Id, level);
         boss.MoveTo(_bossSpot.X, _bossSpot.Y, _bossSpot.Z, 0.0f, 0.0f);
         boss.FinalizeMobSpawn(level.GetCurrentDifficultyAt(new BlockPos(boss)), null, string.Empty);
-        boss.Settle(new BossRoom(new Vec3(boss.X, boss.Y, boss.Z),
-            new AABB(Box.X0, Box.Y0, Box.Z0, Box.X1 + 1.0, Box.Y1 + 1.0, Box.Z1 + 1.0)));
+        AABB room = Surround(Box);
+        boss.Settle(new BossRoom(new Vec3(boss.X, boss.Y, boss.Z), room, Dungeon == null ? room : Surround(Dungeon)));
         level.AddEntity(boss);
     }
 }

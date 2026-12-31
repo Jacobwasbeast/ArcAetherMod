@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "aether:sentry",
-    "aether:slider"
+    "aether:slider",
+    "aether:valkyrie",
+    "aether:valkyrie_queen",
+    "aether:thunder_crystal"
   ]
 }

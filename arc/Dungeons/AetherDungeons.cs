@@ -4,6 +4,7 @@ using Arc.Api.Tool;
 using ArcAether.Building;
 using ArcAether.Mobs;
 using ArcAether.Mobs.Monsters.Dungeons;
+using ArcAether.Mobs.Monsters.Valkyries;
 using ConsolesForever.Blocks;
 using ConsolesForever.Sounds;
 
@@ -20,6 +21,10 @@ internal static class AetherDungeons
 
     internal static Block TrappedSentryStone { get; private set; }
 
+    internal static Block TrappedAngelicStone { get; private set; }
+
+    internal static Block TrappedLightAngelicStone { get; private set; }
+
     internal static TreasureChestBlock TreasureChest { get; private set; }
     internal static BlockEntityType<TreasureChestBlockEntity> TreasureChestType { get; private set; }
     internal static ChestMimicBlock ChestMimic { get; private set; }
@@ -34,6 +39,10 @@ internal static class AetherDungeons
         TreasureLockFunction.Register();
         TrappedCarvedStone = AddTrap("trapped_carved_stone", AetherMasonry.CarvedStone, DungeonMonsters.Sentry);
         TrappedSentryStone = AddTrap("trapped_sentry_stone", AetherMasonry.SentryStone, DungeonMonsters.Sentry);
+        TrappedAngelicStone =
+            AddTrap("trapped_angelic_stone", DungeonStones.Angelic.Locked, ValkyrieKinds.Valkyrie);
+        TrappedLightAngelicStone =
+            AddTrap("trapped_light_angelic_stone", DungeonStones.LightAngelic.Locked, ValkyrieKinds.Valkyrie);
         ChestMimic = BuildingBlocks.Add("chest_mimic", new ChestMimicBlock(),
             ArcBlockSettings.Of(Material.Wood).Strength(MimicHardness).Sounds(SoundType.Wood),
             AetherShelves.DungeonBlocks);

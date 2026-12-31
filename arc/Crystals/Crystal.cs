@@ -51,7 +51,7 @@ public abstract class Crystal : ThrowableProjectile
     {
         base.Tick();
         if (!Level.IsClientSide && !Removed && ++_airTicks > LongestFlight)
-            Shatter();
+            Expire();
     }
 
     public override void AddAdditonalSaveData(CompoundTag tag)
@@ -65,6 +65,10 @@ public abstract class Crystal : ThrowableProjectile
         base.ReadAdditionalSaveData(tag);
         _airTicks = tag.GetInt(AirTag);
     }
+
+    protected virtual void Expire() => Shatter();
+
+    protected void Age(int ticks) => _airTicks += ticks;
 
     protected void Explode()
     {

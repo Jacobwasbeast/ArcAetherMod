@@ -21,6 +21,7 @@ public abstract class DungeonBoss : AetherMonster
 {
     private const int Experience = 50;
     private const int ChatPause = 15;
+    private const float HearingRange = 16.0f;
     private const string TooFarKey = "gui.aether.boss.too_far";
 
     private readonly ServerBossEvent _bar;
@@ -42,6 +43,10 @@ public abstract class DungeonBoss : AetherMonster
     internal BossRoom Room { get; private set; }
 
     internal bool IsFighting => _bar is { Visible: true };
+
+    private protected string Title => _bar.Name.Length > 0 ? _bar.Name : L10N.GetJavaString(Kind.NameKey);
+
+    private protected virtual SoundEvent SpeechSound => null;
 
     private protected abstract string MakeName();
 
@@ -170,6 +175,19 @@ public abstract class DungeonBoss : AetherMonster
             return;
         _chatCooldown = ChatPause;
         player.DisplayClientMessage(L10N.GetJavaString(key), true);
+    }
+
+    private protected void Speak(Player listener, string key)
+    {
+        listener.DisplayClientMessage($"[{Title}]: {L10N.GetJavaString(key)}", true);
+        PlaySound(SpeechSound, 1.0f, GetVoicePitch());
+    }
+
+    private protected void SpeakToRoom(string key)
+    {
+        foreach (Player player in Level.Players)
+            if (Room == null ? DistanceTo(player) <= HearingRange : Room.Contains(player))
+                Speak(player, key);
     }
 
     private protected void Evaporate()

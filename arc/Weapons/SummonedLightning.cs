@@ -6,12 +6,13 @@ namespace ArcAether.Weapons;
 
 internal static class SummonedLightning
 {
-    internal static void Strike(Entity place, Entity summoner)
+    internal static LightningBolt Strike(Entity place, Entity summoner)
     {
         var bolt = new LightningBolt(place.Level, place.X, place.Y, place.Z, false);
         if (summoner != null)
             Spare(bolt.HitEntities, summoner);
         place.Level.AddGlobalEntity(bolt);
+        return bolt;
     }
 
     private static void Spare(List<int> struck, Entity summoner)

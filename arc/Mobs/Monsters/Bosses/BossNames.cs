@@ -1,4 +1,5 @@
 using ConsolesForever.Util.Math;
+using ConsolesForever.Util.Text;
 
 namespace ArcAether.Mobs.Monsters.Bosses;
 
@@ -7,6 +8,10 @@ internal static class BossNames
     private const int FewestMiddles = 2;
     private const int ExtraMiddles = 2;
     private const string Pause = ", ";
+
+    private static readonly string[] s_valkyrieFirst = { "Signy", "Har", "Her", "Gon", "Sko", "Hil" };
+    private static readonly string[] s_valkyrieMiddle = { "fjo", "ska", "bri", "" };
+    private static readonly string[] s_valkyrieLast = { "tur", "pul", "dul", "gul", "or" };
 
     private static readonly string[] s_first =
     {
@@ -48,6 +53,14 @@ internal static class BossNames
         "orn", "tha", "arty", "quent", "arry", "aver", "geth", "car", "lin", "ydd", "ris", "nyd", "ance", "luth",
         "ar", "dal", "gant", "el", "tyn", "air", "gine", "boo",
     };
+
+    internal static string MakeValkyrie(Random random)
+    {
+        string name = Pick(s_valkyrieFirst, random);
+        if (name != s_valkyrieFirst[0])
+            name += Pick(s_valkyrieMiddle, random) + Pick(s_valkyrieLast, random);
+        return name + Pause + L10N.GetJavaString("gui.aether.queen.title");
+    }
 
     internal static string MakeTitled(Random random, string title)
     {

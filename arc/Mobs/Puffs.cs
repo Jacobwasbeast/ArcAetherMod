@@ -7,6 +7,8 @@ namespace ArcAether.Mobs;
 
 internal static class Puffs
 {
+    internal const byte EventId = 70;
+
     private const double Drift = 0.02;
     private const double Lead = 10.0;
     private const double Scatter = 0.375;

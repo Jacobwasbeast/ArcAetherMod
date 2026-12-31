@@ -1,3 +1,4 @@
+using ArcAether.Rendering.Shapes;
 using ConsolesForever.Client.Renderer.Entities.Layers;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
@@ -7,13 +8,13 @@ namespace ArcAether.Rendering.Mobs;
 internal sealed class WingsLayer : RenderLayer
 {
     private readonly CreatureRenderer _renderer;
-    private readonly WingsModel _wings;
+    private readonly ShapeModel _wings;
     private readonly ResourceLocation _texture;
 
-    internal WingsLayer(CreatureRenderer renderer, string shape, string texture)
+    internal WingsLayer(CreatureRenderer renderer, ShapeModel wings, string texture)
     {
         _renderer = renderer;
-        _wings = new WingsModel(shape);
+        _wings = wings;
         _texture = MobTextures.Find(texture);
     }
 

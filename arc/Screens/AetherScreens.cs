@@ -13,6 +13,7 @@ internal static class AetherScreens
         ScreenRegistry.Register(Incubator.MenuType,
             (menu, inventory, title) => new IncubatorScreen(menu, inventory, title));
         SunAltarScene.Register();
+        QueenTalkScene.Register();
     }
 
     private static void Register(RefiningKind kind) => ScreenRegistry.Register(kind.MenuType,

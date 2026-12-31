@@ -13,7 +13,6 @@ namespace ArcAether.Mobs.Monsters.Dungeons;
 
 public sealed class Mimic : AetherMonster
 {
-    private const byte PuffEvent = 70;
     private const int Puffed = 20;
     private const double Health = 40.0;
     private const double Bite = 3.0;
@@ -75,13 +74,13 @@ public sealed class Mimic : AetherMonster
 
     public override void HandleEntityEvent(byte @event, int data)
     {
-        if (@event == PuffEvent)
+        if (@event == Puffs.EventId)
             Puffs.Surround(this, Puffed);
         else
             base.HandleEntityEvent(@event, data);
     }
 
-    internal void Puff() => Level.BroadcastEntityEvent(this, PuffEvent, 0);
+    internal void Puff() => Level.BroadcastEntityEvent(this, Puffs.EventId, 0);
 
     private void Splinter() => Level.SendParticles(ParticleType.ParticleBlockCrack, X, Y + BbHeight / 1.5, Z,
         Splinters, BbWidth / 4.0, BbHeight / 4.0, BbWidth / 4.0, SplinterSpeed,

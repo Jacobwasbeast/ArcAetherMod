@@ -25,7 +25,7 @@ internal sealed class DungeonStone
     internal BlockState Unlock(BlockState state)
     {
         Block block = state.GetBlock();
-        if (block == Locked)
+        if (block == Locked || block is TrappedBlock trap && trap.Facade == Locked)
             return Open.DefaultBlockState;
         if (block == _doorway)
             return Blocks.Air.DefaultBlockState;
