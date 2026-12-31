@@ -21,7 +21,7 @@ public sealed class BlueAercloudBlock : AercloudBlock
 
     public override void EntityInside(Level level, BlockPos pos, BlockState state, Entity entity)
     {
-        if (entity.IsSneaking() || entity.IsVehicle() && entity.GetControllingPassenger() is Player)
+        if (entity.IsSneaking())
         {
             base.EntityInside(level, pos, state, entity);
             return;

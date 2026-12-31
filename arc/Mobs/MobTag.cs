@@ -16,6 +16,8 @@ internal sealed class MobTag
 
     internal static MobTag Unlaunchable { get; } = new("unlaunchable");
 
+    internal static MobTag Unhookable { get; } = new("unhookable");
+
     internal static MobTag Deflectable { get; } = new("deflectable_projectiles");
 
     internal static MobTag Fiery { get; } = new("fire_mob");
