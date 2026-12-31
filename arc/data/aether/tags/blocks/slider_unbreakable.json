@@ -12,6 +12,7 @@
     "minecraft:structure_block",
     "minecraft:jigsaw",
     "minecraft:moving_piston",
-    "#aether:locked_dungeon_blocks"
+    "#aether:locked_dungeon_blocks",
+    "#aether:trapped_dungeon_blocks"
   ]
 }

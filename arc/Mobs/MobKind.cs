@@ -13,6 +13,7 @@ internal sealed class MobKind
         GameType = type.GetGameType();
         Width = type.GetWidth();
         Height = type.GetHeight();
+        Id = new ResourceLocation(AetherMod.Id, name);
         Loot = new ResourceLocation(AetherMod.Id, "entities/" + name);
     }
 
@@ -20,6 +21,7 @@ internal sealed class MobKind
     internal ulong GameType { get; }
     internal float Width { get; }
     internal float Height { get; }
+    internal ResourceLocation Id { get; }
     internal ResourceLocation Loot { get; }
     internal MobVoice Voice { get; }
     internal Item Egg { get; set; }

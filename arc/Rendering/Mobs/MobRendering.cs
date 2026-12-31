@@ -1,10 +1,12 @@
 using Arc.Api.Client.Item;
 using Arc.Api.Client.Particles;
 using Arc.Api.Client.Rendering;
+using ArcAether.Building;
 using ArcAether.Mobs;
 using ArcAether.Mobs.Animals;
 using ArcAether.Mobs.Moas;
 using ArcAether.Mobs.Monsters;
+using ArcAether.Mobs.Monsters.Dungeons;
 using ArcAether.Rendering.Particles;
 using ArcAether.Weapons.CloudStaff;
 using ConsolesForever.Client.Models;
@@ -19,6 +21,7 @@ namespace ArcAether.Rendering.Mobs;
 internal static class MobRendering
 {
     private const float LargeShadow = 0.7f;
+    private const float MimicShadow = 1.0f;
     private const float MinionShadow = 0.25f;
     private const float SaddleGrowth = 0.5f;
 
@@ -42,10 +45,20 @@ internal static class MobRendering
         Add(CloudStaffs.MinionKind, dispatcher => new CreatureRenderer(dispatcher, new CloudMinionModel(), MinionShadow,
             new ResourceLocation(AetherMod.Id, "entity/miscellaneous/cloud_minion/cloud_minion")));
         Add(AetherMonsters.Zephyr, dispatcher => new ZephyrRenderer(dispatcher));
+        RegisterDungeonMobs();
         ParticleFactoryRegistry.Instance.Register(AetherMonsters.ZephyrSnowflake, new ZephyrSnowflakeProvider());
         ParticleFactoryRegistry.Instance.Register(AetherMonsters.WhirlwindSpeck, new WhirlwindSpeckProvider());
         ParticleFactoryRegistry.Instance.Register(AetherMonsters.EvilWhirlwindSpeck, new WhirlwindSpeckProvider());
         RegisterMoaDetails();
+    }
+
+    private static void RegisterDungeonMobs()
+    {
+        Add(DungeonMonsters.Mimic, dispatcher => new CreatureRenderer(dispatcher, new MimicModel(), MimicShadow,
+            "mimic/normal"));
+        Add(DungeonMonsters.Sentry, dispatcher => new SentryRenderer(dispatcher));
+        ParticleFactoryRegistry.Instance.Register(DungeonMonsters.SentryChips,
+            new BlockChipsProvider(AetherMasonry.SentryStone));
     }
 
     private static void RegisterMoaDetails()

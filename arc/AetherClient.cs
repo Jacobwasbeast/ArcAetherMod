@@ -3,6 +3,7 @@ using ArcAether.Controls;
 using ArcAether.Rendering;
 using ArcAether.Rendering.Accessories;
 using ArcAether.Rendering.Darts;
+using ArcAether.Rendering.Dungeons;
 using ArcAether.Rendering.Effects;
 using ArcAether.Rendering.Furniture;
 using ArcAether.Rendering.Mobs;
@@ -21,6 +22,7 @@ public sealed class AetherClient : IClientModInitializer
         BlockLayers.Register();
         WallIcons.Register();
         FurnitureRendering.Register();
+        DungeonRendering.Register();
         MobRendering.Register();
         ProjectileRendering.Register();
         PulledItems.Register();

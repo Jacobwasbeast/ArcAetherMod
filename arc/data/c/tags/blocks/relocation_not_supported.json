@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "#aether:trapped_dungeon_blocks",
     "#aether:locked_dungeon_blocks"
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "aether:copy_name"
+            },
+            {
+              "function": "aether:copy_treasure_lock"
+            }
+          ],
+          "name": "aether:treasure_chest"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}
